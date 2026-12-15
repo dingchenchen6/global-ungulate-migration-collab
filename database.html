@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>数据核查目录 · 全球有蹄类迁徙保护研究（在研工作稿 v28）</title>
+<meta name="description" content="274 个全球迁徙有蹄类畜群、18 套跨境迁徙系统及 36 篇精选文献 DOI 逐条核查检索目录。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#22544A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2322544A'/%3E%3Cpath d='M6 21c5-2 7-10 11-10s5 5 9 2' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/portal.css">
+<style>
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.filter-bar input, .filter-bar select {
+  font: inherit;
+  font-size: 0.86rem;
+  padding: 7px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+}
+.filter-bar input { flex: 1 1 240px; min-width: 180px; }
+.panel-box { display: none; }
+.panel-box.active { display: block; }
+table.data-tbl { font-size: 0.81rem; min-width: 0; width: 100%; }
+table.data-tbl th, table.data-tbl td { padding: 7px 7px; }
+table.data-tbl td:nth-child(2) { max-width: 245px; }
+</style>
+</head>
+<body>
+<div id="portal-header"></div>
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="label">Evidence Checklist & Provenance Directory · Locked v28</span>
+    <h1>迁徙畜群、跨境系统与精选文献核查目录<span class="en">Searchable verification checklists for 274 migratory herds, 18 transboundary systems & 36 curated literature DOIs</span></h1>
+    <p class="lede">
+      参照“河南省陆生脊椎动物编目协作”的逐条核查表范式，提供三大核心实证名录的实时检索、按区域/风险过滤与 CSV 导出，便于合作专家按物种或地区逐条核对坐标、距离定义、保护覆盖与原始文献 DOI。
+    </p>
+    <div class="meta">
+      <span class="chip green num">274 个审计畜群（31 种）</span>
+      <span class="chip blue num">18 套几何跨境系统</span>
+      <span class="chip amber num">36 篇去重核验文献（≥104 km 去重）</span>
+    </div>
+  </div>
+</header>
+
+<section class="band alt" id="checklists">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
+      <div class="tabs" id="db-tabs">
+        <button class="tab-btn active" data-pane="herds" type="button">全球 274 迁徙畜群核查表</button>
+        <button class="tab-btn" data-pane="transboundary" type="button">18 套跨境系统保护表</button>
+        <button class="tab-btn" data-pane="lit36" type="button">36 篇精选文献 DOI 溯源表</button>
+      </div>
+      <button class="btn sm ghost" id="export-csv-btn" type="button">导出当前筛选表（CSV）</button>
+    </div>
+
+    <!-- PANE 1: 274 HERDS -->
+    <div class="panel-box active" id="pane-herds">
+      <div class="filter-bar">
+        <input type="search" id="h-search" placeholder="检索物种名、拉丁名、畜群名或区域（如 Cervus、Serengeti、China、Wyoming）...">
+        <select id="h-region"><option value="">全部 7 大区</option></select>
+        <select id="h-risk">
+          <option value="">全部暴露分组</option>
+          <option value="q1">双重挤压 71 群（高改造+高气候）</option>
+          <option value="low_pa">保护覆盖 &lt; 15%</option>
+          <option value="long">长距离迁徙 (≥ 100 km)</option>
+        </select>
+        <select id="h-sort">
+          <option value="dist_desc">按单程距离降序</option>
+          <option value="ghm_desc">按 50 km gHM 降序</option>
+          <option value="nov_desc">按 SSP5-8.5 气候新颖性降序</option>
+          <option value="pa_asc">按保护覆盖升序（最缺保护在前）</option>
+        </select>
+      </div>
+      <p class="label" id="h-count" style="margin-bottom:8px;">显示 274 / 274 条记录</p>
+      <div class="tbl-wrap" style="max-height:560px;overflow-y:auto;">
+        <table class="data-tbl">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>畜群名称 / 地点</th>
+              <th>物种拉丁名</th>
+              <th>大区</th>
+              <th>数据来源</th>
+              <th style="text-align:right;">单程距离 (km)</th>
+              <th style="text-align:right;">50 km gHM</th>
+              <th style="text-align:right;">保护覆盖 (%)</th>
+              <th style="text-align:right;">SSP5-8.5 新颖性</th>
+            </tr>
+          </thead>
+          <tbody id="h-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PANE 2: 18 TRANSBOUNDARY -->
+    <div class="panel-box" id="pane-transboundary">
+      <div class="filter-bar">
+        <input type="search" id="tb-search" placeholder="检索跨境系统名、物种或国家代码（如 Mara、Versoix、Saiga）...">
+        <select id="tb-bal">
+          <option value="">全部 18 套几何跨境系统（≥1%）</option>
+          <option value="bal">仅双侧 ≥5% 面积均衡系统（9 套）</option>
+        </select>
+      </div>
+      <p class="label" id="tb-count" style="margin-bottom:8px;">显示 18 条记录</p>
+      <div class="tbl-wrap">
+        <table class="data-tbl">
+          <thead>
+            <tr>
+              <th>系统 ID</th>
+              <th>迁徙系统</th>
+              <th>双侧国家与面积占比</th>
+              <th>均衡类别</th>
+              <th style="text-align:right;">低保护侧 (%)</th>
+              <th style="text-align:right;">高保护侧 (%)</th>
+              <th style="text-align:right;">双侧保护差 (pp)</th>
+            </tr>
+          </thead>
+          <tbody id="tb-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PANE 3: 36 CURATED LIT DOIs -->
+    <div class="panel-box" id="pane-lit36">
+      <div class="filter-bar">
+        <input type="search" id="l-search" placeholder="检索文献编号、物种、国家、作者或 DOI（如 GOLD_001、Japan、Cervus）...">
+        <select id="l-region"><option value="">全部大区</option></select>
+      </div>
+      <p class="label" id="l-count" style="margin-bottom:8px;">显示 36 条核验文献记录</p>
+      <div class="tbl-wrap" style="max-height:560px;overflow-y:auto;">
+        <table class="data-tbl">
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>畜群 / 地点</th>
+              <th>物种拉丁名</th>
+              <th>国家 / 大区</th>
+              <th style="text-align:right;">距离 (km)</th>
+              <th>质量</th>
+              <th>一手文献引用</th>
+              <th>核验 DOI</th>
+            </tr>
+          </thead>
+          <tbody id="l-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="portal-footer"></div>
+
+<script src="data/portal_data_v28.js"></script>
+<script src="assets/portal_shell.js"></script>
+<script>
+PortalShell.mountHeader("database", [
+  ["checklists", "核查表检索"],
+  ["contact", "协作联系"]
+]);
+PortalShell.mountFooter();
+
+const D = window.PORTAL_DATA;
+let activePane = "herds";
+let currentRows = [];
+
+// Populate region dropdowns using real keys (reg for herds, region for lit_36)
+[...new Set(D.herds_274.map(x => x.reg).filter(Boolean))].sort().forEach(rg => {
+  document.getElementById("h-region").insertAdjacentHTML("beforeend", `<option value="${rg}">${rg}</option>`);
+});
+[...new Set(D.lit_36.map(x => x.region).filter(Boolean))].sort().forEach(rg => {
+  document.getElementById("l-region").insertAdjacentHTML("beforeend", `<option value="${rg}">${rg}</option>`);
+});
+
+function renderHerds() {
+  const q = document.getElementById("h-search").value.trim().toLowerCase();
+  const rg = document.getElementById("h-region").value;
+  const risk = document.getElementById("h-risk").value;
+  const sort = document.getElementById("h-sort").value;
+
+  let rows = D.herds_274.filter(h => {
+    if (rg && h.reg !== rg) return false;
+    if (risk === "q1" && h.cat !== "double") return false;
+    if (risk === "low_pa" && (h.pa || 0) >= 15) return false;
+    if (risk === "long" && (h.dist || 0) < 100) return false;
+    if (q) {
+      const hay = `${h.herd} ${h.sp} ${h.reg} ${h.src || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  rows.sort((a, b) => {
+    if (sort === "dist_desc") return (b.dist || 0) - (a.dist || 0);
+    if (sort === "ghm_desc") return (b.hm || 0) - (a.hm || 0);
+    if (sort === "nov_desc") return (b.nov585 || 0) - (a.nov585 || 0);
+    if (sort === "pa_asc") return (a.pa || 0) - (b.pa || 0);
+    return 0;
+  });
+  currentRows = rows;
+  document.getElementById("h-count").textContent = `显示 ${rows.length} / ${D.herds_274.length} 个迁徙畜群`;
+  document.getElementById("h-tbody").innerHTML = rows.map((h, i) => {
+    const isQ1 = h.cat === "double";
+    return `<tr>
+      <td class="num">${i + 1}</td>
+      <td><b>${h.herd}</b>${isQ1 ? ' <span class="chip red" style="font-size:0.68rem;padding:1px 6px;">双重挤压</span>' : ''}</td>
+      <td class="sci">${h.sp}</td>
+      <td>${h.reg}</td>
+      <td><span class="chip" style="font-size:0.72rem;">${h.src || "Audited"}</span></td>
+      <td class="num">${Number(h.dist || 0).toFixed(1)}</td>
+      <td class="num">${Number(h.hm || 0).toFixed(3)}</td>
+      <td class="num" style="color:${(h.pa || 0) < 15 ? 'var(--red)' : 'inherit'};font-weight:${(h.pa || 0) < 15 ? 700 : 400};">${Number(h.pa || 0).toFixed(1)}%</td>
+      <td class="num">${Number(h.nov585 || 0).toFixed(3)}</td>
+    </tr>`;
+  }).join("");
+}
+
+function renderTb() {
+  const q = document.getElementById("tb-search").value.trim().toLowerCase();
+  const bal = document.getElementById("tb-bal").value;
+  const rows = D.transboundary_18.filter(r => {
+    if (bal === "bal" && !r.bal5) return false;
+    if (q && !`${r.id} ${r.herd} ${r.hi_iso} ${r.lo_iso}`.toLowerCase().includes(q)) return false;
+    return true;
+  }).slice().sort((a, b) => Number(b.gap) - Number(a.gap));
+  currentRows = rows;
+  document.getElementById("tb-count").textContent = `显示 ${rows.length} / ${D.transboundary_18.length} 套跨境系统`;
+  document.getElementById("tb-tbody").innerHTML = rows.map(r => `<tr>
+    <td class="num">${r.id || "—"}</td>
+    <td><b>${r.herd}</b></td>
+    <td>${r.lo_iso} (${Number(r.lo_share).toFixed(1)}%) vs ${r.hi_iso} (${Number(r.hi_share).toFixed(1)}%)</td>
+    <td>${r.bal5 ? '<span class="chip red">双侧 ≥5% 均衡</span>' : '<span class="chip">≥1% 几何跨境</span>'}</td>
+    <td class="num" style="color:var(--red);">${Number(r.lo_pa).toFixed(1)}%</td>
+    <td class="num" style="color:var(--blue);">${Number(r.hi_pa).toFixed(1)}%</td>
+    <td class="num" style="font-weight:700;">${Number(r.gap).toFixed(1)} pp</td>
+  </tr>`).join("");
+}
+
+function renderLit() {
+  const q = document.getElementById("l-search").value.trim().toLowerCase();
+  const rg = document.getElementById("l-region").value;
+  const rows = D.lit_36.filter(r => {
+    if (rg && r.region !== rg) return false;
+    if (q && !`${r.id} ${r.herd} ${r.species} ${r.country} ${r.citation} ${r.doi}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  currentRows = rows;
+  document.getElementById("l-count").textContent = `显示 ${rows.length} / ${D.lit_36.length} 篇核验文献`;
+  document.getElementById("l-tbody").innerHTML = rows.map(r => {
+    const cleanDoi = (r.doi || "").replace(/^https?:\/\/doi\.org\//i, "");
+    const doiHtml = cleanDoi ? `<a href="https://doi.org/${encodeURI(cleanDoi)}" target="_blank" rel="noopener" class="num" style="font-size:0.78rem;">${cleanDoi} ↗</a>` : "—";
+    return `<tr>
+      <td class="num">${r.id}</td>
+      <td><b>${r.herd}</b></td>
+      <td class="sci">${r.species}</td>
+      <td>${r.country} · ${r.region}</td>
+      <td class="num">${Number(r.dist_km || 0).toFixed(1)}</td>
+      <td><span class="chip ${r.grade === 'A' ? 'green' : 'blue'}">${r.grade}</span></td>
+      <td style="font-size:0.81rem;">${r.citation}</td>
+      <td>${doiHtml}</td>
+    </tr>`;
+  }).join("");
+}
+
+document.querySelectorAll("#db-tabs .tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#db-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activePane = btn.dataset.pane;
+    document.querySelectorAll(".panel-box").forEach(p => p.classList.toggle("active", p.id === `pane-${activePane}`));
+    if (activePane === "herds") renderHerds();
+    else if (activePane === "transboundary") renderTb();
+    else renderLit();
+  });
+});
+
+["h-search", "h-region", "h-risk", "h-sort"].forEach(id => document.getElementById(id).addEventListener("input", renderHerds));
+["tb-search", "tb-bal"].forEach(id => document.getElementById(id).addEventListener("input", renderTb));
+["l-search", "l-region"].forEach(id => document.getElementById(id).addEventListener("input", renderLit));
+
+document.getElementById("export-csv-btn").addEventListener("click", () => {
+  if (!currentRows.length) return;
+  const keys = Object.keys(currentRows[0]);
+  const csv = [keys.join(",")].concat(currentRows.map(r => keys.map(k => `"${String(r[k] ?? "").replace(/"/g, '""')}"`).join(","))).join("\n");
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `ungulate_migration_${activePane}_v28.csv`;
+  a.click();
+});
+
+renderHerds();
+</script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>在线共享文稿 · 全球有蹄类迁徙保护研究（在研工作稿 v28）</title>
+<meta name="description" content="在线共享审阅文稿（WPS云文档）、拟冲击 Science 与 PNAS 工作摘要对照及全套 v28 高清工作图件画廊。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#22544A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2322544A'/%3E%3Cpath d='M6 21c5-2 7-10 11-10s5 5 9 2' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/portal.css">
+<style>
+.wps-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+  gap: 22px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--accent);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  align-items: center;
+}
+.wps-meta { display: grid; gap: 8px; }
+.wps-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.wps-checklist {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  padding: 15px 17px;
+  font-size: 0.85rem;
+}
+.wps-checklist ul { margin: 8px 0 0; padding-left: 1.15em; display: grid; gap: 5px; color: var(--ink-soft); }
+
+.abstract-box {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+}
+.abstract-en {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--ink);
+  background: #FAFBF9;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-top: 12px;
+}
+.sig-box {
+  margin-top: 12px;
+  background: #EEF4F1;
+  border-left: 3px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.94rem;
+}
+
+/* Working Figure Gallery */
+.fig-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.fig-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-rows: 210px 1fr;
+  cursor: zoom-in;
+  transition: transform 0.16s, border-color 0.16s;
+}
+.fig-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.fig-thumb {
+  background: #FFFFFF;
+  padding: 10px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.fig-thumb img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.fig-cap { padding: 13px 15px; display: grid; gap: 5px; align-content: start; }
+.fig-cap h3 { font-size: 0.94rem; }
+.fig-cap p { font-size: 0.81rem; color: var(--muted); line-height: 1.48; }
+
+/* Revision Timeline */
+ol.rev-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+ol.rev-list li {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 0.87rem;
+}
+ol.rev-list .ver { font-family: var(--mono); font-weight: 700; color: var(--accent); }
+
+@media (max-width: 960px) {
+  .wps-panel { grid-template-columns: 1fr; }
+  .fig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .fig-grid { grid-template-columns: 1fr; }
+  ol.rev-list li { grid-template-columns: 1fr; gap: 4px; }
+}
+</style>
+</head>
+<body>
+<div id="portal-header"></div>
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="label">Shared Working Manuscript & Target-Journal Preparation · v28</span>
+    <h1>在线共享文稿、投稿策略与工作图件<span class="en">Collaborative online review via WPS Docs, Science / PNAS target drafts & working figure gallery</span></h1>
+    <p class="lede">
+      为确保未发表手稿的学术规范与数据安全，本公开协作页面仅提供受控 <b>WPS 云文档在线协同审阅入口</b>、三刊投稿策略对照、中英文工作摘要及低敏感度工作图件预览；完整投稿包与敏感数据留在私有研究仓库内协同管理。
+    </p>
+    <div class="meta">
+      <span class="chip amber">当前状态：拟冲击 Science / PNAS 在研工作稿</span>
+      <span class="chip green">锁定口径：v28（2026-12-15）</span>
+      <span class="chip blue">126 篇逐条核验参考文献</span>
+    </div>
+  </div>
+</header>
+
+<!-- Section 1: Online Collaborative WPS Manuscript -->
+<section class="band alt" id="wps-collab">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">01 · Online Collaborative Review</span>
+      <h2>WPS 云文档在线共享文稿<span class="en">Read, comment, and track changes directly in the shared working manuscript</span></h2>
+    </div>
+
+    <div class="wps-panel">
+      <div class="wps-meta">
+        <span class="chip green">实时同步 · 支持批注与修订模式</span>
+        <h3 style="font-size:1.25rem;margin-top:4px;">Where human pressure meets ungulate migrations: routes, winter ranges, and borders</h3>
+        <p style="font-size:0.9rem;color:var(--ink-soft);">
+          当前在线共享稿已同步至最新 <b>v28</b> 数据口径（含 1,088 条跨三大洲 Movebank 真实沿轨重提、美西 72 对物种保护分化修正、18 跨境均衡系统 38.8 pp 敏感性及中国 3 群 n = 277 核验）。合作导师与受邀同行可直接在 WPS 网页端开启“审阅 / 修订模式”添加批注。
+        </p>
+        <div class="wps-actions">
+          <a class="btn" href="https://www.kdocs.cn/l/cpvNh545ZcL4" target="_blank" rel="noopener">打开 WPS 在线共享文稿 ↗</a>
+          <button class="btn ghost" type="button" id="copy-wps-btn">复制在线文档链接</button>
+          <a class="btn ghost" href="collaborators.html">查看拟邀国际合作团队 →</a>
+        </div>
+      </div>
+
+      <div class="wps-checklist">
+        <span class="label">诚邀合作者重点审阅的 4 项问题</span>
+        <ul>
+          <li><b>目标期刊定位：</b>首冲 <i>Science</i> Research Article（4,500 词上限已写满）与 <i>PNAS</i> Direct Submission（5,274 词含 Significance Statement）之间的叙事取舍。</li>
+          <li><b>跨洲代表性与亚洲补强：</b>是否联合国际团队进一步纳入青藏高原/中亚及非洲 GPS 原始轨迹，强化全球普适性论证。</li>
+          <li><b>季节保护分化表述：</b>美西黑尾鹿（−4.5 pp）与马鹿（+7.2 pp）反向分化背后的土地权属与管理机制阐释。</li>
+          <li><b>政策接口精准度：</b>围绕 GBF Target 3（30×30 连通性）与 CMS 迁徙公约的跨境治理建议是否具有直接政策落地抓手。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: Target Journal Strategy (Science / PNAS / NEE) -->
+<section class="band" id="target-journals">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">02 · Target Journal Strategy & Working Abstracts</span>
+      <h2>拟冲击期刊版本对照（<i>Science</i> / <i>PNAS</i> 优先，兼备 <i>NEE</i>）<span class="en">Compare working abstracts, word budgets, and positioning across target journals</span></h2>
+      <p class="lead">点击切换查看不同目标期刊的工作稿件定位与已定稿英文摘要（所有版本 100% 共享同一套 <code>v28</code> 实证真值与 126 篇逐条核验参考文献）。</p>
+    </div>
+
+    <div class="abstract-box">
+      <div class="tabs" id="journal-tabs">
+        <button class="tab-btn active" data-j="science" type="button">优先目标 1：Science（Research Article）</button>
+        <button class="tab-btn" data-j="pnas" type="button">优先目标 2：PNAS（Biological Sciences）</button>
+        <button class="tab-btn" data-j="nee" type="button">备选方案：Nature Ecology &amp; Evolution</button>
+      </div>
+
+      <div id="journal-meta-strip" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;"></div>
+      <div id="journal-abs-content"></div>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:20px;">
+      <table class="data-tbl" style="min-width:0;table-layout:fixed;">
+        <colgroup>
+          <col style="width:13%;">
+          <col style="width:29%;">
+          <col style="width:29%;">
+          <col style="width:29%;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>维度</th>
+            <th>Science（首冲目标）</th>
+            <th>PNAS（并行/次优目标）</th>
+            <th>Nature Ecology &amp; Evolution（备选）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>核心卖点适配</b></td>
+            <td>全球生态过程崩塌 + 美西实证 + 跨境治理 + 巴黎协定气候红利，契合综合顶刊政策与跨学科视野</td>
+            <td>美西 72 对 + 5,856 路线深度机制分析 + 跨三大洲 Movebank 沿轨，极受美国生态/保护学部编委关注</td>
+            <td>完整宏演化（203 种）× 空间贝叶斯建模 × 6 幅扩展图方法论纵深，适合作为生态专业顶刊备选</td>
+          </tr>
+          <tr>
+            <td><b>当前工作稿篇幅</b></td>
+            <td>主文 4,500 / 4,500 词 · 126 参考文献 · 6 主图</td>
+            <td>主文 5,274 词 · Abstract 226 词 · Sig. 114 词 · 126 文献</td>
+            <td>英式拼写 · 6 主图 + 6 扩展图（小写 a–d）</td>
+          </tr>
+          <tr>
+            <td><b>配套补充材料</b></td>
+            <td>Supplementary Materials + 30 表合并 <code>Data S1</code></td>
+            <td>SI Appendix + 30 表合并 <code>Dataset S1</code></td>
+            <td>Supplementary Information（含 ED Fig. 1–6）+ 30 表</td>
+          </tr>
+          <tr>
+            <td><b>冲刺关键加分项</b></td>
+            <td>吸纳美西/全球迁徙领域 1–2 支权威团队合作把关，进一步锤炼跨洲政策叙事</td>
+            <td>强化美西公共/私人土地权属分化讨论与跨洲 Movebank 面板因果辨析</td>
+            <td>已具备完整审稿级稳健性与 Outhwaite 风格全套诊断附录</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: Working Figures Gallery (9 plates with lightbox) -->
+<section class="band alt" id="figures">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">03 · Working Figures Gallery (v28)</span>
+      <h2>v28 全套工作图件高清画廊（点击全屏检视）<span class="en">Six main working figures and three methodological/diagnostic plates locked to v28 provenance</span></h2>
+      <p class="lead">以下均为正在筹备投稿的 <b>v28 工作图件（Working Figures）</b>，涵盖 6 幅主图与 3 幅关键方法/诊断补充图；点击任意卡片可在全屏灯箱中放大审阅文字、误差线与地图细节。</p>
+    </div>
+
+    <div class="fig-grid" id="fig-gallery"></div>
+  </div>
+</section>
+
+<!-- Section 4: Version Evolution Log -->
+<section class="band" id="revisions">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">04 · Manuscript Version & Audit Trail</span>
+      <h2>工作稿核心演进与法医级核查记录<span class="en">Key analytical upgrades leading to the locked v28 pre-submission working package</span></h2>
+    </div>
+    <ol class="rev-list">
+      <li>
+        <span class="ver">v28 · 2026-12-15</span>
+        <div><b>跨三大洲 1,088 条 Movebank 真实沿轨 GEE 重提与全口径闭环：</b>彻底消除旧版质心回退，按 24 点 1 km 与 60 顶点 1 km 折线重提 300 m gHM v3（位移 −21.7% 至 −24.6%/SD，非洲+冰岛 −30.8%，同动物面板 −19.4%，曲折度 +10.0–11.7%）；同期将 <i>Science</i> / <i>PNAS</i> / <i>NEE</i> 三版主文、126 篇参考文献与 30 表数据集 100% 对齐。</div>
+      </li>
+      <li>
+        <span class="ver">v26 · 2026-12-14</span>
+        <div><b>中国迁徙有蹄类敏感性扩展（n = 277）与 72 对物种保护分化修正：</b>增补青藏高原藏羚羊、普氏原羚与蒙古野驴/鹅喉羚 3 群核验（斜率稳定于 −18.8%）；严格按物种拆分美西 72 对越冬地保护覆盖，揭示总体 −1.8 pp（P = 0.089）背后黑尾鹿 −4.5 pp（P = 0.0046）与马鹿 +7.2 pp 的显著分化。</div>
+      </li>
+      <li>
+        <span class="ver">v21 · 2026-12-12</span>
+        <div><b>跨境升主图与双侧 ≥5% 均衡敏感性：</b>将 49 走廊几何跨境切分（18 套系统）升级为主图，以 Mara–Loita（100% vs 26%）和 Versoix–Haut-Jura（77% vs 19%）替代存在 WDPA 漏报的早期案例，并补跑 2°/1° 高阶空间块（Moran's <i>I</i> = −0.05）。</div>
+      </li>
+      <li>
+        <span class="ver">v16 · 2026-12-09</span>
+        <div><b>128 群空间测量几何与 1,028 中国保护地融合：</b>揭示 50 km (−18.4%) → 10 km (−10.4%) → 走廊内 (−6.0%) 阶梯衰减；融合中国 1,028 处保护地并单列 173 个数据缺失格网，修正早期格网分型口径。</div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<div id="portal-footer"></div>
+
+<script src="assets/portal_shell.js"></script>
+<script>
+PortalShell.mountHeader("manuscript", [
+  ["wps-collab", "WPS 在线共享稿"],
+  ["target-journals", "三刊策略与摘要"],
+  ["figures", "工作图件画廊"],
+  ["revisions", "版本演进记录"],
+  ["contact", "协作联系"]
+]);
+PortalShell.mountFooter();
+PortalShell.setupLightbox();
+
+document.getElementById("copy-wps-btn").addEventListener("click", async e => {
+  try {
+    await navigator.clipboard.writeText(PortalShell.WPS_URL);
+    e.target.textContent = "已复制 WPS 链接";
+    setTimeout(() => { e.target.textContent = "复制在线文档链接"; }, 1800);
+  } catch (err) {
+    e.target.textContent = "请手动复制";
+  }
+});
+
+const JOURNALS = {
+  science: {
+    badges: [
+      { cls: "green", text: "拟投栏目：Research Article" },
+      { cls: "blue", text: "主文 4,500 / 4,500 词" },
+      { cls: "amber", text: "126 篇逐条核验参考文献 · 6 主图" }
+    ],
+    abstract: "Seasonal ungulate migrations sustain terrestrial ecosystems worldwide, yet migration loss often unfolds before it registers in species range maps. Integrating functional traits across 203 ungulate species with 274 tracked herds of 31 species, 1,088 verified GPS tracks across three continents, 300 m human-modification layers, harmonized national and global protected areas, and multi-model climate projections, we show where anthropogenic pressure converges along the annual cycle and where protection breaks down. After accounting for body mass and phylogeny, migratory species retain distinct ecological roles without excess species-level range contraction. Within species, however, each standard deviation of surrounding 50 km modification corresponds to a 19.2% shorter migration (95% credible interval, 9.6 to 28.0%), attenuating from 18.4% at 50 km to 6.0% within surviving corridors, while along-track GPS exposure shortens annual displacement by 21.7 to 24.6% and increases path tortuosity by 10.0 to 11.7%. Western US winter ranges carry 1.32 times the modification of their corridors, with mule deer facing a 4.5-percentage-point winter protection shortfall (14.9% versus 19.4%). Across 49 mapped systems, 18 cross national borders with an 18.3-percentage-point median national protection gap (38.8 points across balanced systems). Seventy-one herds facing high modification and high projected climate novelty have only 12.4% median protection, yet strong emissions mitigation cuts projected corridor climate novelty by 63.0%. Securing migrations requires protecting seasonal endpoints, coordinating transboundary governance, and mitigating climate extremes."
+  },
+  pnas: {
+    badges: [
+      { cls: "green", text: "拟投学部：Biological Sciences / Ecology" },
+      { cls: "blue", text: "Abstract 226 词 + Significance 114 词" },
+      { cls: "amber", text: "主文 5,274 词 · 126 参考文献 · 6 主图" }
+    ],
+    significance: "Significance Statement (114 words): Long-distance migrations of terrestrial mammals are disappearing faster than the species that perform them, threatening nutrient cycling, wildfire regulation, and carnivore food webs. By linking global trait analyses, 274 migratory herds, 1,088 individual GPS trajectories across three continents, harmonized protected-area networks, and multi-model climate projections, we demonstrate that corridor-only planning misses where threats concentrate. Human pressure compresses migrations across surrounding landscapes, intensifies on low-elevation winter ranges, forces individual GPS detours, and fractures sharply at national borders. Nearly three-quarters of mapped corridor area remains unprotected, and herds facing combined human and climatic pressures receive minimal protection. Durable conservation under global 30×30 targets requires safeguarding winter ranges, aligning transboundary protection, and pursuing deep emissions reductions.",
+    abstract: "Terrestrial ungulate migrations perform irreplaceable ecosystem functions, yet conservation assessments focused on species range maps or narrow corridor polygons obscure where human pressures act across the annual cycle. Combining phylogenetic comparative analyses across 203 species with 274 migratory herds (31 species), 1,088 verified Movebank GPS tracks across North America, Africa, Eurasia, and Iceland, 300 m human-modification data, harmonized global and Chinese protected areas, and ISIMIP3b climate projections, we evaluate migration vulnerability from macroevolutionary to individual scales. Controlling for body mass and phylogeny eliminates excess species-level range contraction among migrants while preserving elevated group size, grass reliance, functional distinctiveness, and predator richness. Within species, surrounding 50 km human modification reduces migration distance by 19.2% per standard deviation (−35.2% outside North America), decaying sharply toward surviving corridor interiors (−6.0%), while true along-track GPS exposure shortens annual displacement (−21.7% to −24.6%) and elevates tortuosity (+10.0% to +11.7%). In the western United States (72 pairs), winter ranges experience 1.32 times the modification of corridors, with mule deer winter ranges significantly underprotected (−4.5 percentage points). Eighteen of 49 mapped systems cross international borders, exhibiting an 18.3-percentage-point median national protection disparity (38.8 points across balanced systems). Seventy-one double-exposed herds hold 12.4% median protection, although SSP1-2.6 mitigation reduces projected corridor climate novelty by 63.0% and eliminates concurrent high multi-hazard exposure."
+  },
+  nee: {
+    badges: [
+      { cls: "green", text: "备选期刊：Nature Ecology & Evolution (Article)" },
+      { cls: "blue", text: "英式拼写 · 6 主图 + 6 扩展图 (ED Fig. 1–6)" },
+      { cls: "amber", text: "含 Outhwaite 风格全套诊断与敏感性附录" }
+    ],
+    abstract: "Seasonal ungulate migrations are declining worldwide, yet it remains unclear whether migration loss registers in species-level range maps, where along the annual cycle anthropogenic pressures concentrate, how protection breaks across national borders, and where future climate extremes compound current human threats. Integrating phylogenetic comparative analyses for 203 ungulate species with 274 migratory herds (31 species), 1,088 verified multi-continent GPS trajectories, 300 m human-modification layers, harmonised global and Chinese protected areas, and multi-model climate projections, we show that migrants retain mass-independent ecological distinctiveness without excess species-level range loss. Within species, each standard deviation of surrounding 50 km modification corresponds to a 19.2% shorter migration (95% credible interval, 9.6–28.0%), attenuating from −18.4% at 50 km to −6.0% inside surviving corridors, whereas true along-track GPS exposure reduces displacement by 21.7–24.6% and increases path tortuosity by 10.0–11.7%. Western US winter ranges carry 1.32 times the modification of corridors, with mule deer winter protection lagging corridors by 4.5 percentage points. Eighteen of 49 mapped systems cross national borders with an 18.3-percentage-point median protection gap (38.8 points across balanced systems). Seventy-one double-exposed herds hold 12.4% median protection, whilst strong emissions mitigation cuts projected corridor climate novelty by 63.0%."
+  }
+};
+
+function renderJournal(key) {
+  const j = JOURNALS[key];
+  document.getElementById("journal-meta-strip").innerHTML = j.badges.map(b => `<span class="chip ${b.cls}">${b.text}</span>`).join("");
+  document.getElementById("journal-abs-content").innerHTML =
+    (j.significance ? `<div class="sig-box">${j.significance}</div>` : "") +
+    `<div class="abstract-en">${j.abstract}</div>`;
+}
+document.querySelectorAll("#journal-tabs .tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#journal-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderJournal(btn.dataset.j);
+  });
+});
+renderJournal("science");
+
+const FIGS = [
+  { file: "Fig1.png", title: "Working Fig. 1 · 203 种宏演化与路径分析", cap: "100 棵系统发育树下控制体重前后的性状对比与 50 棵树路径模型 M7（生态功能显著独特、分布收缩效应归零）。" },
+  { file: "Fig2.png", title: "Working Fig. 2 · 全球 274 群分布与景观压缩", cap: "274 群（31 种、7 大区）地理分布、周边 50 km 压缩效应（−19.2%/SD）与 8 项压力源 Shapley 84.0% 分解。" },
+  { file: "Fig3.png", title: "Working Fig. 3 · 越冬地瓶颈与双源 GPS 机制", cap: "美西 72 对越冬地改造（1.32×）与物种保护分化、5,856 路线绕避效应及跨三大洲 1,088 条 Movebank 真实沿轨验证。" },
+  { file: "Fig4.png", title: "Working Fig. 4 · 49 走廊与 18 跨境保护断层", cap: "LSIB 几何切分识别 18 套跨境迁徙系统、双侧保护覆盖落差（18.3 pp / 均衡 38.8 pp）与 50 km 边境陷阱富集。" },
+  { file: "Fig5.png", title: "Working Fig. 5 · 保护覆盖缺口与 Type I–IV 分型", cap: "融合中国 1,028 处保护地后的全球保护覆盖现状（73.1% 走廊未保护）与 0.5° 格网优先级分型。" },
+  { file: "Fig6.png", title: "Working Fig. 6 · ISIMIP3b 气候极端与 71 群双重挤压", cap: "热浪 2030 中位涌现、SSP5-8.5 下 57.1% 并发多灾种、SSP1-2.6 减排红利（−63.0%）及 71 群双重挤压保护缺口（12.4%）。" },
+  { file: "FigS2_workflow.png", title: "Working Fig. S2 · 五维分析工作流与数据漏斗", cap: "六级数据去重审计门禁、空间测量几何设计与跨尺度模型耦合流程。" },
+  { file: "FigS5_diagnostics.png", title: "Working Fig. S5 · 空间自相关、留一法与稳健性诊断", cap: "2°/1° 空间块残差检验（Moran's I = −0.05）、中国增补 n = 277 敏感性与聚类自助法复核。" },
+  { file: "FigS6_movebank.png", title: "Working Fig. S6 · 1,088 条 Movebank 真实沿轨审计", cap: "24 点 1 km 与 60 顶点 1 km 折线沿轨重提结果对比旧版质心回退，跨三大洲与同一动物面板全口径核验。" }
+];
+document.getElementById("fig-gallery").innerHTML = FIGS.map(f => `
+  <article class="fig-card" onclick="openLightbox('assets/figures/${f.file}', '${f.title} — ${f.cap}')">
+    <div class="fig-thumb"><img src="assets/figures/${f.file}" alt="${f.title}" loading="lazy"></div>
+    <div class="fig-cap">
+      <h3>${f.title}</h3>
+      <p>${f.cap}</p>
+    </div>
+  </article>
+`).join("");
+</script>
+</body>
+</html>
