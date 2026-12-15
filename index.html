@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>研究总览 · 全球有蹄类迁徙保护研究（在研工作稿 v28）</title>
+<title>研究总览 · 全球有蹄类迁徙保护研究（在研工作稿 v30）</title>
 <meta name="description" content="全球陆生有蹄类季节迁徙保护研究专题门户：研究背景、动态迁徙生态框架、真实地图底图 GPS 回放、在线共享文稿及拟邀国际合作团队档案。">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#22544A">
@@ -114,14 +114,42 @@
 .scene-body { padding: 16px 18px; display: grid; gap: 6px; align-content: start; }
 .scene-body p { font-size: 0.86rem; color: var(--ink-soft); }
 
-/* Living Animated Ecological Framework Stage */
+/* Living Cinematic Ecological Theater */
 .eco-stage-wrap {
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 12px;
-  padding: 18px;
+  border-radius: 14px;
+  padding: 20px;
   box-shadow: var(--shadow);
 }
+.species-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.sp-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  cursor: pointer;
+  font: inherit;
+  transition: all 0.16s ease;
+}
+.sp-btn:hover { border-color: var(--accent); background: #fff; }
+.sp-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.sp-btn img { height: 30px; width: 38px; object-fit: contain; flex-shrink: 0; opacity: 0.9; }
+.sp-btn b { display: block; font-size: 0.88rem; color: var(--ink); line-height: 1.25; }
+.sp-btn small { display: block; font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
 .eco-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -132,24 +160,28 @@
 }
 .eco-canvas-box {
   position: relative;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
-  border: 1px solid #C8D4CE;
-  background: linear-gradient(180deg, #DDEAF2 0%, #EEF4F0 52%, #E8E3D4 100%);
+  border: 1px solid #243336;
+  background: #101A1C;
+  box-shadow: 0 14px 36px rgba(14, 24, 23, 0.16);
 }
 #eco-framework-canvas { width: 100%; height: auto; display: block; }
 .eco-caption-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 20px;
+  gap: 8px 20px;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 14px;
-  background: #F4F7F5;
-  border-top: 1px solid var(--rule);
-  font-size: 0.84rem;
-  color: var(--ink-soft);
+  padding: 11px 16px;
+  background: #152124;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.83rem;
+  color: rgba(235, 243, 240, 0.9);
 }
+.eco-caption-bar b { color: #9ED6C3; }
+.btn.cinema { background: #1B3B36; color: #F2FAF7; border-color: #2B5C54; }
+.btn.cinema.on { background: #B24A38; border-color: #B24A38; color: #fff; }
 .eco-modules {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -247,9 +279,11 @@
 
 @media (max-width: 960px) {
   .eco-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .species-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
   .eco-modules { grid-template-columns: 1fr; }
+  .species-bar { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -263,12 +297,12 @@
   <div class="hero-inner">
     <div class="wrap">
       <div class="hero-badges">
-        <span class="hero-badge warn">在研工作稿 · Working Manuscript v28</span>
+        <span class="hero-badge warn">在研工作稿 · Working Manuscript v30</span>
         <span class="hero-badge">拟冲击 Science / PNAS（兼备 NEE）</span>
         <span class="hero-badge">203 物种 · 274 迁徙畜群 · 1,088 条跨洲 Movebank 真实 GPS</span>
       </div>
-      <h1>人类压力与全球有蹄类迁徙的相遇：<br>廊道、越冬地与国界保护断层</h1>
-      <p class="en-title">Where human pressure meets ungulate migrations: routes, winter ranges, and borders</p>
+      <h1>人类压力与全球有蹄类迁徙的相遇：<br>廊道、季节栖息地与国界保护断层</h1>
+      <p class="en-title">Where human pressure meets ungulate migrations: routes, seasonal ranges, and borders</p>
       <p class="lede">
         本专题网站系统展示一项正在筹备冲击 <i>Science</i> / <i>PNAS</i> 的全球陆生有蹄类季节迁徙保护研究：整合系统发育比较分析、全球 274 群 300 m 人类改造遥感、跨三大洲 1,088 条真实 GPS 沿轨暴露、49 套映射走廊国界切分及 ISIMIP3b 多情景气候极端预测，厘清人类压力究竟在年度迁徙周期的哪一环节汇聚、保护网络在何处断裂。
       </p>
@@ -285,8 +319,8 @@
 <section class="band alt" style="padding-block: 30px;">
   <div class="wrap">
     <div class="draft-banner" style="margin-bottom: 20px;">
-      <div><b>研究稿状态说明：</b>本站呈现的统计结果、地图与图件均为 <b>v28（2026-12-15）</b>投稿前冲刺工作稿，旨在供合作导师、同行专家与拟邀国际合作团队检视数据口径、体验真实 GPS 交互模型并参与审阅修订；尚未正式发表，请勿外传或直接引用。</div>
-      <a class="btn sm" href="https://www.kdocs.cn/l/ce1nY5TzIn7p" target="_blank" rel="noopener">打开 WPS 协同文稿（Science v29） ↗</a>
+      <div><b>研究稿状态说明：</b>本站呈现的统计结果、地图与图件均同步至 <b>v30（2026-12-15）</b>投稿前工作稿，供合作导师、同行专家与拟邀国际合作团队核查数据口径、浏览真实 GPS 交互模型并参与审阅修订；文稿尚未发表，请勿外传或直接引用。</div>
+      <a class="btn sm" href="https://www.kdocs.cn/l/ce1nY5TzIn7p" target="_blank" rel="noopener">打开 WPS 协同文稿（Science v30） ↗</a>
     </div>
     <div class="kpi-strip">
       <div class="kpi-card">
@@ -326,7 +360,7 @@
       <a class="way-card" href="manuscript.html">
         <span class="no">02 · SHARED MANUSCRIPT</span>
         <h3>在线共享文稿与三刊投稿策略</h3>
-        <p>直连 WPS 在线协同修订文档，对照拟冲击 <i>Science</i> / <i>PNAS</i>（兼备 <i>NEE</i>）三版工作摘要、修订记录与 9 幅 v28 高清工作图件。</p>
+        <p>直连 WPS 在线协同修订文档，对照拟冲击 <i>Science</i> / <i>PNAS</i>（兼备 <i>NEE</i>）三版工作摘要、修订记录与 9 幅 v30 高清工作图件。</p>
         <span class="go">查看共享文稿与图件 →</span>
       </a>
       <a class="way-card" href="collaborators.html">
@@ -352,7 +386,7 @@
       <span class="label">01 · Background, Knowledge Gaps & Research Questions</span>
       <h2>研究背景、现实图景与三大科学问题<span class="en">Why global ungulate migrations vanish long before species go extinct</span></h2>
       <p class="lead">
-        季节性长距离迁徙是陆地生态系统最壮观的生态过程之一。从非洲塞伦盖蒂数百万头角马与斑马追随雨季草浪、北美落基山黑尾鹿与叉角羚在高山与河谷间翻越山脊，到青藏高原藏羚羊长途跋涉赴可可西里产仔，迁徙有蹄类通过远距离搬运生物量与养分、调控野火与植被异质性并维系顶级捕食者网络，支撑着远高于定居同种的种群规模。然而，迁徙路线高度依赖代际社会学习，一旦被道路、围栏、定居点或极端气候阻断，生态功能往往在物种尚未濒危之前便不可逆转地崩塌。
+        季节性长距离迁徙是陆地生态系统最显著的生态过程之一。从非洲塞伦盖蒂数百万头角马与斑马追随雨季草浪、北美落基山黑尾鹿与叉角羚在高山与河谷间往返，到青藏高原藏羚羊长途跋涉赴可可西里产仔，迁徙有蹄类通过远距离搬运生物量与养分、调控野火与植被异质性并维系大型食肉动物网络，支撑着远高于定居同种的种群规模。然而，迁徙路线高度依赖代际社会学习，一旦被道路、围栏、定居点或极端气候阻断，生态功能往往在物种尚未濒危之前便难以逆转地衰退。
       </p>
     </div>
 
@@ -427,37 +461,58 @@
   </div>
 </section>
 
-<!-- Section 2: Animated Living Ecological Profile & Research Framework -->
+<!-- Section 2: Documentary Species-Specific Living Ecological Theater & Framework -->
 <section class="band alt" id="framework">
   <div class="wrap">
     <div class="sec-head">
-      <span class="label">02 · Living Ecological Profile & Five-Module Framework</span>
-      <h2>动态迁徙生态剖面与五维研究框架<span class="en">Watch migratory ungulate herds move across elevation gradients, barriers, national borders & climate extremes</span></h2>
+      <span class="label">02 · Documentary Species Theater & Five-Module Framework</span>
+      <h2>分物种纪录片级迁徙剖面与五维研究框架<span class="en">Species-specific elevation, tundra, savanna & plains migrations with documentary storyboard tour</span></h2>
       <p class="lead">
-        下方示意图结合真实物种剪影队列与动态地形剖面，可视化展示迁徙有蹄类如何沿“高山夏季草甸 ↔ 公路围栏瓶颈 ↔ 低海拔越冬河谷 ↔ 跨国界保护区”完成年度往返。点击切换不同季节与未来气候情境，观察迁徙动物队列的实时移动、绕避减速与气候热浪响应。
+        不同生境的有蹄类面对截然不同的地形梯度与人类障碍。下方按 4 个代表物种构建独立生态剧场，依据实时移动向量与地形坡度校准个体朝向与步伐；可切换任意物种与季节/气候情境，或开启<b>纪录片自动分镜巡航</b>，直观观察夏/廊/冬三类功能区分化、障碍绕避、跨境断层与气候减排效应。
       </p>
     </div>
 
     <div class="eco-stage-wrap">
+      <!-- Row 1: 4 Species Ecological Theaters -->
+      <div class="species-bar" id="eco-species-bar" role="tablist" aria-label="选择迁徙物种剧场">
+        <button class="sp-btn active" data-sp="muledeer" type="button">
+          <img src="assets/icons/muledeer.png" alt="黑尾鹿剪影">
+          <span><b>落基山 · 黑尾鹿</b><small><i>O. hemionus</i> · 垂直山地 1.55× 越冬改造</small></span>
+        </button>
+        <button class="sp-btn" data-sp="caribou" type="button">
+          <img src="assets/icons/caribou.png" alt="驯鹿剪影">
+          <span><b>北极苔原 · 驯鹿</b><small><i>R. tarandus</i> · 跨林线 5.4× 季节压力差</small></span>
+        </button>
+        <button class="sp-btn" data-sp="wildebeest" type="button">
+          <img src="assets/icons/wildebeest.png" alt="蓝角马剪影">
+          <span><b>东非草原 · 角马与斑马</b><small><i>C. taurinus</i> · 塞伦盖蒂–马拉 74 pp 跨境差</small></span>
+        </button>
+        <button class="sp-btn" data-sp="pronghorn" type="button">
+          <img src="assets/icons/pronghorn.png" alt="草原叉角羚剪影">
+          <span><b>高原盆地 · 草原叉角羚</b><small><i>A. americana</i> · 23 m 平坦地貌全周期低保护</small></span>
+        </button>
+      </div>
+
+      <!-- Row 2: Season / Climate Scenario Controls + Documentary Tour -->
       <div class="eco-toolbar">
         <div class="tabs" id="eco-mode-tabs">
-          <button class="tab-btn active" data-mode="spring">春季上迁（赴夏季产仔地）</button>
-          <button class="tab-btn" data-mode="autumn">秋季下迁（夏/廊/冬三区对比）</button>
-          <button class="tab-btn" data-mode="barrier">公路围栏与国界断层</button>
-          <button class="tab-btn" data-mode="ssp585">2085 高排放热浪多灾种</button>
-          <button class="tab-btn" data-mode="ssp126">SSP1-2.6 减排与跨境协同</button>
+          <button class="tab-btn active" data-mode="spring" type="button">春季迁徙（赴产仔/雨季地）</button>
+          <button class="tab-btn" data-mode="autumn" type="button">秋季回迁（越冬/旱季地）</button>
+          <button class="tab-btn" data-mode="ssp585" type="button">2085 高排放热浪（SSP5-8.5）</button>
+          <button class="tab-btn" data-mode="ssp126" type="button">SSP1-2.6 减排与生态通道</button>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button class="btn sm cinema" id="eco-cinema-btn" type="button">▶ 纪录片自动分镜</button>
           <button class="btn sm ghost" id="eco-toggle-play" type="button">暂停动画</button>
-          <a class="btn sm" href="interactive.html#gps-lab">查看真实地图 GPS 回放 →</a>
+          <a class="btn sm" href="interactive.html#gps-lab">真实地图 GPS 回放 →</a>
         </div>
       </div>
 
       <div class="eco-canvas-box">
-        <canvas id="eco-framework-canvas" width="1120" height="430" aria-label="全球有蹄类动态迁徙生态剖面与研究框架示意图"></canvas>
+        <canvas id="eco-framework-canvas" width="1120" height="470" aria-label="分物种纪录片级迁徙生态剖面示意图"></canvas>
         <div class="eco-caption-bar">
-          <span id="eco-status-text"><b>当前情境 · 春季上迁（全周期并置框架）：</b>迁徙畜群在夏季产仔/繁殖地、迁徙走廊与冬季越冬地三类功能区之间往返；本研究不做先验预设，平行检验三类功能区的人类改造与保护覆盖分化。</span>
-          <span class="num" style="color:var(--accent);font-weight:600;" id="eco-metric-pill">景观压缩 −19.2%/SD · 夏/廊/冬三区并置实证检验</span>
+          <span id="eco-status-text"><b>数据依据：</b>USGS 西部迁徙 23 群（2,540 条方向路线）+ 72 对季节多边形</span>
+          <span class="num" style="color:#9ED6C3;font-weight:600;" id="eco-metric-pill">USGS 14 群冬季改造 1.55× · 72 对越冬保护 −4.5 pp (P = 0.0046)</span>
         </div>
       </div>
 
@@ -507,13 +562,13 @@
   </div>
 </section>
 
-<!-- Section 3: Five Core Findings (v28 Locked Provenance) -->
+<!-- Section 3: Five Core Findings (v30 Locked Provenance) -->
 <section class="band" id="findings">
   <div class="wrap">
     <div class="sec-head">
-      <span class="label">03 · Core Empirical Findings (Locked v28)</span>
+      <span class="label">03 · Core Empirical Findings (Locked v30)</span>
       <h2>五大核心实证发现<span class="en">Convergent evidence from species traits, global herds, GPS tracks, national borders, and climate projections</span></h2>
-      <p class="lead">全部结果严格锁定 <b>v28（2026-12-15）</b>定稿数据与模型口径；点击任一发现可前往交互实验室操作对应原始数据图表。</p>
+      <p class="lead">全部结果严格锁定 <b>v30（2026-12-15）</b>实证数据与模型口径；点击任一发现可前往交互实验室操作对应原始数据图表。</p>
     </div>
 
     <div class="grid-2">
@@ -653,428 +708,726 @@ PortalShell.mountFooter();
 PortalShell.setupLightbox();
 
 /* =========================================================================
-   Interactive Living Ecological Profile Canvas:
-   Real ungulate silhouettes moving smoothly along mountain-to-valley &
-   transboundary routes, reacting to fences/roads and climate particles.
+   Documentary Species-Specific Living Ecological Theater (v30)
+   - 4 ecologically accurate, independent species biomes (no mixed species)
+   - Physically verified silhouette facing (NATIVE_FACING checked per PNG)
+     and rigid-body terrain slope alignment (never walks backward!)
+   - Cinematic widescreen letterbox, atmospheric lighting, particles &
+     auto-playing 6-scene documentary storyboard mode.
    ========================================================================= */
-(function initLivingEcoDiagram() {
+(function initDocumentaryEcoTheater() {
   const canvas = document.getElementById("eco-framework-canvas");
   const ctx = canvas.getContext("2d");
   const W = canvas.width, H = canvas.height;
 
-  // Load real transparent ungulate silhouettes
-  const iconNames = ["muledeer", "wildebeest", "chiru", "caribou", "elk", "pronghorn"];
+  // Empirically verified native head-facing direction of each PNG icon:
+  // -1 = head faces LEFT in source image, +1 = head faces RIGHT in source image
+  const NATIVE_FACING = {
+    muledeer: -1,
+    wildebeest: -1,
+    zebra: -1,
+    pronghorn: -1,
+    elk: -1,
+    caribou: +1,
+    chiru: +1,
+    saiga: -1
+  };
+
   const icons = {};
-  iconNames.forEach(k => {
+  Object.keys(NATIVE_FACING).forEach(k => {
     const img = new Image();
     img.src = `assets/icons/${k}.png`;
     icons[k] = img;
   });
 
-  const MODES = {
-    spring: {
-      dir: -1, // valley (right) -> alpine meadow (left)
-      snowLine: 0.25,
-      greenBoost: 1.0,
-      heatLevel: 0.0,
-      barrierGlow: 0.45,
-      borderGlow: 0.45,
-      mitigationGlow: 0.0,
-      status: "<b>当前情境 · 春季上迁（全周期并置框架）：</b>迁徙畜群在夏季产仔/繁殖地、迁徙走廊与冬季越冬地三类功能区之间往返；本研究不做先验预设，平行检验三类功能区的人类改造与保护覆盖分化。",
-      pill: "全周期三区并置 · 沿轨保护地延长位移 +16.0% 至 +25.7%"
+  // 4 Independent Species Ecological Theaters
+  const THEATERS = {
+    muledeer: {
+      code: "SCENE 01 / 04 · ROCKY MOUNTAINS, WYOMING",
+      title: "落基山脉 · 黑尾鹿（Odocoileus hemionus）",
+      sourceNote: "数据依据：USGS 美西 23 群（2,540 条方向路线，23/23 夏季海拔更高）+ 72 对官方季节多边形",
+      elevTag: "2,700 m 高山产仔草甸 ↔ 1,800 m 越冬河谷",
+      metricPill: "USGS 14 群冬季改造 1.55× · 72 对越冬保护 −4.5 pp (P = 0.0046)",
+      biome: "mountain",
+      hasHighway: true,
+      hasHouses: true,
+      hasBorder: false,
+      hasRiver: false,
+      zones: [
+        { x: 38, w: 300, fill: "rgba(34, 108, 86, 0.16)", stroke: "rgba(34, 108, 86, 0.50)", title: "夏季高山产仔草甸", sub: "gHM 0.048 · 国家森林与保护地较多", col: "#1E594A" },
+        { x: 400, w: 268, fill: "rgba(178, 74, 56, 0.08)", stroke: "rgba(178, 74, 56, 0.40)", title: "中段迁徙廊道（公路/围栏）", sub: "gHM 0.048 · 中段改造致曲折度 +3.3%/SD", col: "#A33E2E" },
+        { x: 730, w: 345, fill: "rgba(178, 74, 56, 0.13)", stroke: "rgba(178, 74, 56, 0.48)", title: "低海拔越冬河谷（居民点/农牧）", sub: "gHM 0.075 (1.55×) · 越冬保护缺口 −4.5 pp", col: "#8E3426" }
+      ],
+      agents: [
+        { u: 0.10, icon: "muledeer", size: 30, speed: 0.00056, lane: -6, phase: 0.0, lead: true },
+        { u: 0.19, icon: "muledeer", size: 25, speed: 0.00055, lane: 6, phase: 1.2 },
+        { u: 0.28, icon: "muledeer", size: 27, speed: 0.00056, lane: -4, phase: 2.3 },
+        { u: 0.42, icon: "muledeer", size: 22, speed: 0.00054, lane: 7, phase: 3.4 },
+        { u: 0.61, icon: "muledeer", size: 29, speed: 0.00056, lane: -5, phase: 4.5, lead: true },
+        { u: 0.72, icon: "muledeer", size: 24, speed: 0.00055, lane: 5, phase: 5.1 },
+        { u: 0.84, icon: "muledeer", size: 27, speed: 0.00056, lane: -3, phase: 0.9 }
+      ],
+      profileY(u) {
+        // Left high mountain (y≈168) descending smoothly to right winter valley (y≈335)
+        return 172 + 162 * Math.pow(u, 0.88) - 18 * Math.sin(u * Math.PI * 2.0);
+      },
+      narratives: {
+        spring: { dir: -1, sub: "春季冰雪消融，黑尾鹿群追随“绿波”由低海拔河谷向高山产仔草甸攀登；穿越公路与围栏时路径明显弯折减速。", dirLabel: "◀━━ 春季上迁：越冬河谷 → 高山产仔草甸（全员昂首爬坡）" },
+        autumn: { dir: +1, sub: "深秋大雪封山，黑尾鹿群调转方向沿坡下行进入河谷越冬地——该处人类改造强度达夏/廊段的 1.55 倍，保护覆盖低 4.5 个百分点。", dirLabel: "━━▶ 秋季下迁：高山草甸 → 越冬河谷（全员调头沿坡下行）" },
+        ssp585: { dir: +1, sub: "SSP5-8.5 高排放下，热浪与野火提前压缩山地牧草窗口，迫使鹿群更早退入高改造河谷，加剧人兽冲突与屏障死亡风险。", dirLabel: "━━▶ 2085 高排放（SSP5-8.5）：热浪野火叠加低谷开发挤压" },
+        ssp126: { dir: -1, sub: "SSP1-2.6 深度减排可削减 63% 走廊气候新颖性；配合公路野生动物天桥与河谷保护地役权，山地迁徙链条得以维系。", dirLabel: "◀━━ SSP1-2.6 减排 + 生态通道：贯通公路瓶颈并缓冲气候风险" }
+      }
     },
-    autumn: {
-      dir: 1, // alpine (left) -> winter valley (right)
-      snowLine: 0.72,
-      greenBoost: 0.25,
-      heatLevel: 0.0,
-      barrierGlow: 0.65,
-      borderGlow: 0.55,
-      mitigationGlow: 0.0,
-      status: "<b>当前情境 · 秋季下迁（三区实证分化）：</b>实证对比显示，山地与高纬类群（驯鹿、黑尾鹿、红鹿）冬季承压高于夏季产仔地，但草原叉角羚三季改造持平、全周期保护均偏低，马鹿保护方向亦与黑尾鹿相反。",
-      pill: "Movebank 231 全年轨 + USGS 23 群/72 对三区并置"
+
+    caribou: {
+      code: "SCENE 02 / 04 · ARCTIC TUNDRA & BOREAL FOREST",
+      title: "北极苔原—泰加林 · 驯鹿（Rangifer tarandus）",
+      sourceNote: "数据依据：Movebank 跨北美与冰岛 207 条完整生态年度实轨（4 月–次年 3 月，300 m gHM v3 + WDPA）",
+      elevTag: "1,444 m 苔原产仔地 ↔ 1,328 m 泰加林越冬带",
+      metricPill: "Movebank 207 条全年实轨 · 冬季改造 5.4×（0.0284 vs 0.0053）",
+      biome: "tundra",
+      hasHighway: true,
+      hasHouses: false,
+      hasBorder: false,
+      hasRiver: false,
+      zones: [
+        { x: 38, w: 305, fill: "rgba(38, 114, 108, 0.16)", stroke: "rgba(38, 114, 108, 0.50)", title: "北极苔原夏季产仔地（6–8 月）", sub: "gHM 0.0053 · WDPA 保护覆盖 18.8%", col: "#1C5A58" },
+        { x: 398, w: 280, fill: "rgba(43, 89, 122, 0.12)", stroke: "rgba(43, 89, 122, 0.45)", title: "跨林线迁徙走廊（4–5 & 9–11 月）", sub: "gHM 0.0184 · WDPA 保护覆盖 14.8%", col: "#255070" },
+        { x: 735, w: 340, fill: "rgba(178, 74, 56, 0.13)", stroke: "rgba(178, 74, 56, 0.48)", title: "南缘泰加林越冬地（12–2 月）", sub: "gHM 0.0284 (5.4×) · WDPA 降至 12.3%", col: "#8E3426" }
+      ],
+      agents: [
+        { u: 0.09, icon: "caribou", size: 35, speed: 0.00050, lane: -6, phase: 0.2, lead: true },
+        { u: 0.20, icon: "caribou", size: 30, speed: 0.00049, lane: 6, phase: 1.5 },
+        { u: 0.33, icon: "caribou", size: 33, speed: 0.00050, lane: -4, phase: 2.7 },
+        { u: 0.52, icon: "caribou", size: 28, speed: 0.00049, lane: 7, phase: 3.9 },
+        { u: 0.67, icon: "caribou", size: 34, speed: 0.00050, lane: -5, phase: 4.8, lead: true },
+        { u: 0.80, icon: "caribou", size: 31, speed: 0.00049, lane: 5, phase: 5.5 }
+      ],
+      profileY(u) {
+        // Gentle subarctic undulating plateau sloping slightly southward
+        return 250 + 56 * u - 16 * Math.sin(u * Math.PI * 2.6);
+      },
+      narratives: {
+        spring: { dir: -1, sub: "春季融雪期，207 条跨北美与冰岛全年 GPS 轨迹记录驯鹿穿越泰加林北上开阔苔原产仔，躲避人类干扰（改造仅 0.0053）。", dirLabel: "◀━━ 春季北迁：南缘泰加林 → 北极苔原产仔地" },
+        autumn: { dir: +1, sub: "冬季来临，驯鹿南迁进入泰加林越冬带；人类改造跃升至夏季的 5.4 倍（P = 6.5×10⁻³³），保护覆盖由 18.8% 跌至 12.3%。", dirLabel: "━━▶ 秋季南迁：极地苔原 → 南缘林带越冬地（5.4× 改造递增）" },
+        ssp585: { dir: +1, sub: "高排放情景下高纬区升温与林火频发，苔原产仔物候错配叠加南缘能源矿路扩张，压缩极地驯鹿的年度迁徙弹性。", dirLabel: "━━▶ 2085 高排放（SSP5-8.5）：高纬升温与泰加林野火夹击" },
+        ssp126: { dir: -1, sub: "SSP1-2.6 强减排显著缓和高纬多灾种叠加，配合越冬林带扰动管控与低冲击通道，可守护极地长距迁徙网络。", dirLabel: "◀━━ SSP1-2.6 减排 + 极地林带保护：稳定苔原—林线循环" }
+      }
     },
-    barrier: {
-      dir: 1,
-      snowLine: 0.42,
-      greenBoost: 0.55,
-      heatLevel: 0.0,
-      barrierGlow: 1.0,
-      borderGlow: 1.0,
-      mitigationGlow: 0.0,
-      status: "<b>当前情境 · 障碍挤压与国界断层：</b>公路、围栏与居民点（占 Shapley 压力方差 84.0%）迫使迁徙队列明显减速绕避（沿轨曲折度 +10.0%–11.7%、位移 −21.7% 至 −24.6%）；跨越国界后保护覆盖骤降（中位差 18.3 pp，均衡系统 38.8 pp）。",
-      pill: "84.0% 压力方差 · 18 跨境系统落差 18.3–38.8 pp"
+
+    wildebeest: {
+      code: "SCENE 03 / 04 · SERENGETI – MARA TRANSBOUNDARY SAVANNA",
+      title: "东非稀树草原 · 蓝角马与平原斑马（Connochaetes taurinus）",
+      sourceNote: "数据依据：GIUM 49 走廊 × LSIB 2017 国界几何切分（18 跨境系统）+ 非洲/冰岛 Movebank 沿轨面板",
+      elevTag: "坦桑尼亚塞伦盖蒂（100% 保护）↔ 肯尼亚马拉（26% 保护）",
+      metricPill: "18/49 系统跨境 · Mara–Loita 双侧保护差 74 pp · 非洲沿轨 −30.8%/SD",
+      biome: "savanna",
+      hasHighway: false,
+      hasHouses: true,
+      hasBorder: true,
+      hasRiver: true,
+      zones: [
+        { x: 38, w: 460, fill: "rgba(34, 108, 86, 0.16)", stroke: "rgba(34, 108, 86, 0.50)", title: "坦桑尼亚 · 塞伦盖蒂国家公园", sub: "WDPA 保护覆盖 100% · 雨季草原产仔与觅食带", col: "#1E594A" },
+        { x: 550, w: 120, fill: "rgba(43, 118, 168, 0.16)", stroke: "rgba(43, 118, 168, 0.50)", title: "马拉河渡口", sub: "旱季跨河迁徙", col: "#23577D" },
+        { x: 706, w: 370, fill: "rgba(178, 74, 56, 0.13)", stroke: "rgba(178, 74, 56, 0.50)", title: "肯尼亚 · 马拉—洛伊塔跨境段", sub: "保护覆盖骤降至 26%（双侧断层 74 pp）", col: "#8E3426" }
+      ],
+      agents: [
+        { u: 0.08, icon: "wildebeest", size: 32, speed: 0.00062, lane: -8, phase: 0.0, lead: true },
+        { u: 0.15, icon: "zebra", size: 28, speed: 0.00061, lane: 6, phase: 1.1 },
+        { u: 0.24, icon: "wildebeest", size: 30, speed: 0.00062, lane: -3, phase: 2.0 },
+        { u: 0.34, icon: "wildebeest", size: 27, speed: 0.00060, lane: 8, phase: 2.9 },
+        { u: 0.48, icon: "zebra", size: 29, speed: 0.00062, lane: -5, phase: 3.8 },
+        { u: 0.64, icon: "wildebeest", size: 31, speed: 0.00062, lane: 4, phase: 4.7, lead: true },
+        { u: 0.77, icon: "wildebeest", size: 28, speed: 0.00061, lane: -6, phase: 5.4 },
+        { u: 0.88, icon: "zebra", size: 27, speed: 0.00061, lane: 5, phase: 0.6 }
+      ],
+      profileY(u) {
+        // Broad flat East African savanna plain with gentle dip at Mara River (u≈0.54)
+        const riverDip = 20 * Math.exp(-Math.pow((u - 0.54) / 0.055, 2));
+        return 304 - 10 * Math.sin(u * Math.PI * 1.4) + riverDip;
+      },
+      narratives: {
+        spring: { dir: -1, sub: "雨季降临，蓝角马与平原斑马群在东非草原向南回返塞伦盖蒂开阔草场产仔；保护区内轨迹更直且年度位移显著延长。", dirLabel: "◀━━ 雨季回返：跨国界与马拉河 → 坦桑尼亚塞伦盖蒂产仔草场" },
+        autumn: { dir: +1, sub: "旱季草原枯黄，畜群跨过马拉河与国际边界进入肯尼亚一侧——同一系统两国保护覆盖由 100% 断崖跌至 26%（74 pp 断层）。", dirLabel: "━━▶ 旱季北迁：塞伦盖蒂 → 渡马拉河 → 肯尼亚马拉跨境段（74 pp 断层）" },
+        ssp585: { dir: +1, sub: "SSP5-8.5 下东非热浪与极端洪涝/干旱交替加剧；跨境边缘土地转换已使非洲沿轨改造对应的位移压缩达 −30.8%/SD。", dirLabel: "━━▶ 2085 高排放（SSP5-8.5）：极端旱涝冲击跨境草原系统" },
+        ssp126: { dir: -1, sub: "强化跨国保护区联合治理与社区草场共管，叠加全球减排，是弥合 18 套跨境系统保护断层（中位 18.3–38.8 pp）的核心路径。", dirLabel: "◀━━ SSP1-2.6 减排 + 跨境联合保护：弥合国界保护不对称" }
+      }
     },
-    ssp585: {
-      dir: 1,
-      snowLine: 0.14,
-      greenBoost: 0.18,
-      heatLevel: 1.0,
-      barrierGlow: 0.85,
-      borderGlow: 0.85,
-      mitigationGlow: 0.0,
-      status: "<b>当前情境 · 2085 高排放（SSP5-8.5）：</b>热浪与野火粒子笼罩廊道与越冬地，96–100% 走廊在 2050 年前显现热浪（中位 2030），57.1%（28/49）面临并发高多灾种；71 个双重挤压畜群中位保护仅 12.4%。",
-      pill: "SSP5-8.5 · 57.1% 并发多灾种 · 71 群保护 12.4%"
-    },
-    ssp126: {
-      dir: -1,
-      snowLine: 0.36,
-      greenBoost: 0.92,
-      heatLevel: 0.15,
-      barrierGlow: 0.25,
-      borderGlow: 0.25,
-      mitigationGlow: 1.0,
-      status: "<b>当前情境 · SSP1-2.6 减排与跨境协同：</b>落实深度减排可削减 63.0% 走廊气候新颖性并将并发高多灾种降至 0%；叠加越冬地社区共管、生态通道与跨境联合保护，迁徙网络得以持续贯通。",
-      pill: "SSP1-2.6 减排红利 −63.0% · 并发多灾种归零"
+
+    pronghorn: {
+      code: "SCENE 04 / 04 · WYOMING SAGEBRUSH PLAINS",
+      title: "怀俄明开阔草原 · 草原叉角羚（Antilocapra americana）",
+      sourceNote: "数据依据：Movebank 全年实轨（n = 13，高差 23 m）+ USGS 方向群（n = 3）三区平行提取",
+      elevTag: "2,166 m ↔ 2,143 m（海拔高差仅 23 m · 平坦工作景观）",
+      metricPill: "三季改造几乎持平（0.024–0.027 / 0.049）· 全周期 WDPA 仅 2%–16%",
+      biome: "plains",
+      hasHighway: true,
+      hasHouses: true,
+      hasBorder: false,
+      hasRiver: false,
+      zones: [
+        { x: 38, w: 310, fill: "rgba(180, 128, 42, 0.13)", stroke: "rgba(180, 128, 42, 0.48)", title: "开阔草原夏季产仔地", sub: "USGS 夏季端 gHM 0.049 · WDPA 仅 2.4%–15.7%", col: "#8A5E14" },
+        { x: 398, w: 280, fill: "rgba(180, 128, 42, 0.11)", stroke: "rgba(180, 128, 42, 0.45)", title: "灌丛牧场迁徙走廊", sub: "铁丝网与油气道路交错 · WDPA 仅 2.3%–11.3%", col: "#8A5E14" },
+        { x: 735, w: 340, fill: "rgba(180, 128, 42, 0.13)", stroke: "rgba(180, 128, 42, 0.48)", title: "高原盆地冬季栖息地", sub: "gHM 0.045 · WDPA 仅 3.1%–6.7%（全周期脆弱）", col: "#8A5E14" }
+      ],
+      agents: [
+        { u: 0.11, icon: "pronghorn", size: 28, speed: 0.00072, lane: -5, phase: 0.3, lead: true },
+        { u: 0.22, icon: "pronghorn", size: 25, speed: 0.00071, lane: 6, phase: 1.4 },
+        { u: 0.35, icon: "pronghorn", size: 27, speed: 0.00072, lane: -4, phase: 2.6 },
+        { u: 0.56, icon: "pronghorn", size: 24, speed: 0.00070, lane: 7, phase: 3.7 },
+        { u: 0.71, icon: "pronghorn", size: 28, speed: 0.00072, lane: -5, phase: 4.9, lead: true },
+        { u: 0.85, icon: "pronghorn", size: 25, speed: 0.00071, lane: 5, phase: 5.8 }
+      ],
+      profileY(u) {
+        // Nearly flat sagebrush basin (only 23 m elevation difference in Movebank data)
+        return 304 + 6 * u - 5 * Math.sin(u * Math.PI * 3.0);
+      },
+      narratives: {
+        spring: { dir: -1, sub: "与山地鹿类不同，草原叉角羚穿越平坦的灌丛工作景观（高差仅 23 m），夏季产仔地并无高山保护区庇护，全周期保护均低于 16%。", dirLabel: "◀━━ 春季迁徙：高原灌丛冬季地 → 平原夏季产仔地（无高海拔避难所）" },
+        autumn: { dir: +1, sub: "实证对比表明：叉角羚夏/廊/冬三区人类改造几乎持平（USGS 夏季端甚至略高于冬季端），印证保护策略不能预设单一越冬瓶颈。", dirLabel: "━━▶ 秋季回迁：三区改造持平、全周期 WDPA 保护仅 2%–16%" },
+        ssp585: { dir: +1, sub: "北部灌丛草原叉角羚落入 71 个双重挤压畜群（保护仅 4.0%），热浪干旱与牧场围栏叠加威胁其长距高速奔跑通道。", dirLabel: "━━▶ 2085 高排放（SSP5-8.5）：双重挤压低保护草原畜群风险凸显" },
+        ssp126: { dir: -1, sub: "针对开阔草原物种，需在夏季产仔地、走廊与冬季牧场同步推行野生动物友好型低矮围栏、地役权与 OECMs，并协同深度减排。", dirLabel: "◀━━ SSP1-2.6 减排 + 草原友好围栏：全周期保护平坦工作景观" }
+      }
     }
   };
 
+  // Documentary Auto-Tour Storyboard (6 cinematic acts)
+  const STORYBOARD = [
+    { sp: "muledeer", mode: "spring", duration: 9.0 },
+    { sp: "muledeer", mode: "autumn", duration: 8.5 },
+    { sp: "caribou", mode: "autumn", duration: 9.0 },
+    { sp: "wildebeest", mode: "autumn", duration: 9.5 },
+    { sp: "pronghorn", mode: "spring", duration: 9.0 },
+    { sp: "muledeer", mode: "ssp126", duration: 8.5 }
+  ];
+
+  let curSp = "muledeer";
   let curMode = "spring";
   let playing = true;
+  let cinemaTour = false;
+  let tourIdx = 0;
+  let tourElapsed = 0;
   let t = 0;
+  let lastTs = performance.now();
 
-  // Migration polyline waypoints from Alpine Summer Range (left) -> Road/Fence Bottleneck -> Winter Valley -> Border -> Neighboring Country
-  function routePoint(u, detourAmp) {
-    // u in [0, 1] from x=95 to x=1030
-    const x = 90 + u * 945;
-    // Terrain profile elevation y
-    let y = 175 + 150 * Math.pow(u, 0.82) - 24 * Math.sin(u * Math.PI * 2.1);
-    // Add road/fence detour wiggle around u in [0.40, 0.56]
-    const dRoad = Math.exp(-Math.pow((u - 0.47) / 0.06, 2));
-    y -= dRoad * (22 + 24 * detourAmp) * Math.sin((u - 0.47) * 34);
-    // Border check around u=0.76
-    const dBord = Math.exp(-Math.pow((u - 0.76) / 0.045, 2));
-    y += dBord * 14 * detourAmp;
+  const particles = Array.from({ length: 55 }, () => ({
+    x: Math.random() * W,
+    y: 45 + Math.random() * 345,
+    vx: (Math.random() - 0.5) * 0.5,
+    vy: 0.4 + Math.random() * 0.9,
+    r: 1.4 + Math.random() * 2.4,
+    phase: Math.random() * Math.PI * 2
+  }));
+
+  function routePoint(th, u, detourAmp) {
+    const x = 68 + u * (W - 136);
+    let y = th.profileY(u);
+    if (th.hasHighway) {
+      const dRoad = Math.exp(-Math.pow((u - 0.48) / 0.055, 2));
+      y -= dRoad * (14 + 18 * detourAmp) * Math.sin((u - 0.48) * 32);
+    }
     return { x, y };
   }
 
-  // Herd agents moving along the landscape
-  const agents = [
-    { u: 0.08, icon: "elk", size: 30, speed: 0.00058, lane: -10, phase: 0.0 },
-    { u: 0.16, icon: "muledeer", size: 25, speed: 0.00058, lane: 6, phase: 1.3 },
-    { u: 0.24, icon: "caribou", size: 28, speed: 0.00058, lane: -6, phase: 2.5 },
-    { u: 0.36, icon: "chiru", size: 24, speed: 0.00058, lane: 9, phase: 3.7 },
-    { u: 0.54, icon: "pronghorn", size: 23, speed: 0.00058, lane: -8, phase: 4.9 },
-    { u: 0.66, icon: "wildebeest", size: 28, speed: 0.00058, lane: 5, phase: 0.8 },
-    { u: 0.83, icon: "wildebeest", size: 26, speed: 0.00058, lane: -5, phase: 2.1 },
-    { u: 0.91, icon: "muledeer", size: 24, speed: 0.00058, lane: 7, phase: 4.2 }
-  ];
+  function syncUI() {
+    const th = THEATERS[curSp];
+    document.querySelectorAll("#eco-species-bar .sp-btn").forEach(b => b.classList.toggle("active", b.dataset.sp === curSp));
+    document.querySelectorAll("#eco-mode-tabs .tab-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === curMode));
+    document.getElementById("eco-status-text").innerHTML = `<b>${th.title}</b> · ${th.sourceNote}`;
+    document.getElementById("eco-metric-pill").textContent = th.metricPill;
+  }
 
-  // Particles for climate heat/fire or dust
-  const particles = Array.from({ length: 44 }, (_, i) => ({
-    x: 100 + Math.random() * 960,
-    y: 70 + Math.random() * 290,
-    vy: 0.35 + Math.random() * 0.7,
-    vx: (Math.random() - 0.5) * 0.4,
-    r: 1.6 + Math.random() * 2.8,
-    a: Math.random()
-  }));
+  function drawSkyAndBackdrop(th, mode) {
+    const isHeat = mode === "ssp585";
+    const isMit = mode === "ssp126";
+    const isAut = mode === "autumn";
 
-  function drawTerrain(cfg) {
-    // Sky gradient changes with heatLevel
+    // Cinematic atmospheric sky gradient per biome + climate
     const sky = ctx.createLinearGradient(0, 0, 0, H);
-    if (cfg.heatLevel > 0.5) {
-      sky.addColorStop(0, "#E7C5A8");
-      sky.addColorStop(0.55, "#F6E5D4");
-      sky.addColorStop(1, "#EDE0CE");
-    } else if (cfg.snowLine > 0.6) {
-      sky.addColorStop(0, "#C9DCE8");
-      sky.addColorStop(0.6, "#E7EFF3");
-      sky.addColorStop(1, "#ECEAE2");
+    if (isHeat) {
+      sky.addColorStop(0, "#C77D52");
+      sky.addColorStop(0.45, "#E8B78C");
+      sky.addColorStop(1, "#E5D3B8");
+    } else if (th.biome === "savanna") {
+      sky.addColorStop(0, isAut ? "#5E7B94" : "#3E6B89");
+      sky.addColorStop(0.48, isAut ? "#E2C18A" : "#C9DFDC");
+      sky.addColorStop(1, "#EAD8AF");
+    } else if (th.biome === "tundra") {
+      sky.addColorStop(0, isMit ? "#1D495C" : "#26465C");
+      sky.addColorStop(0.46, isAut ? "#82A2B4" : "#9CC1CE");
+      sky.addColorStop(1, "#D8E4E5");
+    } else if (th.biome === "plains") {
+      sky.addColorStop(0, "#4B7C9B");
+      sky.addColorStop(0.50, "#CFE1E6");
+      sky.addColorStop(1, "#E9DEC4");
     } else {
-      sky.addColorStop(0, "#C8E0EC");
-      sky.addColorStop(0.55, "#EAF3EE");
-      sky.addColorStop(1, "#EBE7DA");
+      sky.addColorStop(0, isAut ? "#6C889C" : "#4E83A1");
+      sky.addColorStop(0.50, isAut ? "#D7E2E7" : "#D6EAE5");
+      sky.addColorStop(1, "#E7E3D3");
     }
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, W, H);
 
-    // Distant mountain range silhouette
-    ctx.beginPath();
-    ctx.moveTo(0, 220);
-    ctx.lineTo(115, 76);
-    ctx.lineTo(225, 134);
-    ctx.lineTo(318, 92);
-    ctx.lineTo(440, 175);
-    ctx.lineTo(590, 228);
-    ctx.lineTo(780, 250);
-    ctx.lineTo(960, 244);
-    ctx.lineTo(W, 260);
-    ctx.lineTo(W, H);
-    ctx.lineTo(0, H);
-    ctx.closePath();
-    ctx.fillStyle = cfg.heatLevel > 0.5 ? "#B7A395" : "#9BB2BD";
-    ctx.fill();
-
-    // Snow caps
-    ctx.beginPath();
-    ctx.moveTo(115, 76); ctx.lineTo(76, 128); ctx.lineTo(106, 120); ctx.lineTo(128, 134); ctx.lineTo(156, 108); ctx.closePath();
-    ctx.moveTo(318, 92); ctx.lineTo(286, 130); ctx.lineTo(312, 124); ctx.lineTo(334, 134); ctx.lineTo(352, 114); ctx.closePath();
-    ctx.fillStyle = `rgba(255,255,255,${0.38 + cfg.snowLine * 0.56})`;
-    ctx.fill();
-
-    // Foreground ecological elevation profile
-    ctx.beginPath();
-    ctx.moveTo(0, 170);
-    for (let i = 0; i <= 60; i++) {
-      const u = i / 60;
-      const x = u * W;
-      const y = 165 + 158 * Math.pow(u, 0.85) - 22 * Math.sin(u * Math.PI * 2.1);
-      ctx.lineTo(x, y);
-    }
-    ctx.lineTo(W, H);
-    ctx.lineTo(0, H);
-    ctx.closePath();
-    const ground = ctx.createLinearGradient(0, 160, W, 380);
-    if (cfg.heatLevel > 0.5) {
-      ground.addColorStop(0, "#9DA87B");
-      ground.addColorStop(0.42, "#C9B484");
-      ground.addColorStop(0.75, "#D9AE84");
-      ground.addColorStop(1, "#CEA580");
+    // Subtle drifting clouds / polar aurora
+    if (th.biome === "tundra" && !isHeat) {
+      // Soft boreal aurora ribbons
+      for (let a = 0; a < 2; a++) {
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 32) {
+          const y = 78 + a * 26 + Math.sin(x * 0.008 + t * 0.8 + a * 2) * 16;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = a === 0 ? "rgba(116, 224, 194, 0.24)" : "rgba(148, 210, 240, 0.18)";
+        ctx.lineWidth = 18;
+        ctx.stroke();
+      }
     } else {
-      ground.addColorStop(0, cfg.greenBoost > 0.6 ? "#6B9B7A" : "#94A89B");
-      ground.addColorStop(0.38, cfg.greenBoost > 0.6 ? "#8EB389" : "#B2BFA9");
-      ground.addColorStop(0.72, "#D2CAAD");
-      ground.addColorStop(1, "#C9C0A6");
-    }
-    ctx.fillStyle = ground;
-    ctx.fill();
-
-    // Protected Area shading zone A (Alpine Park, left) & Zone B (Country A Park near border)
-    ctx.fillStyle = cfg.mitigationGlow > 0.5 ? "rgba(34, 124, 96, 0.24)" : "rgba(34, 84, 74, 0.16)";
-    ctx.fillRect(42, 40, 290, 345);
-    ctx.strokeStyle = "rgba(34, 84, 74, 0.45)";
-    ctx.setLineDash([5, 4]);
-    ctx.lineWidth = 1.4;
-    ctx.strokeRect(42, 40, 290, 345);
-
-    // Transboundary Zone: Country A (protected) vs Country B (unprotected gap unless mitigation mode)
-    ctx.fillStyle = "rgba(43, 89, 122, 0.14)";
-    ctx.fillRect(675, 40, 180, 345);
-    ctx.strokeStyle = "rgba(43, 89, 122, 0.45)";
-    ctx.strokeRect(675, 40, 180, 345);
-
-    if (cfg.mitigationGlow > 0.5) {
-      ctx.fillStyle = "rgba(34, 124, 96, 0.16)";
-      ctx.fillRect(855, 40, 225, 345);
-      ctx.strokeStyle = "rgba(34, 124, 96, 0.55)";
-      ctx.strokeRect(855, 40, 225, 345);
-    } else {
-      ctx.fillStyle = "rgba(178, 74, 56, 0.10)";
-      ctx.fillRect(855, 40, 225, 345);
-    }
-    ctx.setLineDash([]);
-
-    // Highway & Fence Bottleneck (x ≈ 520–590)
-    const bx = 536;
-    ctx.fillStyle = "rgba(58, 66, 70, 0.78)";
-    ctx.fillRect(bx - 11, 210, 22, 175);
-    ctx.strokeStyle = "#F4D37B";
-    ctx.setLineDash([7, 7]);
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(bx, 214); ctx.lineTo(bx, 382); ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Fence posts along highway
-    ctx.strokeStyle = cfg.barrierGlow > 0.7 ? "#B24A38" : "#765446";
-    ctx.lineWidth = 2;
-    for (let fy = 225; fy <= 368; fy += 24) {
-      ctx.beginPath(); ctx.moveTo(bx - 20, fy); ctx.lineTo(bx - 20, fy + 10); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(bx + 20, fy); ctx.lineTo(bx + 20, fy + 10); ctx.stroke();
-    }
-    ctx.beginPath();
-    ctx.moveTo(bx - 20, 230); ctx.lineTo(bx - 20, 372);
-    ctx.moveTo(bx + 20, 230); ctx.lineTo(bx + 20, 372);
-    ctx.stroke();
-
-    // Small valley settlements/houses in winter range (x ≈ 620–730)
-    const houses = [[615, 298], [648, 314], [692, 304], [728, 318]];
-    houses.forEach(([hx, hy]) => {
-      ctx.fillStyle = cfg.barrierGlow > 0.7 ? "#B24A38" : "#7D6857";
-      ctx.fillRect(hx, hy, 18, 13);
-      ctx.beginPath(); ctx.moveTo(hx - 3, hy); ctx.lineTo(hx + 9, hy - 9); ctx.lineTo(hx + 21, hy); ctx.closePath();
-      ctx.fillStyle = "#4A3A30";
-      ctx.fill();
-    });
-
-    // Wildlife overpass bridge highlight in SSP1-2.6 mode
-    if (cfg.mitigationGlow > 0.5) {
-      ctx.fillStyle = "#2E8B6E";
-      ctx.fillRect(bx - 24, 270, 48, 16);
-      ctx.fillStyle = "#fff";
-      ctx.font = "600 10.5px sans-serif";
-      ctx.fillText("生态通道", bx - 21, 282);
+      // Slow cinematic drifting cloud wisps
+      ctx.fillStyle = isHeat ? "rgba(255, 226, 196, 0.24)" : "rgba(255, 255, 255, 0.30)";
+      for (let c = 0; c < 4; c++) {
+        const cx = ((c * 310 + t * (10 + c * 3)) % (W + 240)) - 120;
+        const cy = 76 + (c % 2) * 30;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, 85 + c * 14, 14, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
-    // International Border Vertical Line (x = 855)
-    ctx.strokeStyle = cfg.borderGlow > 0.7 ? "#B24A38" : "#51646B";
-    ctx.lineWidth = cfg.borderGlow > 0.7 ? 3 : 2;
-    ctx.setLineDash([8, 5]);
-    ctx.beginPath(); ctx.moveTo(855, 36); ctx.lineTo(855, 392); ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Draw GPS Migration Track Ribbon
-    const detourAmp = cfg.barrierGlow;
-    ctx.beginPath();
-    for (let i = 0; i <= 120; i++) {
-      const p = routePoint(i / 120, detourAmp);
-      if (i === 0) ctx.moveTo(p.x, p.y);
-      else ctx.lineTo(p.x, p.y);
-    }
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
-    ctx.lineWidth = 7;
-    ctx.stroke();
-
-    ctx.beginPath();
-    for (let i = 0; i <= 120; i++) {
-      const p = routePoint(i / 120, detourAmp);
-      if (i === 0) ctx.moveTo(p.x, p.y);
-      else ctx.lineTo(p.x, p.y);
-    }
-    ctx.strokeStyle = cfg.heatLevel > 0.5 ? "#B24A38" : (cfg.mitigationGlow > 0.5 ? "#1D7A5E" : "#22544A");
-    ctx.lineWidth = 2.6;
-    ctx.setLineDash([8, 6]);
-    ctx.lineDashOffset = -t * 28 * cfg.dir;
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Zone Top Labels (neutral three-zone + transboundary framing)
-    const labels = [
-      { x: 52, y: 58, w: 204, title: "夏季产仔与繁殖地", sub: "全周期对比功能区 1 · 按物种分化", col: "#22544A" },
-      { x: 406, y: 58, w: 214, title: "迁徙走廊区段", sub: "全周期对比功能区 2 · 绕避 +10–12%", col: "#B24A38" },
-      { x: 646, y: 58, w: 192, title: "冬季越冬栖息地", sub: "全周期对比功能区 3 · 按物种分化", col: "#2B597A" },
-      { x: 874, y: 58, w: 208, title: cfg.mitigationGlow > 0.5 ? "跨境联合保护区（B 国）" : "跨境区段（B 国）", sub: cfg.mitigationGlow > 0.5 ? "跨境协定弥合 18.3–38.8 pp 缺口" : "双侧保护中位差 18.3 pp（均衡 38.8 pp）", col: cfg.mitigationGlow > 0.5 ? "#22544A" : "#B24A38" }
-    ];
-    labels.forEach(lb => {
-      ctx.fillStyle = "rgba(255,255,255,0.92)";
-      ctx.strokeStyle = lb.col;
-      ctx.lineWidth = 1.2;
-      const bw = lb.w, bh = 44;
+    // Biome-specific distant landforms
+    if (th.biome === "mountain") {
       ctx.beginPath();
-      ctx.roundRect(lb.x, lb.y - 14, bw, bh, 7);
+      ctx.moveTo(0, 230);
+      ctx.lineTo(105, 86); ctx.lineTo(205, 145); ctx.lineTo(315, 96);
+      ctx.lineTo(435, 184); ctx.lineTo(585, 232); ctx.lineTo(790, 260);
+      ctx.lineTo(W, 272); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+      ctx.fillStyle = isHeat ? "#A28878" : "#7E99A7";
+      ctx.fill();
+      // Snow caps
+      ctx.beginPath();
+      ctx.moveTo(105, 86); ctx.lineTo(68, 136); ctx.lineTo(98, 127); ctx.lineTo(118, 141); ctx.lineTo(146, 114); ctx.closePath();
+      ctx.moveTo(315, 96); ctx.lineTo(282, 134); ctx.lineTo(310, 128); ctx.lineTo(331, 139); ctx.lineTo(350, 118); ctx.closePath();
+      ctx.fillStyle = `rgba(255,255,255,${isHeat ? 0.32 : (isAut ? 0.88 : 0.65)})`;
+      ctx.fill();
+    } else if (th.biome === "tundra") {
+      // Low rolling subarctic hills
+      ctx.beginPath();
+      ctx.moveTo(0, 230);
+      for (let x = 0; x <= W; x += 60) ctx.lineTo(x, 212 + 22 * Math.sin(x * 0.005) + 18 * (x / W));
+      ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+      ctx.fillStyle = isHeat ? "#9A897A" : "#7C97A2";
+      ctx.fill();
+    } else if (th.biome === "savanna") {
+      // Distant flat Kilimanjaro-like horizon + sun disc
+      const sunGrad = ctx.createRadialGradient(840, 145, 8, 840, 145, 95);
+      sunGrad.addColorStop(0, "rgba(255, 241, 198, 0.82)");
+      sunGrad.addColorStop(1, "rgba(255, 214, 140, 0)");
+      ctx.fillStyle = sunGrad;
+      ctx.beginPath(); ctx.arc(840, 145, 95, 0, Math.PI * 2); ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(0, 286); ctx.lineTo(190, 260); ctx.lineTo(290, 258); ctx.lineTo(380, 284);
+      ctx.lineTo(W, 286); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+      ctx.fillStyle = isHeat ? "#B58D6E" : "#9E9B84";
+      ctx.fill();
+    } else if (th.biome === "plains") {
+      // Flat-topped Wyoming mesas on horizon
+      ctx.beginPath();
+      ctx.moveTo(0, 284); ctx.lineTo(120, 284); ctx.lineTo(148, 248); ctx.lineTo(285, 248); ctx.lineTo(315, 284);
+      ctx.lineTo(740, 286); ctx.lineTo(765, 256); ctx.lineTo(905, 256); ctx.lineTo(935, 286);
+      ctx.lineTo(W, 286); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+      ctx.fillStyle = isHeat ? "#B48F73" : "#A29E8B";
+      ctx.fill();
+    }
+
+    // Foreground ground profile
+    ctx.beginPath();
+    ctx.moveTo(0, th.profileY(0));
+    for (let i = 0; i <= 70; i++) {
+      const u = i / 70;
+      ctx.lineTo(u * W, th.profileY(u) + 8);
+    }
+    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+    const g = ctx.createLinearGradient(0, 170, W, 420);
+    if (isHeat) {
+      g.addColorStop(0, "#A39869"); g.addColorStop(0.55, "#CCA672"); g.addColorStop(1, "#C49164");
+    } else if (th.biome === "savanna") {
+      g.addColorStop(0, isAut ? "#C4AF6E" : "#7F9F64");
+      g.addColorStop(0.55, isAut ? "#D3B977" : "#A4B673");
+      g.addColorStop(1, "#CBB17A");
+    } else if (th.biome === "tundra") {
+      g.addColorStop(0, isAut ? "#A7B9B8" : "#6B9580");
+      g.addColorStop(0.55, isAut ? "#95A8A3" : "#779786");
+      g.addColorStop(1, "#8D9A8D");
+    } else if (th.biome === "plains") {
+      g.addColorStop(0, "#A9AD7F"); g.addColorStop(0.5, "#C1BC8D"); g.addColorStop(1, "#C6BA8C");
+    } else {
+      g.addColorStop(0, isAut ? "#8EA496" : "#5E9370");
+      g.addColorStop(0.45, isAut ? "#A9B59E" : "#87AC80");
+      g.addColorStop(1, "#C9BE9C");
+    }
+    ctx.fillStyle = g;
+    ctx.fill();
+
+    // Biome vegetation silhouettes (conifers for mountain/tundra, umbrella acacias for savanna)
+    if (th.biome === "tundra" || th.biome === "mountain") {
+      const treeU = th.biome === "tundra" ? [0.42, 0.46, 0.56, 0.62, 0.68, 0.78, 0.84, 0.90] : [0.16, 0.22, 0.28, 0.34, 0.38];
+      treeU.forEach(u => {
+        const tx = 68 + u * (W - 136);
+        const ty = th.profileY(u) + 4;
+        ctx.fillStyle = "rgba(28, 56, 48, 0.58)";
+        ctx.beginPath();
+        ctx.moveTo(tx, ty - 28); ctx.lineTo(tx - 9, ty - 2); ctx.lineTo(tx + 9, ty - 2); ctx.closePath();
+        ctx.fill();
+      });
+    } else if (th.biome === "savanna") {
+      [0.14, 0.30, 0.43, 0.78, 0.90].forEach(u => {
+        const tx = 68 + u * (W - 136);
+        const ty = th.profileY(u) + 2;
+        ctx.strokeStyle = "rgba(44, 46, 36, 0.68)";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx, ty - 26); ctx.stroke();
+        ctx.fillStyle = "rgba(46, 62, 40, 0.65)";
+        ctx.beginPath(); ctx.ellipse(tx, ty - 29, 24, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+
+    // Functional Zone translucent vertical overlays & crisp top labels
+    th.zones.forEach(z => {
+      ctx.fillStyle = (isMit && z.col === "#8E3426") ? "rgba(34, 124, 96, 0.14)" : z.fill;
+      ctx.fillRect(z.x, 42, z.w, 342);
+      ctx.strokeStyle = (isMit && z.col === "#8E3426") ? "rgba(34, 124, 96, 0.55)" : z.stroke;
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.3;
+      ctx.strokeRect(z.x, 42, z.w, 342);
+      ctx.setLineDash([]);
+
+      // Clean frosted label card at top of each zone
+      const bw = Math.min(z.w - 14, 290);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.90)";
+      ctx.strokeStyle = (isMit && z.col === "#8E3426") ? "#1E6B55" : z.col;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(z.x + 8, 52, bw, 42, 7);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = lb.col;
-      ctx.font = "700 12px 'PingFang SC', sans-serif";
-      ctx.fillText(lb.title, lb.x + 10, lb.y + 4);
-      ctx.fillStyle = "#475659";
-      ctx.font = "400 10.5px 'PingFang SC', sans-serif";
-      ctx.fillText(lb.sub, lb.x + 10, lb.y + 21);
+      ctx.fillStyle = (isMit && z.col === "#8E3426") ? "#1E6B55" : z.col;
+      ctx.font = "700 11.5px 'PingFang SC', sans-serif";
+      ctx.fillText(z.title, z.x + 17, 69);
+      ctx.fillStyle = "#415054";
+      ctx.font = "400 10.2px 'PingFang SC', sans-serif";
+      ctx.fillText(z.sub, z.x + 17, 85);
     });
 
-    // Border Badge
-    ctx.fillStyle = cfg.borderGlow > 0.7 ? "#B24A38" : "#3E5055";
-    ctx.beginPath(); ctx.roundRect(813, 396, 84, 22, 11); ctx.fill();
-    ctx.fillStyle = "#fff";
-    ctx.font = "600 11px 'PingFang SC', sans-serif";
-    ctx.fillText("国际边界", 833, 411);
+    // Mara River animated water crossing (for Wildebeest savanna)
+    if (th.hasRiver) {
+      const rx = 68 + 0.54 * (W - 136);
+      const ry = th.profileY(0.54);
+      const wg = ctx.createLinearGradient(rx - 44, ry, rx + 44, ry + 75);
+      wg.addColorStop(0, "rgba(44, 118, 162, 0.72)");
+      wg.addColorStop(1, "rgba(28, 86, 126, 0.86)");
+      ctx.fillStyle = wg;
+      ctx.beginPath();
+      ctx.ellipse(rx, ry + 18, 48, 20, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Animated water shimmer ripples
+      ctx.strokeStyle = "rgba(225, 244, 252, 0.62)";
+      ctx.lineWidth = 1.4;
+      for (let r = 0; r < 3; r++) {
+        const ox = Math.sin(t * 2.5 + r * 2) * 8;
+        ctx.beginPath();
+        ctx.moveTo(rx - 22 + ox, ry + 12 + r * 6);
+        ctx.lineTo(rx + 18 + ox, ry + 12 + r * 6);
+        ctx.stroke();
+      }
+    }
 
-    // Direction Arrow Indicator
-    ctx.fillStyle = "#1B2527";
-    ctx.font = "600 11.5px 'PingFang SC', sans-serif";
-    const dirTxt = cfg.dir < 0 ? "◀━━ 春季迁徙方向（越冬河谷 → 高山草甸）" : "━━▶ 秋季迁徙方向（高山草甸 → 越冬河谷与跨境区）";
-    ctx.fillText(dirTxt, 54, 412);
+    // Highway + Fence Bottleneck (or Wildlife Overpass under SSP1-2.6)
+    if (th.hasHighway) {
+      const bx = 68 + 0.48 * (W - 136);
+      const by = th.profileY(0.48);
+      ctx.fillStyle = "rgba(46, 54, 58, 0.82)";
+      ctx.fillRect(bx - 10, by - 22, 20, 125);
+      ctx.strokeStyle = "#F4D37B";
+      ctx.setLineDash([6, 6]);
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(bx, by - 18); ctx.lineTo(bx, by + 98); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Fence posts on both sides
+      ctx.strokeStyle = isMit ? "#2E8B6E" : "#9E3E2E";
+      ctx.lineWidth = 1.8;
+      for (let fy = by - 12; fy <= by + 88; fy += 20) {
+        ctx.beginPath(); ctx.moveTo(bx - 18, fy); ctx.lineTo(bx - 18, fy + 9); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(bx + 18, fy); ctx.lineTo(bx + 18, fy + 9); ctx.stroke();
+      }
+      if (isMit) {
+        ctx.fillStyle = "#1E7C60";
+        ctx.beginPath(); ctx.roundRect(bx - 28, by - 10, 56, 20, 5); ctx.fill();
+        ctx.fillStyle = "#fff";
+        ctx.font = "600 10.5px 'PingFang SC', sans-serif";
+        ctx.fillText("生态天桥", bx - 21, by + 4);
+      }
+    }
+
+    // Valley / border settlements
+    if (th.hasHouses) {
+      const hs = th.biome === "savanna"
+        ? [[768, 286], [812, 294], [872, 290], [936, 296]]
+        : (th.biome === "plains" ? [[240, 296], [560, 298], [820, 298], [910, 302]] : [[768, 306], [810, 318], [866, 314], [918, 326]]);
+      hs.forEach(([hx, hy]) => {
+        ctx.fillStyle = isHeat ? "#A64B38" : "#7B6756";
+        ctx.fillRect(hx, hy, 17, 12);
+        ctx.beginPath(); ctx.moveTo(hx - 3, hy); ctx.lineTo(hx + 8.5, hy - 8); ctx.lineTo(hx + 20, hy); ctx.closePath();
+        ctx.fillStyle = "#42342B";
+        ctx.fill();
+      });
+    }
+
+    // International Border Vertical Line (for Serengeti–Mara)
+    if (th.hasBorder) {
+      const bx = 696;
+      ctx.strokeStyle = isMit ? "#1E7C60" : "#B24A38";
+      ctx.lineWidth = 2.6;
+      ctx.setLineDash([8, 5]);
+      ctx.beginPath(); ctx.moveTo(bx, 42); ctx.lineTo(bx, 384); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = isMit ? "#1E7C60" : "#B24A38";
+      ctx.beginPath(); ctx.roundRect(bx - 52, 355, 104, 22, 11); ctx.fill();
+      ctx.fillStyle = "#fff";
+      ctx.font = "600 10.5px 'PingFang SC', sans-serif";
+      ctx.fillText("坦—肯国际边界", bx - 38, 370);
+    }
+
+    // Animated GPS Migration Path Ribbon
+    const detourAmp = isMit ? 0.15 : (isHeat ? 0.9 : 0.65);
+    const dir = th.narratives[mode].dir;
+    ctx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const p = routePoint(th, i / 120, detourAmp);
+      if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+    }
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.68)";
+    ctx.lineWidth = 6.5;
+    ctx.stroke();
+
+    ctx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const p = routePoint(th, i / 120, detourAmp);
+      if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+    }
+    ctx.strokeStyle = isHeat ? "#B24A38" : (isMit ? "#1A7A5E" : "#1E5449");
+    ctx.lineWidth = 2.4;
+    ctx.setLineDash([8, 6]);
+    ctx.lineDashOffset = -t * 30 * dir;
+    ctx.stroke();
+    ctx.setLineDash([]);
   }
 
-  function drawAnimals(cfg) {
-    const detourAmp = cfg.barrierGlow;
-    agents.forEach(ag => {
-      // Slow down slightly near highway/fence in barrier or high-heat mode
-      const nearFence = Math.exp(-Math.pow((ag.u - 0.47) / 0.055, 2));
-      const slowdown = 1 - nearFence * cfg.barrierGlow * 0.58;
+  function drawSpeciesHerd(th, mode) {
+    const isMit = mode === "ssp126";
+    const isHeat = mode === "ssp585";
+    const detourAmp = isMit ? 0.15 : (isHeat ? 0.9 : 0.65);
+    const dir = th.narratives[mode].dir;
+
+    th.agents.forEach(ag => {
+      const nearFence = th.hasHighway ? Math.exp(-Math.pow((ag.u - 0.48) / 0.055, 2)) : 0;
+      const slowdown = 1 - nearFence * (isMit ? 0.12 : 0.55);
       if (playing) {
-        ag.u += cfg.dir * ag.speed * slowdown;
+        ag.u += dir * ag.speed * slowdown;
         if (ag.u > 0.99) ag.u = 0.01;
         if (ag.u < 0.01) ag.u = 0.99;
       }
-      const p = routePoint(ag.u, detourAmp);
-      const gaitBob = Math.abs(Math.sin(t * 7.5 + ag.phase)) * 3.6;
-      const tilt = Math.sin(t * 7.5 + ag.phase) * 0.06;
-      const ax = p.x;
-      const ay = p.y + ag.lane - gaitBob;
+
+      // Compute exact tangent velocity vector (dx, dy) along real travel direction
+      const p0 = routePoint(th, ag.u, detourAmp);
+      const uNext = Math.max(0.002, Math.min(0.998, ag.u + dir * 0.005));
+      const p1 = routePoint(th, uNext, detourAmp);
+      const dx = p1.x - p0.x;
+      const dy = p1.y - p0.y;
+      const moveSign = dx >= 0 ? +1 : -1;
+
+      // Rigid-body terrain pitch angle: head lifts uphill and dips downhill in BOTH directions
+      let rawSlope = moveSign > 0 ? Math.atan2(dy, Math.abs(dx) + 0.001) : Math.atan2(-dy, Math.abs(dx) + 0.001);
+      const slopeAngle = Math.max(-0.30, Math.min(0.30, rawSlope));
+
+      // Horizontal mirror ONLY when actual travel direction differs from verified PNG native facing
+      const nativeDir = NATIVE_FACING[ag.icon] || -1;
+      const flipX = (moveSign * nativeDir < 0) ? -1 : 1;
+
+      const gaitBob = Math.abs(Math.sin(t * 7.8 + ag.phase)) * 3.2;
+      const gaitTilt = Math.sin(t * 7.8 + ag.phase) * 0.045;
+      const ax = p0.x;
+      const ay = p0.y + ag.lane - gaitBob;
 
       // Ground contact shadow
-      ctx.fillStyle = "rgba(20, 30, 28, 0.22)";
+      ctx.fillStyle = "rgba(18, 26, 24, 0.24)";
       ctx.beginPath();
-      ctx.ellipse(ax, p.y + ag.lane + 12, ag.size * 0.42, 3.2, 0, 0, Math.PI * 2);
+      ctx.ellipse(ax, p0.y + ag.lane + ag.size * 0.42, ag.size * 0.46, 3.2, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // GPS telemetry pulse ring around lead animals
-      if (ag.icon === "elk" || ag.icon === "wildebeest" || ag.icon === "chiru") {
-        const pulse = (t * 1.4 + ag.phase) % 1;
-        ctx.strokeStyle = `rgba(34, 84, 74, ${(1 - pulse) * 0.55})`;
-        ctx.lineWidth = 1.5;
+      // Subtle GPS collar ping on lead collared individuals
+      if (ag.lead) {
+        const pulse = (t * 1.25 + ag.phase) % 1;
+        ctx.strokeStyle = `rgba(34, 124, 96, ${(1 - pulse) * 0.58})`;
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.arc(ax, ay, 8 + pulse * 16, 0, Math.PI * 2);
+        ctx.arc(ax, ay - 2, 8 + pulse * 17, 0, Math.PI * 2);
         ctx.stroke();
       }
 
-      // Draw authentic ungulate silhouette facing travel direction
       const img = icons[ag.icon];
       if (img && img.complete && img.naturalWidth > 0) {
         ctx.save();
         ctx.translate(ax, ay);
-        // Most PhyloPic icons face right; flip horizontally when moving left (dir < 0)
-        ctx.scale(cfg.dir < 0 ? -1 : 1, 1);
-        ctx.rotate(tilt);
+        ctx.rotate(slopeAngle + gaitTilt);
+        ctx.scale(flipX, 1);
         const aspect = img.naturalWidth / img.naturalHeight;
         const ih = ag.size;
         const iw = ih * aspect;
         ctx.drawImage(img, -iw / 2, -ih / 2, iw, ih);
         ctx.restore();
-      } else {
-        ctx.fillStyle = "#141414";
-        ctx.beginPath(); ctx.arc(ax, ay, 5, 0, Math.PI * 2); ctx.fill();
       }
     });
   }
 
-  function drawClimateParticles(cfg) {
-    if (cfg.heatLevel > 0.35) {
-      // Shimmering heat waves + wildfire embers
+  function drawAtmosphereAndCinemaHUD(th, mode) {
+    const isHeat = mode === "ssp585";
+    const isAut = mode === "autumn";
+
+    // Biome & climate atmospheric particles (heat embers / snow / savanna rain)
+    if (isHeat) {
       particles.forEach((pt, idx) => {
         if (playing) {
-          pt.y -= pt.vy * (0.6 + cfg.heatLevel);
-          pt.x += pt.vx + Math.sin(t * 2 + idx) * 0.25;
-          if (pt.y < 40) { pt.y = 380; pt.x = 120 + Math.random() * 940; }
+          pt.y -= pt.vy * 1.4;
+          pt.x += pt.vx + Math.sin(t * 2 + idx) * 0.3;
+          if (pt.y < 36) { pt.y = 388; pt.x = Math.random() * W; }
         }
-        ctx.fillStyle = idx % 3 === 0 ? `rgba(196, 68, 42, ${0.42 * cfg.heatLevel})` : `rgba(232, 134, 48, ${0.38 * cfg.heatLevel})`;
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = idx % 3 === 0 ? "rgba(204, 68, 40, 0.46)" : "rgba(240, 146, 56, 0.36)";
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
       });
-      // Heatwave shimmer ribbons
-      ctx.strokeStyle = `rgba(196, 68, 42, ${0.26 * cfg.heatLevel})`;
-      ctx.lineWidth = 1.6;
-      for (let w = 0; w < 4; w++) {
-        ctx.beginPath();
-        const baseY = 125 + w * 62;
-        for (let x = 220; x < 1040; x += 24) {
-          const y = baseY + Math.sin(x * 0.03 + t * 3 + w) * 5;
-          if (x === 220) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    } else if ((th.biome === "mountain" || th.biome === "tundra") && isAut) {
+      // Gentle autumn/winter snowfall flakes
+      particles.forEach((pt, idx) => {
+        if (playing) {
+          pt.y += pt.vy * 0.9;
+          pt.x += Math.sin(t * 1.5 + idx) * 0.45;
+          if (pt.y > 390) { pt.y = 38; pt.x = Math.random() * W; }
         }
-        ctx.stroke();
-      }
+        ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r * 0.72, 0, Math.PI * 2); ctx.fill();
+      });
+    } else if (th.biome === "savanna" && mode === "spring") {
+      // Soft wet-season rain streaks on savanna
+      ctx.strokeStyle = "rgba(220, 240, 248, 0.35)";
+      ctx.lineWidth = 1.1;
+      particles.slice(0, 34).forEach(pt => {
+        if (playing) {
+          pt.y += pt.vy * 3.8;
+          pt.x -= 0.9;
+          if (pt.y > 385) { pt.y = 38; pt.x = Math.random() * W; }
+        }
+        ctx.beginPath(); ctx.moveTo(pt.x, pt.y); ctx.lineTo(pt.x - 3, pt.y + 11); ctx.stroke();
+      });
+    }
+
+    // Cinematic top & bottom letterbox bars (documentary film framing)
+    ctx.fillStyle = "rgba(14, 23, 25, 0.88)";
+    ctx.fillRect(0, 0, W, 34);
+    ctx.fillRect(0, H - 78, W, 78);
+
+    // Top documentary camera metadata bar
+    ctx.fillStyle = "#9ED6C3";
+    ctx.font = "700 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillText(th.code, 20, 21);
+    ctx.fillStyle = "rgba(232, 242, 239, 0.84)";
+    ctx.font = "500 11.5px 'PingFang SC', sans-serif";
+    const rightTxt = th.elevTag;
+    ctx.fillText(rightTxt, W - ctx.measureText(rightTxt).width - 20, 21);
+
+    // Bottom documentary narration strip & real travel direction indicator
+    const nar = th.narratives[mode];
+    ctx.fillStyle = "#F3FAF7";
+    ctx.font = "700 13px 'PingFang SC', sans-serif";
+    ctx.fillText(nar.dirLabel, 22, H - 48);
+
+    ctx.fillStyle = "rgba(224, 236, 232, 0.90)";
+    ctx.font = "400 12.2px 'PingFang SC', sans-serif";
+    ctx.fillText(nar.sub, 22, H - 22);
+
+    // Documentary progress bar when auto-tour is active
+    if (cinemaTour) {
+      const act = STORYBOARD[tourIdx];
+      const frac = Math.min(1, tourElapsed / act.duration);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+      ctx.fillRect(0, H - 4, W, 4);
+      ctx.fillStyle = "#5CC5A3";
+      ctx.fillRect(0, H - 4, W * frac, 4);
     }
   }
 
-  function frame() {
-    const cfg = MODES[curMode];
-    if (playing) t += 0.018;
-    drawTerrain(cfg);
-    drawAnimals(cfg);
-    drawClimateParticles(cfg);
+  function frame(now) {
+    const dt = Math.min(0.08, (now - lastTs) / 1000);
+    lastTs = now;
+    if (playing) {
+      t += dt * 1.15;
+      if (cinemaTour) {
+        tourElapsed += dt;
+        if (tourElapsed >= STORYBOARD[tourIdx].duration) {
+          tourElapsed = 0;
+          tourIdx = (tourIdx + 1) % STORYBOARD.length;
+          curSp = STORYBOARD[tourIdx].sp;
+          curMode = STORYBOARD[tourIdx].mode;
+          syncUI();
+        }
+      }
+    }
+    const th = THEATERS[curSp];
+    drawSkyAndBackdrop(th, curMode);
+    drawSpeciesHerd(th, curMode);
+    drawAtmosphereAndCinemaHUD(th, curMode);
     requestAnimationFrame(frame);
   }
 
+  // Controls binding
+  const cinemaBtn = document.getElementById("eco-cinema-btn");
+  function stopCinemaTour() {
+    if (!cinemaTour) return;
+    cinemaTour = false;
+    cinemaBtn.classList.remove("on");
+    cinemaBtn.textContent = "▶ 纪录片自动分镜";
+  }
+
+  document.querySelectorAll("#eco-species-bar .sp-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      stopCinemaTour();
+      curSp = btn.dataset.sp;
+      syncUI();
+    });
+  });
+
   document.querySelectorAll("#eco-mode-tabs .tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll("#eco-mode-tabs .tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      stopCinemaTour();
       curMode = btn.dataset.mode;
-      document.getElementById("eco-status-text").innerHTML = MODES[curMode].status;
-      document.getElementById("eco-metric-pill").textContent = MODES[curMode].pill;
+      syncUI();
     });
+  });
+
+  cinemaBtn.addEventListener("click", () => {
+    cinemaTour = !cinemaTour;
+    if (cinemaTour) {
+      playing = true;
+      document.getElementById("eco-toggle-play").textContent = "暂停动画";
+      tourIdx = 0;
+      tourElapsed = 0;
+      curSp = STORYBOARD[0].sp;
+      curMode = STORYBOARD[0].mode;
+      cinemaBtn.classList.add("on");
+      cinemaBtn.textContent = "■ 停止纪录片巡航";
+      syncUI();
+    } else {
+      stopCinemaTour();
+    }
   });
 
   const playBtn = document.getElementById("eco-toggle-play");
@@ -1083,14 +1436,14 @@ PortalShell.setupLightbox();
     playBtn.textContent = playing ? "暂停动画" : "恢复动画";
   });
 
-  // Render first static frame immediately and start loop
-  frame();
+  syncUI();
+  requestAnimationFrame(frame);
 
   // Five-module detail switcher
   const MOD_DETAILS = [
     {
       title: "Module 1 · 203 种宏演化性状与系统发育路径分析",
-      body: "基于 203 种现存陆生有蹄类（93 迁徙 / 110 非迁徙）、COMBINE + PHYLACINE + GloBI 性状与捕食者网络，以及 100 棵 Upham 后验系统发育树，构建控制体重的 PGLS 与 50 棵树系统发育路径模型（phylopath M7 100% 胜出），分离体型混杂与迁徙的直接生态功能效应。"
+      body: "基于 203 种现存陆生有蹄类（93 迁徙 / 110 非迁徙）、COMBINE + PHYLACINE + GloBI 性状与捕食者网络，以及 100 棵 Upham 后验系统发育树，构建控制体重的 PGLS 与 50 棵树系统发育路径模型（phylopath M7 在 50/50 棵树中均排名第一），分离体型混杂与迁徙的直接生态功能效应。"
     },
     {
       title: "Module 2 · 全球 274 群贝叶斯系统发育—空间模型与 8 压力源 Shapley 分解",
