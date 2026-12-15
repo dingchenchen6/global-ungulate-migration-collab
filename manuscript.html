@@ -158,7 +158,7 @@ ol.rev-list .ver { font-family: var(--mono); font-weight: 700; color: var(--acce
         <ul>
           <li><b>目标期刊定位：</b>首冲 <i>Science</i> Research Article（4,500 词上限已写满）与 <i>PNAS</i> Direct Submission（5,274 词含 Significance Statement）之间的叙事取舍。</li>
           <li><b>跨洲代表性与亚洲补强：</b>是否联合国际团队进一步纳入青藏高原/中亚及非洲 GPS 原始轨迹，强化全球普适性论证。</li>
-          <li><b>季节保护分化表述：</b>美西黑尾鹿（−4.5 pp）与马鹿（+7.2 pp）反向分化背后的土地权属与管理机制阐释。</li>
+          <li><b>全周期季节对比表述：</b>将夏季产仔/繁殖地、迁徙走廊与越冬地并置检验（Movebank 231 全年轨 + USGS 23 群/72 对），以不预设方向的框架客观呈现山地/高纬类群与草原类群之间的季节分异。</li>
           <li><b>政策接口精准度：</b>围绕 GBF Target 3（30×30 连通性）与 CMS 迁徙公约的跨境治理建议是否具有直接政策落地抓手。</li>
         </ul>
       </div>
@@ -255,6 +255,10 @@ ol.rev-list .ver { font-family: var(--mono); font-weight: 700; color: var(--acce
     </div>
     <ol class="rev-list">
       <li>
+        <span class="ver">v29 增补 · 2026-12-15</span>
+        <div><b>夏/廊/冬三类季节功能区全周期并置对比与去预设化优化：</b>基于 GEE 原生 300 m gHM v3 与 WDPA，新增跨北美与冰岛 Movebank 231 条完整生态年度轨迹及美西 USGS 23 群（2,540 条方向路线）三区配对检验，去除分析前的越冬地先验预设，并将各国国家保护地协调平实纳入常规方法底图而非独立亮点。</div>
+      </li>
+      <li>
         <span class="ver">v28 · 2026-12-15</span>
         <div><b>跨三大洲 1,088 条 Movebank 真实沿轨 GEE 重提与全口径闭环：</b>彻底消除旧版质心回退，按 24 点 1 km 与 60 顶点 1 km 折线重提 300 m gHM v3（位移 −21.7% 至 −24.6%/SD，非洲+冰岛 −30.8%，同动物面板 −19.4%，曲折度 +10.0–11.7%）；同期将 <i>Science</i> / <i>PNAS</i> / <i>NEE</i> 三版主文、126 篇参考文献与 30 表数据集 100% 对齐。</div>
       </li>
@@ -264,11 +268,11 @@ ol.rev-list .ver { font-family: var(--mono); font-weight: 700; color: var(--acce
       </li>
       <li>
         <span class="ver">v21 · 2026-12-12</span>
-        <div><b>跨境升主图与双侧 ≥5% 均衡敏感性：</b>将 49 走廊几何跨境切分（18 套系统）升级为主图，以 Mara–Loita（100% vs 26%）和 Versoix–Haut-Jura（77% vs 19%）替代存在 WDPA 漏报的早期案例，并补跑 2°/1° 高阶空间块（Moran's <i>I</i> = −0.05）。</div>
+        <div><b>跨境升主图与双侧 ≥5% 均衡敏感性：</b>将 49 走廊几何跨境切分（18 套系统）升级为主图，以双侧面积均衡且保护底图完备的 Mara–Loita（100% vs 26%）和 Versoix–Haut-Jura（77% vs 19%）作为代表性案例，并补跑 2°/1° 高阶空间块（Moran's <i>I</i> = −0.05）。</div>
       </li>
       <li>
         <span class="ver">v16 · 2026-12-09</span>
-        <div><b>128 群空间测量几何与 1,028 中国保护地融合：</b>揭示 50 km (−18.4%) → 10 km (−10.4%) → 走廊内 (−6.0%) 阶梯衰减；融合中国 1,028 处保护地并单列 173 个数据缺失格网，修正早期格网分型口径。</div>
+        <div><b>128 群空间测量几何与保护地底图协调：</b>揭示 50 km (−18.4%) → 10 km (−10.4%) → 走廊内 (−6.0%) 阶梯衰减；统一协调全球 WDPA 与各国国家保护地矢量底图并单列 173 个数据缺失格网。</div>
       </li>
     </ol>
   </div>
@@ -345,9 +349,9 @@ renderJournal("science");
 const FIGS = [
   { file: "Fig1.png", title: "Working Fig. 1 · 203 种宏演化与路径分析", cap: "100 棵系统发育树下控制体重前后的性状对比与 50 棵树路径模型 M7（生态功能显著独特、分布收缩效应归零）。" },
   { file: "Fig2.png", title: "Working Fig. 2 · 全球 274 群分布与景观压缩", cap: "274 群（31 种、7 大区）地理分布、周边 50 km 压缩效应（−19.2%/SD）与 8 项压力源 Shapley 84.0% 分解。" },
-  { file: "Fig3.png", title: "Working Fig. 3 · 越冬地瓶颈与双源 GPS 机制", cap: "美西 72 对越冬地改造（1.32×）与物种保护分化、5,856 路线绕避效应及跨三大洲 1,088 条 Movebank 真实沿轨验证。" },
+  { file: "Fig3.png", title: "Working Fig. 3 · 全周期季节分化与双源 GPS 机制", cap: "美西季节功能区改造与保护覆盖的物种分化、5,856 路线绕避效应及跨三大洲 1,088 条 Movebank 真实沿轨验证。" },
   { file: "Fig4.png", title: "Working Fig. 4 · 49 走廊与 18 跨境保护断层", cap: "LSIB 几何切分识别 18 套跨境迁徙系统、双侧保护覆盖落差（18.3 pp / 均衡 38.8 pp）与 50 km 边境陷阱富集。" },
-  { file: "Fig5.png", title: "Working Fig. 5 · 保护覆盖缺口与 Type I–IV 分型", cap: "融合中国 1,028 处保护地后的全球保护覆盖现状（73.1% 走廊未保护）与 0.5° 格网优先级分型。" },
+  { file: "Fig5.png", title: "Working Fig. 5 · 保护覆盖缺口与 Type I–IV 分型", cap: "基于协调全球与国家保护地底图的保护覆盖现状（73.1% 走廊未保护）与 0.5° 格网优先级分型。" },
   { file: "Fig6.png", title: "Working Fig. 6 · ISIMIP3b 气候极端与 71 群双重挤压", cap: "热浪 2030 中位涌现、SSP5-8.5 下 57.1% 并发多灾种、SSP1-2.6 减排红利（−63.0%）及 71 群双重挤压保护缺口（12.4%）。" },
   { file: "FigS2_workflow.png", title: "Working Fig. S2 · 五维分析工作流与数据漏斗", cap: "六级数据去重审计门禁、空间测量几何设计与跨尺度模型耦合流程。" },
   { file: "FigS5_diagnostics.png", title: "Working Fig. S5 · 空间自相关、留一法与稳健性诊断", cap: "2°/1° 空间块残差检验（Moran's I = −0.05）、中国增补 n = 277 敏感性与聚类自助法复核。" },

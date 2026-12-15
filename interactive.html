@@ -481,27 +481,35 @@
   </div>
 </section>
 
-<!-- LAB 5: SEASONAL WINTER RANGE & TRANSBOUNDARY GAPS -->
+<!-- LAB 5: FULL-ANNUAL-CYCLE 3-ZONE COMPARISON & TRANSBOUNDARY GAPS -->
 <section class="band alt" id="transboundary-lab">
   <div class="wrap">
     <div class="sec-head">
-      <span class="label">Lab 05 · Seasonal Winter-Range Bottleneck & Transboundary Protection Gaps</span>
-      <h2>美西 72 对季节分化与 18 套跨境系统保护落差<span class="en">Winter-range species divergence (n = 72 pairs) and transboundary protection disparity across 18 border-crossing systems</span></h2>
+      <span class="label">Lab 05 · Full-Annual-Cycle Three-Zone Comparison & Transboundary Protection Gaps</span>
+      <h2>夏季产仔地、迁徙走廊与越冬地并置对比及 18 套跨境保护落差<span class="en">Unbiased three-zone comparison (summer/calving range vs migration corridor vs winter range) and transboundary protection disparity</span></h2>
+      <p class="lead">分析前不预设承压或保护方向，将<b>夏季产仔/繁殖地、迁徙走廊与越冬地</b>三类功能区并置检验；可在 Movebank 231 条全年实轨、USGS 23 群方向路线与美西 72 对多边形间自由切换，同步对照人类改造度（gHM v3）与保护地覆盖率（WDPA %）。</p>
     </div>
 
     <div class="grid-2">
       <div class="lab-shell">
-        <h3 style="font-size:1rem;margin-bottom:6px;">美西 72 对越冬地 vs 走廊保护覆盖（按物种分化）</h3>
-        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">总体保护略低（15.6% vs 17.4%, −1.8 pp, <i>P</i> = 0.089），但物种间存在显著反向分化：黑尾鹿（51 对）越冬地保护显著低于走廊（−4.5 pp, <i>P</i> = 0.0046），而马鹿与叉角羚偏高。</p>
-        <div id="season-bars"></div>
-        <div class="card-flat" style="margin-top:14px;padding:12px 14px;">
-          <span class="label">人类改造强度对比（72 对总体）</span>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;text-align:center;">
-            <div><b class="num" style="font-size:1.15rem;color:var(--red);">1.32×</b><div style="font-size:0.75rem;color:var(--muted);">综合 gHM v3</div></div>
-            <div><b class="num" style="font-size:1.15rem;color:var(--red);">1.78×</b><div style="font-size:0.75rem;color:var(--muted);">居民点与建成区</div></div>
-            <div><b class="num" style="font-size:1.15rem;color:var(--amber);">1.60×</b><div style="font-size:0.75rem;color:var(--muted);">农田与耕作区</div></div>
+        <div class="lab-toolbar" style="margin-bottom:10px;">
+          <div class="tabs" id="s3-source-tabs">
+            <button class="tab-btn active" data-src="movebank" type="button">Movebank 231 全年轨</button>
+            <button class="tab-btn" data-src="usgs" type="button">USGS 23 群路线</button>
+            <button class="tab-btn" data-src="pairs72" type="button">美西 72 对多边形</button>
+          </div>
+          <div class="tabs" id="s3-metric-tabs">
+            <button class="tab-btn active" data-met="hm" type="button">改造度 (gHM)</button>
+            <button class="tab-btn" data-met="pa" type="button">保护覆盖 (%)</button>
           </div>
         </div>
+        <div id="s3-legend" style="display:flex;flex-wrap:wrap;gap:12px;font-size:0.76rem;color:var(--muted);margin-bottom:8px;">
+          <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#22544A;vertical-align:middle;margin-right:4px;"></b>夏季产仔/繁殖地</span>
+          <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#2B597A;vertical-align:middle;margin-right:4px;"></b>迁徙走廊</span>
+          <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#B24A38;vertical-align:middle;margin-right:4px;"></b>冬季越冬地</span>
+        </div>
+        <div id="season-bars"></div>
+        <div class="card-flat" id="s3-note" style="margin-top:12px;padding:11px 14px;font-size:0.8rem;color:var(--ink-soft);line-height:1.56;"></div>
       </div>
 
       <div class="lab-shell">
@@ -1015,31 +1023,134 @@ function makeTileLayer(kind) {
 })();
 
 /* =========================================================================
-   LAB 5: SEASONAL WINTER-RANGE & 18 TRANSBOUNDARY DUMBBELLS
+   LAB 5: FULL-ANNUAL-CYCLE 3-ZONE COMPARISON & 18 TRANSBOUNDARY DUMBBELLS
    ========================================================================= */
 (function initSeasonAndTransboundary() {
   const sHost = document.getElementById("season-bars");
-  const sLabels = {
-    "all": "全部 72 对（Overall）",
-    "Mule deer": "黑尾鹿 O. hemionus (51 对)",
-    "Elk": "马鹿 C. canadensis (12 对)",
-    "Pronghorn": "叉角羚 A. americana (8 对)",
-    "other": "非黑尾鹿合并 (21 对)"
-  };
-  sHost.innerHTML = D.season_72.map(r => {
-    const w = Number(r.winter_pa || r.winter * 100 || 0);
-    const c = Number(r.corridor_pa || r.corridor * 100 || 0);
-    const diff = w - c;
-    const col = diff < -2 ? "#B24A38" : diff > 2 ? "#22544A" : "#5F6E72";
-    return `<div class="bar-row">
-      <div><b>${sLabels[r.group] || r.group}</b><span style="display:block;font-size:0.71rem;color:var(--muted);">越冬 ${w.toFixed(1)}% vs 走廊 ${c.toFixed(1)}%</span></div>
-      <div class="bar-track" style="height:22px;">
-        <div class="bar-fill" style="top:2px;bottom:12px;left:0;width:${Math.min(100, w * 3.5)}%;background:#B24A38;" title="越冬地保护%"></div>
-        <div class="bar-fill" style="top:12px;bottom:2px;left:0;width:${Math.min(100, c * 3.5)}%;background:#2B597A;" title="迁徙走廊保护%"></div>
-      </div>
-      <div class="num" style="text-align:right;font-weight:700;color:${col};">${diff > 0 ? '+' : ''}${diff.toFixed(1)} pp</div>
-    </div>`;
-  }).join("");
+  const sNote = document.getElementById("s3-note");
+  const sLegend = document.getElementById("s3-legend");
+  let curSrc = "movebank";
+  let curMet = "hm";
+
+  function fmtP(p) {
+    if (p == null) return "—";
+    if (p < 0.001) return p.toExponential(1);
+    return p.toFixed(3);
+  }
+
+  function renderSeason3() {
+    if (curSrc === "pairs72") {
+      sLegend.innerHTML = `
+        <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#2B597A;vertical-align:middle;margin-right:4px;"></b>迁徙走廊（Corridor）</span>
+        <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#B24A38;vertical-align:middle;margin-right:4px;"></b>冬季越冬地（Winter range）</span>
+        <span style="margin-left:auto;color:var(--muted);">注：USGS 官方多边形仅发布走廊与越冬地</span>
+      `;
+      const sLabels = {
+        "all": "全部 72 对（Overall）",
+        "Mule deer": "黑尾鹿 O. hemionus (51 对)",
+        "Elk": "马鹿 C. canadensis (12 对)",
+        "Pronghorn": "叉角羚 A. americana (8 对)",
+        "other": "非黑尾鹿合并 (21 对)"
+      };
+      if (curMet === "hm") {
+        const hmPairs = [
+          { group: "all", c: 0.0472, w: 0.0625, ratio: "1.32×", p: "1.5e-6" },
+          { group: "Mule deer", c: 0.0476, w: 0.0683, ratio: "1.43×", p: "2.5e-7" },
+          { group: "Elk", c: 0.0492, w: 0.0482, ratio: "0.98×", p: "0.410" },
+          { group: "Pronghorn", c: 0.0302, w: 0.0310, ratio: "1.03×", p: "0.834" },
+          { group: "other", c: 0.0462, w: 0.0485, ratio: "1.05×", p: "0.945" }
+        ];
+        sHost.innerHTML = hmPairs.map(r => `
+          <div class="bar-row">
+            <div><b>${sLabels[r.group]}</b><span style="display:block;font-size:0.71rem;color:var(--muted);">走廊 ${r.c.toFixed(3)} vs 越冬 ${r.w.toFixed(3)} (P=${r.p})</span></div>
+            <div class="bar-track" style="height:24px;">
+              <div class="bar-fill" style="top:2px;bottom:13px;left:0;width:${Math.min(100, r.c / 0.08 * 100)}%;background:#2B597A;"></div>
+              <div class="bar-fill" style="top:13px;bottom:2px;left:0;width:${Math.min(100, r.w / 0.08 * 100)}%;background:#B24A38;"></div>
+            </div>
+            <div class="num" style="text-align:right;font-weight:700;color:${r.w > r.c * 1.1 ? '#B24A38' : '#5F6E72'};">${r.ratio}</div>
+          </div>
+        `).join("");
+        sNote.innerHTML = "<b>美西 72 对多边形复核（改造度）：</b>总体越冬地改造度为走廊 <b>1.32×</b>（黑尾鹿 51 对 1.43×），但马鹿（0.98×）与叉角羚（1.03×）两区间几乎无差异，印证压力格局高度依赖物种生态习性。";
+      } else {
+        sHost.innerHTML = D.season_72.map(r => {
+          const w = Number(r.winter * 100 || 0);
+          const c = Number(r.corridor * 100 || 0);
+          const diff = w - c;
+          const col = diff < -2 ? "#B24A38" : diff > 2 ? "#22544A" : "#5F6E72";
+          return `<div class="bar-row">
+            <div><b>${sLabels[r.group] || r.group}</b><span style="display:block;font-size:0.71rem;color:var(--muted);">走廊 ${c.toFixed(1)}% vs 越冬 ${w.toFixed(1)}%</span></div>
+            <div class="bar-track" style="height:24px;">
+              <div class="bar-fill" style="top:2px;bottom:13px;left:0;width:${Math.min(100, c * 3.8)}%;background:#2B597A;"></div>
+              <div class="bar-fill" style="top:13px;bottom:2px;left:0;width:${Math.min(100, w * 3.8)}%;background:#B24A38;"></div>
+            </div>
+            <div class="num" style="text-align:right;font-weight:700;color:${col};">${diff > 0 ? '+' : ''}${diff.toFixed(1)} pp</div>
+          </div>`;
+        }).join("");
+        sNote.innerHTML = "<b>美西 72 对多边形复核（保护覆盖）：</b>总体差 −1.8 pp（P = 0.089），物种方向显著分异——黑尾鹿越冬地显著低于走廊（−4.5 pp, P = 0.0046），而马鹿（+7.2 pp）与叉角羚（+1.8 pp）反向偏高。";
+      }
+      return;
+    }
+
+    // 3-zone comparison: Summer/Calving vs Corridor vs Winter
+    sLegend.innerHTML = `
+      <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#22544A;vertical-align:middle;margin-right:4px;"></b>夏季产仔/繁殖地</span>
+      <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#2B597A;vertical-align:middle;margin-right:4px;"></b>迁徙走廊</span>
+      <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#B24A38;vertical-align:middle;margin-right:4px;"></b>冬季越冬地</span>
+    `;
+    const rows = D.seasonal_3zone[curSrc];
+    const maxV = curMet === "hm" ? (curSrc === "usgs" ? 0.085 : 0.04) : (curSrc === "movebank" ? 75 : 26);
+    sHost.innerHTML = rows.map(r => {
+      const s = curMet === "hm" ? r.hm_s : r.pa_s;
+      const c = curMet === "hm" ? r.hm_c : r.pa_c;
+      const w = curMet === "hm" ? r.hm_w : r.pa_w;
+      const pv = curMet === "hm" ? r.hm_p : r.pa_p;
+      const fmt = v => curMet === "hm" ? v.toFixed(4) : v.toFixed(1) + "%";
+      return `<div class="bar-row" style="grid-template-columns:168px minmax(0,1fr) 92px;">
+        <div>
+          <b>${r.label}</b>
+          <span style="display:block;font-size:0.7rem;color:var(--muted);">${r.n_txt} · 海拔 ${r.el_s}→${r.el_w} m</span>
+        </div>
+        <div class="bar-track" style="height:34px;background:#EFF3F0;">
+          <div class="bar-fill" style="top:2px;height:8px;left:0;width:${Math.min(100, s / maxV * 100)}%;background:#22544A;" title="夏季产仔/繁殖地 ${fmt(s)}"></div>
+          <div class="bar-fill" style="top:13px;height:8px;left:0;width:${Math.min(100, c / maxV * 100)}%;background:#2B597A;" title="迁徙走廊 ${fmt(c)}"></div>
+          <div class="bar-fill" style="top:24px;height:8px;left:0;width:${Math.min(100, w / maxV * 100)}%;background:#B24A38;" title="冬季越冬地 ${fmt(w)}"></div>
+        </div>
+        <div class="num" style="text-align:right;font-size:0.72rem;line-height:1.25;">
+          <span style="color:#22544A;">夏 ${fmt(s)}</span><br>
+          <span style="color:#2B597A;">廊 ${fmt(c)}</span><br>
+          <span style="color:#B24A38;font-weight:700;">冬 ${fmt(w)}</span>
+        </div>
+      </div>`;
+    }).join("");
+
+    if (curSrc === "movebank") {
+      sNote.innerHTML = curMet === "hm"
+        ? "<b>Movebank 231 条全年实轨（300 m gHM v3，按生态年 4 月–次年 3 月切分）：</b>高纬/山地物种呈现陡峭的夏→廊→冬递增梯度（驯鹿冬季为夏季 <b>5.4×</b>，Friedman <i>P</i> = 6.5×10⁻³³）；海拔跨度仅 23 m 的草原叉角羚三季改造则高度接近（0.0244–0.0265）。"
+        : "<b>Movebank 231 条全年实轨（WDPA 保护覆盖）：</b>红鹿夏季产仔地保护达 <b>68.7%</b>、走廊 22.2%、越冬地跌至 <b>0.3%</b>（<i>P</i> = 0.00011）；驯鹿由 18.8% 渐降至 12.3%；草原叉角羚全周期均低于 16%。";
+    } else {
+      sNote.innerHTML = curMet === "hm"
+        ? "<b>美西 USGS 23 群方向路线（2,540 条，DEM 验证 23/23 夏季端更高）：</b>黑尾鹿（14 群）越冬端改造最高（0.0745 vs 夏 0.0480 / 廊 0.0479），马鹿梯度温和，而<b>草原叉角羚（3 群）夏季端改造（0.0488）反而高于越冬端（0.0448）与走廊（0.0387）</b>。"
+        : "<b>美西 USGS 23 群方向路线（WDPA 保护覆盖）：</b>三区总体均值均不足 18%（夏 17.7% / 廊 13.2% / 冬 14.0%，Friedman <i>P</i> = 0.33），其中叉角羚夏季、走廊与越冬三区保护均仅 <b>2.3%–3.1%</b>，说明全周期保护缺口普遍存在。";
+    }
+  }
+
+  document.querySelectorAll("#s3-source-tabs .tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#s3-source-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      curSrc = btn.dataset.src;
+      renderSeason3();
+    });
+  });
+  document.querySelectorAll("#s3-metric-tabs .tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#s3-metric-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      curMet = btn.dataset.met;
+      renderSeason3();
+    });
+  });
+  renderSeason3();
 
   const tbHost = document.getElementById("tb-dumbbells");
   function renderTb(filter) {
