@@ -9,7 +9,7 @@ window.PortalShell = (function () {
   ];
 
   const EMAIL = "chenchen.ding@pku.edu.cn";
-  const WPS_URL = "https://www.kdocs.cn/l/cpvNh545ZcL4";
+  const WPS_URL = "https://www.kdocs.cn/l/ce1nY5TzIn7p";
   const VERSION = "v29（2026-12-15）";
 
   const BRAND_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -78,7 +78,7 @@ window.PortalShell = (function () {
               </div>
               <div class="fline">
                 <span class="k">在线审阅稿</span>
-                <a class="v" href="${WPS_URL}" target="_blank" rel="noopener">WPS 云文档（cpvNh545ZcL4）</a>
+                <a class="v" href="${WPS_URL}" target="_blank" rel="noopener">WPS 云文档 · Science v29（ce1nY5TzIn7p）</a>
                 <button class="cp-btn" type="button" data-copy="${WPS_URL}">复制</button>
               </div>
               <div class="fline">
