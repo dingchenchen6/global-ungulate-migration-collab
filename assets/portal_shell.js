@@ -10,7 +10,7 @@ window.PortalShell = (function () {
 
   const EMAIL = "chenchen.ding@pku.edu.cn";
   const WPS_URL = "https://www.kdocs.cn/l/ce1nY5TzIn7p";
-  const VERSION = "v32（2026-12-16）";
+  const VERSION = "v33（2026-12-16）";
 
   const BRAND_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M3 17c4-2 6-8 10-8s5 4 8 2"/><circle cx="5" cy="16" r="1.6" fill="currentColor"/><circle cx="13" cy="9" r="1.6" fill="currentColor"/><circle cx="20" cy="11" r="1.6" fill="currentColor"/>
@@ -35,7 +35,7 @@ window.PortalShell = (function () {
           </span>
         </a>
         <nav class="mainnav" aria-label="主导航">${navHtml}</nav>
-        <span class="status-pill" title="未发表在研工作稿件">拟投稿：Science / PNAS · v32</span>
+        <span class="status-pill" title="未发表在研工作稿件">拟投稿：Science / PNAS · v33</span>
       </div>
       ${subHtml}
     </header>`;
@@ -78,7 +78,7 @@ window.PortalShell = (function () {
               </div>
               <div class="fline">
                 <span class="k">在线审阅稿</span>
-                <a class="v" href="${WPS_URL}" target="_blank" rel="noopener">WPS 云文档 · Science v32（ce1nY5TzIn7p）</a>
+                <a class="v" href="${WPS_URL}" target="_blank" rel="noopener">WPS 云文档 · Science v33（ce1nY5TzIn7p）</a>
                 <button class="cp-btn" type="button" data-copy="${WPS_URL}">复制</button>
               </div>
               <div class="fline">
@@ -106,7 +106,7 @@ window.PortalShell = (function () {
           </div>
         </div>
         <div class="fine">
-          <p><b>未发表工作稿声明：</b>本站展示内容为拟投稿至 <i>Science</i> / <i>PNAS</i> 的未发表在研工作稿件（Working Manuscript, v32），仅供合作者审阅、数据核查与学术交流使用，未经许可请勿外传或引用。</p>
+          <p><b>未发表工作稿声明：</b>本站展示内容为拟投稿至 <i>Science</i> / <i>PNAS</i> 的未发表在研工作稿件（Working Manuscript, v33），仅供合作者审阅、数据核查与学术交流使用，未经许可请勿外传或引用。</p>
           <p><b>数据与敏感位置说明：</b>本公开展示站仅呈现聚合级统计结果、公开 CC0 样例轨迹与受控 WPS 在线文稿入口，不直接上传未发表完整投稿包与受限保护物种精确敏感坐标。</p>
           <p><b>资助依托：</b>国家自然科学基金青年科学基金项目（C 类）（32602379）；北京市自然科学基金青年 C 类项目（5264031）。</p>
         </div>
