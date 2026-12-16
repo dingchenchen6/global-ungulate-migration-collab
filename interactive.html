@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GPS与交互地图 · 全球有蹄类迁徙保护研究（在研工作稿 v33）</title>
+<title>GPS与交互地图 · 全球有蹄类迁徙保护研究（在研工作稿 v34）</title>
 <meta name="description" content="基于真实卫星与地形底图的跨洲 Movebank GPS 迁徙动态回放、全球 274 群探索地图及 2020-2085 极端气候时间轴交互实验室。">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#22544A">
@@ -226,10 +226,10 @@
 
 <header class="page-head">
   <div class="wrap">
-    <span class="label">Interactive Research Laboratories · Locked v33 Empirical Data</span>
+    <span class="label">Interactive Research Laboratories · Locked v34 Empirical Data</span>
     <h1>真实地理底图 GPS 回放与多维交互实验室<span class="en">Real-basemap GPS telemetry replay, global 274-herd explorer, macroevolutionary animation & 2020–2085 climate timeline</span></h1>
     <p class="lede">
-      本页所有地图坐标、GPS 轨迹顶点、统计系数与气候演变均直接读取 <b>v33 实证数据集</b>（底表 <code>portal_data_v28.json</code> 同步锁定）。可在真实卫星与地形底图上回放跨三大洲 Movebank 真实 GPS 迁徙轨迹、缩放检索全球 274 群与 18 跨境热点，并实时操控宏演化控体型动画、空间缩尺滑块与 2020–2085 极端气候时间轴。
+      本页所有地图坐标、GPS 轨迹顶点、统计系数与气候演变均直接读取 <b>v34 实证数据集</b>（底表 <code>portal_data_v28.json</code> 同步锁定）。可在真实卫星与地形底图上回放跨三大洲 Movebank 真实 GPS 迁徙轨迹、缩放检索全球 274 群与 18 跨境热点，并实时操控宏演化控体型动画、空间缩尺滑块与 2020–2085 极端气候时间轴。
     </p>
     <div class="meta">
       <span class="chip green">Leaflet 真实卫星 / 地形 / 科研底图</span>
@@ -293,7 +293,7 @@
           </div>
 
           <div class="card-flat" style="padding:12px 14px;">
-            <span class="label">跨三大洲 1,088 条真实沿轨汇总（v33 锁定口径）</span>
+            <span class="label">跨三大洲 1,088 条真实沿轨汇总（v34 锁定口径）</span>
             <p style="font-size:0.81rem;color:var(--ink-soft);margin-top:5px;line-height:1.58;">
               基于 1,088 条核验 Movebank CC0 真实轨迹（18 群、13 研究、零质心回退）在 GEE 重提 300 m gHM v3：
               沿轨改造每 +1 SD 使位移缩短 <b>−21.7%</b>（24 点 1 km）至 <b>−24.6%</b>（60 顶点折线），非洲+冰岛达 <b>−30.8%</b>，同一动物跨年面板为 <b>−19.4%</b>；曲折度上升 <b>+10.0%–11.7%</b>；沿轨保护覆盖正向延长位移 <b>+16.0% 至 +25.7%</b>。
@@ -465,7 +465,7 @@
 
       <div class="lab-shell">
         <div class="lab-toolbar">
-          <h3 style="font-size:1rem;">8 项人类压力源机制归因与跨尺度检验（v33 方案 A）</h3>
+          <h3 style="font-size:1rem;">8 项人类压力源机制归因与跨尺度检验（v34 方案 A）</h3>
           <div class="tabs" id="stressor-mode-tabs">
             <button class="tab-btn active" data-sm="lmm" type="button">单因子效应与共享</button>
             <button class="tab-btn" data-sm="blocks" type="button">生态功能块 Shapley</button>
@@ -1006,7 +1006,7 @@ function makeTileLayer(kind) {
       }).join("");
       stCap.innerHTML = `单因子模型中<b>人类侵入（−26.7%/SD）</b>与<b>道路交通（−21.5%/SD）</b>效应最强，高于污染与人工灯光（−19.4%/SD）与居民点（−13.5%/SD）；共性分解显示道路 99%、居民点 97%、人类侵入 89% 的方差在接入组内共线共享（总共享方差 65.8%）。`;
     } else if (smode === "blocks") {
-      const blks = D.stressor_blocks_v33.blocks_6;
+      const blks = D.stressor_blocks_v34.blocks_6;
       stHost.innerHTML = blks.map(b => {
         const w = Math.min(100, (b.lmm_shap_pct / 50) * 100);
         const col = b.role === "physical" ? "#B24A38" : (b.role === "pollution" ? "#B97E24" : "#7C939A");
