@@ -35,7 +35,7 @@ window.PortalShell = (function () {
           </span>
         </a>
         <nav class="mainnav" aria-label="主导航">${navHtml}</nav>
-        <span class="status-pill" title="未发表在研工作稿件">拟冲击 Science / PNAS · v30</span>
+        <span class="status-pill" title="未发表在研工作稿件">拟投稿：Science / PNAS · v30</span>
       </div>
       ${subHtml}
     </header>`;
@@ -99,14 +99,14 @@ window.PortalShell = (function () {
             <p class="label">Manuscript Status · 工作稿状态</p>
             <dl class="fver">
               <dt>当前版本</dt><dd class="num">${VERSION}</dd>
-              <dt>拟投目标</dt><dd>冲刺 <i>Science</i> / <i>PNAS</i>（兼备 <i>NEE</i>）</dd>
+              <dt>拟投稿期刊</dt><dd><i>Science</i> / <i>PNAS</i></dd>
               <dt>核心样本</dt><dd class="num">203 种 · 274 群 · 1,088 条 Movebank 实轨</dd>
               <dt>审阅状态</dt><dd>合作者内审与国际团队邀约阶段</dd>
             </dl>
           </div>
         </div>
         <div class="fine">
-          <p><b>未发表工作稿声明：</b>本站展示内容为正在筹备冲击 <i>Science</i> / <i>PNAS</i> 的未发表在研工作稿件（Working Manuscript, v30），仅供合作者审阅、数据核查与学术邀约交流使用，未经许可请勿外传或引用。</p>
+          <p><b>未发表工作稿声明：</b>本站展示内容为拟投稿至 <i>Science</i> / <i>PNAS</i> 的未发表在研工作稿件（Working Manuscript, v30），仅供合作者审阅、数据核查与学术交流使用，未经许可请勿外传或引用。</p>
           <p><b>数据与敏感位置说明：</b>本公开展示站仅呈现聚合级统计结果、公开 CC0 样例轨迹与受控 WPS 在线文稿入口，不直接上传未发表完整投稿包与受限保护物种精确敏感坐标。</p>
           <p><b>资助依托：</b>国家自然科学基金青年科学基金项目（C 类）（32602379）；北京市自然科学基金青年 C 类项目（5264031）。</p>
         </div>
