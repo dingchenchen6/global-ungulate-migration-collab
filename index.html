@@ -277,6 +277,255 @@
 .sil-item { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--muted); }
 .sil-item img { height: 28px; width: auto; opacity: 0.85; }
 
+/* Field Documentary Screening Room (Real Wildlife & News Footage) */
+.band.cinema-band {
+  background: linear-gradient(180deg, #101A1C 0%, #152326 100%);
+  color: #EAF2EF;
+  border-top: 1px solid #23363A;
+  border-bottom: 1px solid #23363A;
+}
+.cinema-band .sec-head .label { color: #87C7B2; }
+.cinema-band .sec-head h2 { color: #FFFFFF; }
+.cinema-band .sec-head h2 .en { color: rgba(214, 232, 226, 0.72); }
+.cinema-band .sec-head .lead { color: rgba(226, 238, 234, 0.82); }
+
+.doc-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.doc-filter-group { display: flex; flex-wrap: wrap; gap: 7px; }
+.doc-fbtn {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(232, 242, 239, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.doc-fbtn:hover { border-color: #7AC4AC; color: #fff; }
+.doc-fbtn.active { background: #22544A; border-color: #5EB59A; color: #fff; font-weight: 600; }
+
+.cinema-deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr);
+  gap: 20px;
+  align-items: start;
+  background: rgba(8, 14, 15, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34);
+}
+.cinema-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #070C0D;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.cinema-screen iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.poster-cover {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.poster-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.84) contrast(1.04);
+  transition: transform 0.5s ease, filter 0.3s ease;
+}
+.poster-cover:hover img { transform: scale(1.03); filter: brightness(0.92) contrast(1.06); }
+.poster-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8,14,15,0.52) 0%, rgba(8,14,15,0.12) 45%, rgba(8,14,15,0.78) 100%);
+  pointer-events: none;
+}
+.poster-top-tags {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.reel-pill {
+  font-family: var(--mono);
+  font-size: 0.73rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(12, 22, 24, 0.80);
+  border: 1px solid rgba(158, 214, 195, 0.42);
+  color: #C7EFE1;
+  backdrop-filter: blur(4px);
+}
+.reel-src {
+  font-size: 0.73rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.65);
+  color: rgba(242, 247, 245, 0.9);
+}
+.play-trigger {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: rgba(18, 42, 38, 0.82);
+  color: #fff;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  transition: transform 0.16s, background 0.16s;
+}
+.play-trigger:hover { transform: scale(1.04); background: #226656; }
+.poster-bottom-caption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
+  z-index: 2;
+  pointer-events: none;
+}
+.poster-bottom-caption b { display: block; font-size: 1.02rem; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+.poster-bottom-caption span { display: block; font-size: 0.79rem; color: rgba(226, 238, 234, 0.88); margin-top: 2px; }
+
+.cinema-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 4px 2px;
+}
+.cinema-info h3 { color: #FFFFFF; font-size: 1.15rem; line-height: 1.38; }
+.cinema-meta-list {
+  display: grid;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: rgba(214, 230, 225, 0.86);
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+}
+.cinema-meta-list span b { color: #9ED6C3; font-weight: 600; }
+.cinema-desc { font-size: 0.86rem; line-height: 1.6; color: rgba(226, 238, 234, 0.88); }
+.cinema-link-box {
+  padding: 10px 12px;
+  border-left: 3px solid #5CC5A3;
+  background: rgba(34, 84, 74, 0.28);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  color: #DDF3EC;
+  line-height: 1.5;
+}
+.cinema-src-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+.src-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #EFF7F4;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+.src-btn:hover { background: rgba(255, 255, 255, 0.16); text-decoration: none; }
+.src-btn.primary { background: #226656; border-color: #5CC5A3; color: #fff; }
+.src-btn.primary:hover { background: #297B68; }
+.src-btn.cn { background: #244864; border-color: #63A3D1; color: #fff; }
+.src-btn.cn:hover { background: #2D5A7D; }
+
+/* Filmstrip Reel Cards */
+.filmstrip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.reel-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  font: inherit;
+  color: #EAF2EF;
+  transition: transform 0.16s, border-color 0.16s, background 0.16s;
+  display: grid;
+  grid-template-rows: 112px 1fr;
+}
+.reel-card:hover { transform: translateY(-2px); border-color: #6BC5A8; background: rgba(255, 255, 255, 0.08); }
+.reel-card.active { border-color: #6BC5A8; background: rgba(34, 84, 74, 0.34); box-shadow: 0 0 0 1px #6BC5A8; }
+.reel-thumb { position: relative; overflow: hidden; background: #091012; }
+.reel-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.reel-thumb .rtag {
+  position: absolute;
+  left: 7px;
+  bottom: 6px;
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(10, 18, 20, 0.84);
+  color: #B9EBD9;
+}
+.reel-body { padding: 9px 11px; display: grid; gap: 3px; align-content: start; }
+.reel-body b { font-size: 0.83rem; line-height: 1.32; color: #fff; }
+.reel-body small { font-size: 0.72rem; color: rgba(206, 224, 219, 0.75); line-height: 1.35; }
+.cinema-credit {
+  margin-top: 14px;
+  font-size: 0.76rem;
+  color: rgba(195, 214, 209, 0.70);
+  line-height: 1.55;
+}
+
+@media (max-width: 960px) {
+  .cinema-deck { grid-template-columns: 1fr; }
+  .filmstrip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .filmstrip-grid { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 960px) {
   .eco-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .species-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -562,6 +811,40 @@
   </div>
 </section>
 
+<!-- Section 2.5: Field Documentary Screening Room (Real Wildlife & News Footage) -->
+<section class="band cinema-band" id="documentary">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">02B · Field Documentary Screening Room · Real Wildlife Footage</span>
+      <h2>真实野外迁徙纪实影像（产羔、廊道、越冬与跨境）<span class="en">Authentic documentary and news footage across the Tibetan Plateau, Rocky Mountains, Serengeti, and Arctic</span></h2>
+      <p class="lead">
+        模型与遥感数字背后是真实发生的生命迁徙。本放映厅收录来自 <b>CGTN、新华社、央视纪录、Wyoming Migration Initiative（WMI）、Wyoming PBS 及 BBC Earth</b> 的 8 段真实野外纪实与新闻报道影像，串联藏羚羊踏雪产羔、穿越青藏公路与携羔回迁，以及美西公路天桥、风雪红外监控、塞伦盖蒂渡河与北极苔原长距迁徙。支持<b>国际官方源（YouTube）与国内直连源（B站 / 央视网）双通道播放</b>。
+      </p>
+    </div>
+
+    <div class="doc-filter-bar">
+      <div class="doc-filter-group" id="doc-filters" role="tablist" aria-label="按地理区域筛选纪实视频">
+        <button class="doc-fbtn active" data-region="all" type="button">全部 8 部纪实影像</button>
+        <button class="doc-fbtn" data-region="tibet" type="button">青藏高原 · 藏羚羊全周期（3 部）</button>
+        <button class="doc-fbtn" data-region="wus" type="button">北美西部 · 廊道与天桥（3 部）</button>
+        <button class="doc-fbtn" data-region="global" type="button">东非草原 &amp; 北极苔原（2 部）</button>
+      </div>
+      <span style="font-size:0.78rem;color:rgba(195,214,209,0.78);">点击下方任一胶片切换剧目 · 支持站内双源切换</span>
+    </div>
+
+    <div class="cinema-deck">
+      <div class="cinema-screen" id="cinema-screen"></div>
+      <div class="cinema-info" id="cinema-info"></div>
+    </div>
+
+    <div class="filmstrip-grid" id="filmstrip-grid"></div>
+
+    <p class="cinema-credit">
+      <b>影像版权与引用说明：</b>以上全部视频均合法引用或嵌入自原权威媒体与科研机构公开频道（CGTN、New China TV / 新华社、央视网 / 央视纪录、University of Wyoming Migration Initiative、Wyoming PBS、BBC Earth），版权归原制作方所有，仅用于非商业学术研究背景阐释与合作交流。国内访客若无法直连 YouTube，可点击“国内直连源（B站站内播放）”或“央视网原片直达”。
+    </p>
+  </div>
+</section>
+
 <!-- Section 3: Five Core Findings (v30 Locked Provenance) -->
 <section class="band" id="findings">
   <div class="wrap">
@@ -699,7 +982,8 @@
 <script>
 PortalShell.mountHeader("home", [
   ["background", "背景与科学问题"],
-  ["framework", "动态迁徙框架"],
+  ["framework", "分物种迁徙剧场"],
+  ["documentary", "野外纪实影像"],
   ["findings", "五大核心发现"],
   ["implications", "创新与政策启示"],
   ["contact", "协作联系"]
@@ -1475,6 +1759,265 @@ PortalShell.setupLightbox();
       renderMod(Number(btn.dataset.mod));
     });
   });
+})();
+
+/* =========================================================================
+   Field Documentary Screening Room (7 Verified Official Wildlife & News Reels)
+   Supports instant dual-source playback: YouTube official embed + Bilibili CN
+   direct embed / CCTV official links, with locally cached HD film posters.
+   ========================================================================= */
+(function initDocumentaryScreeningRoom() {
+  const REELS = [
+    {
+      id: "chiru-calving",
+      region: "tibet",
+      stageTag: "春季/初夏 · 赴产羔地",
+      title: "踏雪赴产房：藏羚羊成群奔赴可可西里卓乃湖产羔",
+      species: "藏羚羊（Pantholops hodgsonii）",
+      location: "中国青海 · 三江源国家公园 / 可可西里卓乃湖",
+      sourceOrg: "CGTN 官方报道 / 央视网",
+      poster: "assets/video_posters/chiru_mag.jpg",
+      ytId: "8UMkhkx9AB8",
+      ytUrl: "https://www.youtube.com/watch?v=8UMkhkx9AB8",
+      biliBvid: "BV1Jf4y1U7rL",
+      biliLabel: "央视网 B站直连（51s 实拍）",
+      cnExtUrl: "https://www.bilibili.com/video/BV1Jf4y1U7rL/",
+      desc: "每年 5 月至 7 月初，来自三江源、羌塘与阿尔金山的怀孕雌性藏羚羊踏过高原残雪与草甸，历经数百公里集结至可可西里腹地卓乃湖等传统产羔地集中分娩，呈现青藏高原典型的季节产羔迁徙过程。",
+      paperLink: "对应本研究实证：在 274 群主档案基础上增补青藏高原藏羚羊与秦岭羚牛（n = 277 敏感性检验），种内人类改造压缩斜率稳定在 −18.8%/SD，且分析强调青藏高原长距产羔通道与产仔地保护的不可替代性。"
+    },
+    {
+      id: "chiru-corridor",
+      region: "tibet",
+      stageTag: "迁徙廊道 · 公路与铁路通道",
+      title: "为迁徙按下暂停键：藏羚羊母子队列穿越青藏公路",
+      species: "藏羚羊（Pantholops hodgsonii）",
+      location: "中国青海 · 青藏公路（G109）五道梁 / 野生动物通道",
+      sourceOrg: "CGTN / 央视纪录官方",
+      poster: "assets/video_posters/chiru_corridor.jpg",
+      ytId: "E2zKqEJS3vA",
+      ytUrl: "https://www.youtube.com/watch?v=E2zKqEJS3vA",
+      biliBvid: "BV1xd4y1h7zm",
+      biliLabel: "央视纪录 B站直连（2分30秒）",
+      cnExtUrl: "https://www.bilibili.com/video/BV1xd4y1h7zm/",
+      desc: "青藏公路与青藏铁路横穿藏羚羊传统迁徙路线。画面记录了护林员与交警临时拦截车流、静默守护藏羚羊母子队列穿越双黄线公路以及通过铁路下穿通道的真实一线场景，直观展现线性交通设施对迁徙廊道的切割与管理干预。",
+      paperLink: "对应本研究实证：8 项 300 m 压力因子中道路、人类侵入、夜光与定居点贡献 84.0% 的 Shapley 解释份额；讨论部分亦结合文献指出，青藏铁路与围栏通道可使藏羚羊迁徙路径延长 86.2 km，凸显微观通道管理与围栏渗透性的重要性。"
+    },
+    {
+      id: "chiru-return",
+      region: "tibet",
+      stageTag: "夏末/秋季 · 携羔回迁越冬地",
+      title: "携羔涉河归途：产羔季后藏羚羊群自可可西里返程越冬",
+      species: "藏羚羊（Pantholops hodgsonii）",
+      location: "中国青海 · 可可西里冰川辫状河道 → 越冬草场",
+      sourceOrg: "New China TV（新华社）/ 央视网",
+      poster: "assets/video_posters/chiru_return.jpg",
+      ytId: "eXsgKu7TW9E",
+      ytUrl: "https://www.youtube.com/watch?v=eXsgKu7TW9E",
+      biliBvid: "",
+      cnExtUrl: "https://tv.cctv.com/2020/06/04/VIDE3lxofnWJLXT7mk5pWLQU200604.shtml",
+      cnExtLabel: "央视网专题报道直达 ↗",
+      desc: "7 月底至 8 月以后，完成产羔的雌性藏羚羊带领刚刚具备奔跑能力的新生幼羔渡过高原浅滩河道，沿着原路线成群返回冬季栖息地，完成从夏季产羔地、迁徙走廊到冬季草场的完整年度空间循环。",
+      paperLink: "对应本研究实证：本研究将夏季产仔/繁殖地、迁徙走廊与冬季越冬地置于同一框架并置评估，说明单靠保护某一段落无法维持迁徙完整链条，必须统筹全年季节功能区。"
+    },
+    {
+      id: "wus-muledeer",
+      region: "wus",
+      stageTag: "山地全周期 · 242 英里廊道与越冬河谷",
+      title: "Animal Trails：重现大蒂顿—落基山黑尾鹿长距迁徙",
+      species: "黑尾鹿（Odocoileus hemionus）",
+      location: "美国怀俄明州 · 大蒂顿国家公园 ↔ 低海拔越冬盆地",
+      sourceOrg: "Wyoming Migration Initiative × Grand Teton NP",
+      poster: "assets/video_posters/wus_grandteton.jpg",
+      ytId: "jbmzc7KhdkQ",
+      ytUrl: "https://www.youtube.com/watch?v=jbmzc7KhdkQ",
+      biliBvid: "",
+      cnExtUrl: "https://www.youtube.com/watch?v=74zp4gPJPK0",
+      cnExtLabel: "WMI 242 英里 3D 路线视频 ↗",
+      desc: "由怀俄明大学迁徙研究计划（WMI，Matthew Kauffman 团队）与大蒂顿国家公园联合摄制的官方纪实纪录片，实地记录落基山黑尾鹿群如何翻越雪峰垭口、横渡河流并穿越人类开发河谷往返于夏季高山产仔地与冬季栖息地。",
+      paperLink: "对应本研究实证：美西 USGS 23 个方向群（2,540 条 GPS 路线）与 72 对官方多边形表明，黑尾鹿冬季越冬地改造强度达夏/廊段的 1.55 倍，且越冬地保护覆盖显著低于走廊 −4.5 个百分点（P = 0.0046）。"
+    },
+    {
+      id: "wus-overpass",
+      region: "wus",
+      stageTag: "草原廊道 · 野生动物天桥实拍",
+      title: "8,000 年古道上的野生动物天桥：Trapper's Point 廊道保护",
+      species: "草原叉角羚（Antilocapra americana）& 黑尾鹿",
+      location: "美国怀俄明州 · US-191 公路 Trapper's Point 天桥",
+      sourceOrg: "Wyoming PBS × Wyoming Migration Initiative",
+      poster: "assets/video_posters/wus_crossing_doc.jpg",
+      ytId: "pp4RmDh7roM",
+      ytUrl: "https://www.youtube.com/watch?v=pp4RmDh7roM",
+      biliBvid: "",
+      cnExtUrl: "https://www.youtube.com/watch?v=ZtT_opxfANY",
+      cnExtLabel: "WMI 风雪天桥监控实拍 ↗",
+      desc: "讲述怀俄明州如何在一处延续八千年的叉角羚与黑尾鹿迁徙咽喉地带修建全球首座专用野生动物天桥与导流围栏，通过红外相机与航拍实录展现生态通道降低路杀、维持廊道渗透性的实际成效。",
+      paperLink: "对应本研究实证：开阔草原叉角羚往返海拔高差仅 23 m，夏/廊/冬三区改造均偏高且全周期 WDPA 保护仅 2%–16%；本研究建议将公路生态天桥与工作景观地役权及 OECMs 结合。"
+    },
+    {
+      id: "wus-snow-overpass",
+      region: "wus",
+      stageTag: "冬季暴雪 · 红外与无人机监控实拍",
+      title: "风雪中的生态通道：Trapper's Point 叉角羚秋季迁徙监控实录",
+      species: "草原叉角羚（Antilocapra americana）& 黑尾鹿",
+      location: "美国怀俄明州 Pinedale · US-191 公路天桥实测",
+      sourceOrg: "Wyoming Migration Initiative 官方科研实录",
+      poster: "assets/video_posters/wus_pronghorn_snow.jpg",
+      ytId: "ZtT_opxfANY",
+      ytUrl: "https://www.youtube.com/watch?v=ZtT_opxfANY",
+      biliBvid: "",
+      cnExtUrl: "https://www.youtube.com/watch?v=74zp4gPJPK0",
+      cnExtLabel: "WMI 242 英里 3D 轨迹视频 ↗",
+      desc: "怀俄明迁徙研究计划公开的一线科研监测原始影像：在 10 月末风雪覆盖的 US-191 公路拱形天桥上，叉角羚与黑尾鹿群跨越下方车流疾驰的高速公路，直观呈现基础设施廊道改造的野外现实效果。",
+      paperLink: "对应本研究实证：美西 5,856 条 GPS 路线（含 4,936 条同动物重复观测）证实，廊道中段改造令路径曲折度上升 +3.3%/SD，而保护地覆盖使路径显著趋直（−13.3%）。"
+    },
+    {
+      id: "africa-wildebeest",
+      region: "global",
+      stageTag: "跨境大迁徙 · 坦—肯马拉河渡口",
+      title: "跨越马拉河：百万角马大迁徙与东非草原跨境通道",
+      species: "蓝角马（Connochaetes taurinus）& 平原斑马",
+      location: "坦桑尼亚塞伦盖蒂 ↔ 肯尼亚马赛马拉国际边界",
+      sourceOrg: "BBC Earth 官方 / B站 4K 纪实源",
+      poster: "assets/video_posters/africa_wildebeest.jpg",
+      ytId: "cUuFU1Od-xs",
+      ytUrl: "https://www.youtube.com/watch?v=cUuFU1Od-xs",
+      biliBvid: "BV14M2ABqEfq",
+      biliLabel: "B站国内直连（4K 塞伦盖蒂）",
+      cnExtUrl: "https://www.bilibili.com/video/BV14M2ABqEfq/",
+      desc: "东非大草原旱季与雨季交替驱动数百万头角马与斑马跨越坦桑尼亚与肯尼亚国界、冒着湍流与鳄鱼威胁横渡马拉河，是全球规模最大的陆生哺乳动物季节迁徙，也直接暴露于国界两侧土地利用与保护治理分化之中。",
+      paperLink: "对应本研究实证：49 套映射走廊中 18 套几何跨越国际边界，Mara–Loita 均衡系统双侧保护覆盖落差达 74 个百分点（100% vs 26%）；跨洲 Movebank 1,088 条实轨中非洲与冰岛沿轨改造位移压缩达 −30.8%/SD。"
+    },
+    {
+      id: "arctic-caribou",
+      region: "global",
+      stageTag: "极地长距 · 苔原产仔与泰加林越冬",
+      title: "穿越极地冻原：北极驯鹿群的春季产仔与沿海长距迁徙",
+      species: "驯鹿（Rangifer tarandus）",
+      location: "环北极冻原产仔地 ↔ 泰加林越冬带",
+      sourceOrg: "BBC Earth 官方 / 摄影家罗红 B站源",
+      poster: "assets/video_posters/arctic_caribou.jpg",
+      ytId: "w9Tib8MRWNw",
+      ytUrl: "https://www.youtube.com/watch?v=w9Tib8MRWNw",
+      biliBvid: "BV147EXz4EfK",
+      biliLabel: "B站国内直连（北极驯鹿大迁徙）",
+      cnExtUrl: "https://www.bilibili.com/video/BV147EXz4EfK/",
+      desc: "极地驯鹿拥有陆生哺乳动物中最长的往返迁徙距离。春季群落穿越漫长林线进入偏远冻原产仔以避开人类活动与捕食压力，秋冬季则南迁至低纬泰加林带越冬，对高纬气候变暖与南缘开发高度敏感。",
+      paperLink: "对应本研究实证：207 条完整生态年度 Movebank 驯鹿实轨显示，300 m 人类改造由夏季产仔期 0.0053 跃升至越冬期 0.0284（5.4 倍，P = 6.5×10⁻³³），WDPA 保护同步由 18.8% 降至 12.3%。"
+    }
+  ];
+
+  let activeId = REELS[0].id;
+  let activeRegion = "all";
+  let activePlayer = null; // null (poster) | "yt" | "bili"
+
+  const screenEl = document.getElementById("cinema-screen");
+  const infoEl = document.getElementById("cinema-info");
+  const gridEl = document.getElementById("filmstrip-grid");
+
+  function currentReel() {
+    return REELS.find(r => r.id === activeId) || REELS[0];
+  }
+
+  function renderScreen() {
+    const r = currentReel();
+    if (activePlayer === "yt") {
+      screenEl.innerHTML = `<img src="${r.poster}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.28;"><iframe src="https://www.youtube-nocookie.com/embed/${r.ytId}?autoplay=1&rel=0&modestbranding=1" title="${r.title}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="z-index:2;"></iframe>`;
+    } else if (activePlayer === "bili" && r.biliBvid) {
+      screenEl.innerHTML = `<img src="${r.poster}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.28;"><iframe src="https://player.bilibili.com/player.html?isOutside=true&bvid=${r.biliBvid}&page=1&high_quality=1&danmaku=0&autoplay=0" title="${r.title}（国内源）" referrerpolicy="no-referrer" scrolling="no" frameborder="no" framespacing="0" allowfullscreen="true" style="z-index:2;"></iframe>`;
+    } else {
+      screenEl.innerHTML = `
+        <div class="poster-cover" id="poster-play-cover">
+          <img src="${r.poster}" alt="${r.title} 野外纪实剧照">
+          <div class="poster-vignette"></div>
+          <div class="poster-top-tags">
+            <span class="reel-pill">${r.stageTag}</span>
+            <span class="reel-src">${r.sourceOrg}</span>
+          </div>
+          <div style="position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 16px;">
+            <button class="play-trigger" id="cover-play-yt" type="button">▶ 国际官方源播放（YouTube）</button>
+            ${r.biliBvid ? `<button class="play-trigger" id="cover-play-bili" type="button" style="background:rgba(36,72,100,0.88);border-color:rgba(130,192,236,0.58);">▶ 国内直连播放（B站）</button>` : ""}
+          </div>
+          <div class="poster-bottom-caption">
+            <b>${r.title}</b>
+            <span>${r.species} · ${r.location}</span>
+          </div>
+        </div>
+      `;
+      document.getElementById("cover-play-yt").addEventListener("click", e => { e.stopPropagation(); activePlayer = "yt"; renderScreen(); });
+      const cb = document.getElementById("cover-play-bili");
+      if (cb) cb.addEventListener("click", e => { e.stopPropagation(); activePlayer = "bili"; renderScreen(); });
+      document.getElementById("poster-play-cover").addEventListener("click", () => { activePlayer = r.biliBvid ? "bili" : "yt"; renderScreen(); });
+    }
+
+    infoEl.innerHTML = `
+      <div style="display:grid;gap:10px;">
+        <span class="reel-pill" style="justify-self:start;">${r.stageTag}</span>
+        <h3>${r.title}</h3>
+        <div class="cinema-meta-list">
+          <span><b>记录物种：</b>${r.species}</span>
+          <span><b>拍摄区域：</b>${r.location}</span>
+          <span><b>影像来源：</b>${r.sourceOrg}</span>
+        </div>
+        <p class="cinema-desc">${r.desc}</p>
+        <div class="cinema-link-box">${r.paperLink}</div>
+      </div>
+      <div class="cinema-src-bar">
+        <button class="src-btn primary" type="button" id="btn-play-yt">▶ 国际官方源（YouTube 站内）</button>
+        ${r.biliBvid
+          ? `<button class="src-btn cn" type="button" id="btn-play-bili">▶ ${r.biliLabel}</button>`
+          : (r.cnExtUrl ? `<a class="src-btn cn" href="${r.cnExtUrl}" target="_blank" rel="noopener">${r.cnExtLabel || "原片链接直达 ↗"}</a>` : "")}
+        <a class="src-btn" href="${r.ytUrl}" target="_blank" rel="noopener">原片外链 ↗</a>
+        ${activePlayer ? `<button class="src-btn" type="button" id="btn-reset-poster">返回剧照</button>` : ""}
+      </div>
+    `;
+    document.getElementById("btn-play-yt").addEventListener("click", () => { activePlayer = "yt"; renderScreen(); });
+    const bBtn = document.getElementById("btn-play-bili");
+    if (bBtn) bBtn.addEventListener("click", () => { activePlayer = "bili"; renderScreen(); });
+    const rst = document.getElementById("btn-reset-poster");
+    if (rst) rst.addEventListener("click", () => { activePlayer = null; renderScreen(); });
+  }
+
+  function renderFilmstrip() {
+    const list = REELS.filter(r => activeRegion === "all" ? true : r.region === activeRegion);
+    gridEl.innerHTML = list.map(r => `
+      <button class="reel-card ${r.id === activeId ? "active" : ""}" data-id="${r.id}" type="button">
+        <div class="reel-thumb">
+          <img src="${r.poster}" alt="${r.title}" loading="lazy">
+          <span class="rtag">${r.stageTag}</span>
+        </div>
+        <div class="reel-body">
+          <b>${r.title}</b>
+          <small>${r.sourceOrg}${r.biliBvid ? " · 支持国内 B站直连" : ""}</small>
+        </div>
+      </button>
+    `).join("");
+    gridEl.querySelectorAll(".reel-card").forEach(card => {
+      card.addEventListener("click", () => {
+        activeId = card.dataset.id;
+        activePlayer = null;
+        renderScreen();
+        renderFilmstrip();
+      });
+    });
+  }
+
+  document.querySelectorAll("#doc-filters .doc-fbtn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#doc-filters .doc-fbtn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeRegion = btn.dataset.region;
+      const list = REELS.filter(r => activeRegion === "all" ? true : r.region === activeRegion);
+      if (list.length && !list.some(x => x.id === activeId)) {
+        activeId = list[0].id;
+        activePlayer = null;
+      }
+      renderScreen();
+      renderFilmstrip();
+    });
+  });
+
+  renderScreen();
+  renderFilmstrip();
 })();
 </script>
 </body>
