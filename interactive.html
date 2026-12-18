@@ -3,20 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GPS与交互地图 · 全球有蹄类迁徙保护研究（在研工作稿 v34）</title>
-<meta name="description" content="基于真实卫星与地形底图的跨洲 Movebank GPS 迁徙动态回放、全球 274 群探索地图及 2020-2085 极端气候时间轴交互实验室。">
+<title>GPS与交互地图实验室 · 全球有蹄类迁徙保护研究（Science v37）</title>
+<meta name="description" content="基于真实卫星与地形底图的跨洲 Movebank GPS 迁徙动态回放、全球 274 群探索地图、空间缩尺与生态功能块归因及 ISIMIP3b 1985-2085 极端气候时空演进实验室。">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#22544A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2322544A'/%3E%3Cpath d='M6 21c5-2 7-10 11-10s5 5 9 2' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1B4D42">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B4D42'/%3E%3Cpath d='M6 21c5-2 7-10 11-10s5 5 9 2' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link rel="stylesheet" href="assets/portal.css">
 <style>
 .lab-shell {
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 20px;
-  box-shadow: var(--shadow);
 }
 .lab-toolbar {
   display: flex;
@@ -34,7 +33,7 @@
 }
 .map-frame {
   position: relative;
-  border-radius: 10px;
+  border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--rule);
   min-height: 460px;
@@ -49,23 +48,23 @@
   z-index: 500;
   display: flex;
   gap: 4px;
-  background: rgba(255, 255, 255, 0.93);
+  background: rgba(255, 255, 255, 0.94);
   padding: 4px;
-  border-radius: 8px;
-  border: 1px solid rgba(27, 37, 39, 0.14);
+  border-radius: 7px;
+  border: 1px solid rgba(23, 33, 34, 0.14);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
 .bm-btn {
   font: inherit;
   font-size: 0.75rem;
   padding: 4px 9px;
-  border-radius: 6px;
+  border-radius: 5px;
   border: 0;
   background: transparent;
   color: var(--ink-soft);
   cursor: pointer;
 }
-.bm-btn.active { background: var(--accent); color: #fff; font-weight: 600; }
+.bm-btn.active { background: var(--accent); color: #FFFFFF; font-weight: 600; }
 
 .gps-side {
   display: grid;
@@ -73,7 +72,7 @@
   align-content: start;
   background: var(--bg);
   border: 1px solid var(--rule);
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 16px;
 }
 .gps-species-head {
@@ -88,11 +87,11 @@
 .m-box {
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 8px;
-  padding: 10px 11px;
+  border-radius: 7px;
+  padding: 9px 11px;
 }
-.m-box .k { font-size: 0.74rem; color: var(--muted); }
-.m-box .v { font-family: var(--mono); font-size: 1.08rem; font-weight: 700; color: var(--ink); margin-top: 2px; }
+.m-box .k { font-size: 0.73rem; color: var(--muted); }
+.m-box .v { font-family: var(--mono); font-size: 1.04rem; font-weight: 700; color: var(--ink); margin-top: 2px; }
 
 .playback-bar {
   display: flex;
@@ -101,32 +100,31 @@
   gap: 10px;
   margin-top: 12px;
   padding: 10px 14px;
-  background: #F2F5F3;
+  background: var(--bg);
   border: 1px solid var(--rule);
-  border-radius: 9px;
+  border-radius: var(--radius);
 }
 .playback-bar input[type="range"] { flex: 1 1 200px; accent-color: var(--accent); cursor: pointer; }
 .month-pill {
   font-family: var(--mono);
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   font-weight: 700;
   color: var(--accent);
-  background: #fff;
+  background: #FFFFFF;
   border: 1px solid var(--rule);
   padding: 3px 10px;
   border-radius: 999px;
-  min-width: 94px;
+  min-width: 96px;
   text-align: center;
 }
 
-/* Custom animated Leaflet animal marker */
 .animal-marker {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.94);
-  border: 2.5px solid #22544A;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+  background: rgba(255, 255, 255, 0.95);
+  border: 2.5px solid #1B4D42;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.34);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -134,19 +132,18 @@
 }
 .animal-marker img { width: 30px; height: 30px; object-fit: contain; }
 @keyframes markerPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 84, 74, 0.45), 0 3px 12px rgba(0,0,0,0.3); }
-  50% { box-shadow: 0 0 0 11px rgba(34, 84, 74, 0), 0 3px 12px rgba(0,0,0,0.3); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(27, 77, 66, 0.45), 0 3px 12px rgba(0,0,0,0.3); }
+  50% { box-shadow: 0 0 0 11px rgba(27, 77, 66, 0), 0 3px 12px rgba(0,0,0,0.3); }
 }
 
-/* Interactive Chart Bars & Animations */
 .bar-row {
   display: grid;
-  grid-template-columns: 175px minmax(0, 1fr) 82px;
+  grid-template-columns: 185px minmax(0, 1fr) 84px;
   gap: 10px;
   align-items: center;
   padding-block: 7px;
   border-bottom: 1px dashed #E5EAE7;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
 }
 .bar-row:last-child { border-bottom: 0; }
 .bar-track {
@@ -161,16 +158,16 @@
   top: 0;
   bottom: 0;
   border-radius: 5px;
-  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), left 0.55s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), left 0.5s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s;
 }
 .zero-line { position: absolute; top: 0; bottom: 0; width: 1.5px; background: #4A5A5E; z-index: 2; }
 .ci-whisker {
   position: absolute;
   top: 9px;
   height: 2px;
-  background: #1B2527;
+  background: #172122;
   z-index: 3;
-  transition: left 0.55s, width 0.55s;
+  transition: left 0.5s, width 0.5s;
 }
 .ci-dot {
   position: absolute;
@@ -178,13 +175,12 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  border: 2px solid #fff;
+  border: 2px solid #FFFFFF;
   z-index: 4;
   transform: translateX(-50%);
-  transition: left 0.55s, background 0.35s;
+  transition: left 0.5s, background 0.3s;
 }
 
-/* Dumbbell Chart */
 .db-row {
   display: grid;
   grid-template-columns: 205px minmax(0, 1fr) 74px;
@@ -196,28 +192,24 @@
 }
 .db-track { position: relative; height: 18px; background: #F0F3F1; border-radius: 999px; }
 .db-seg { position: absolute; top: 7px; height: 4px; background: linear-gradient(90deg, var(--red), var(--blue)); border-radius: 4px; transition: left 0.45s, width 0.45s; }
-.db-dot { position: absolute; top: 3px; width: 12px; height: 12px; border-radius: 50%; transform: translateX(-50%); border: 2px solid #fff; transition: left 0.45s; }
+.db-dot { position: absolute; top: 3px; width: 12px; height: 12px; border-radius: 50%; transform: translateX(-50%); border: 2px solid #FFFFFF; transition: left 0.45s; }
 
-/* Climate Timeline Panel */
 .climate-year-badge {
   font-family: var(--serif);
-  font-size: 2.2rem;
+  font-size: 2.15rem;
   font-weight: 700;
   color: var(--red);
   line-height: 1;
 }
-.hazard-meter {
-  display: grid;
-  gap: 10px;
-}
+.hazard-meter { display: grid; gap: 10px; }
 .hm-item { display: grid; gap: 4px; }
-.hm-top { display: flex; justify-content: space-between; font-size: 0.83rem; }
-.hm-bar { height: 12px; background: #ECEFEA; border-radius: 999px; overflow: hidden; }
-.hm-bar span { display: block; height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+.hm-top { display: flex; justify-content: space-between; font-size: 0.82rem; }
+.hm-bar { height: 11px; background: #ECEFEA; border-radius: 999px; overflow: hidden; }
+.hm-bar span { display: block; height: 100%; border-radius: 999px; transition: width 0.28s ease; }
 
 @media (max-width: 960px) {
   .gps-layout { grid-template-columns: 1fr; }
-  .bar-row, .db-row { grid-template-columns: 130px minmax(0, 1fr) 64px; }
+  .bar-row, .db-row { grid-template-columns: 136px minmax(0, 1fr) 68px; }
 }
 </style>
 </head>
@@ -226,16 +218,16 @@
 
 <header class="page-head">
   <div class="wrap">
-    <span class="label">Interactive Research Laboratories · Locked v34 Empirical Data</span>
-    <h1>真实地理底图 GPS 回放与多维交互实验室<span class="en">Real-basemap GPS telemetry replay, global 274-herd explorer, macroevolutionary animation & 2020–2085 climate timeline</span></h1>
+    <span class="kicker">多维交互研究实验室 · Science v37 / Deck v40</span>
+    <h1>真实地理底图 GPS 追踪回放与多维统计交互台<span class="en">Real-basemap GPS telemetry replay, global 274-herd explorer, macroevolutionary contrast, and ISIMIP3b climate timeline</span></h1>
     <p class="lede">
-      本页所有地图坐标、GPS 轨迹顶点、统计系数与气候演变均直接读取 <b>v34 实证数据集</b>（底表 <code>portal_data_v28.json</code> 同步锁定）。可在真实卫星与地形底图上回放跨三大洲 Movebank 真实 GPS 迁徙轨迹、缩放检索全球 274 群与 18 跨境热点，并实时操控宏演化控体型动画、空间缩尺滑块与 2020–2085 极端气候时间轴。
+      本页所有坐标、GPS 轨迹顶点、统计系数与气候演变均直接读取锁定实证数据集（同步至 <b>Science v37 · 2026-12-18</b>）。可在卫星/地形底图上回放跨洲 Movebank 真实 GPS 追踪、缩放检索全球 274 群与 18 套跨境热点，并实时检验控体型效应、50→10→2 km 空间缩尺、生态功能块归因及 1985–2085 全球极端气候时空演进。
     </p>
     <div class="meta">
-      <span class="chip green">Leaflet 真实卫星 / 地形 / 科研底图</span>
-      <span class="chip blue">6 条跨洲 Movebank 真实 GPS 实轨</span>
-      <span class="chip red">274 群 + 18 跨境热点</span>
-      <span class="chip amber">ISIMIP3b 2020→2085 演变动画</span>
+      <span class="chip green">Leaflet 卫星 / 地形 / 科研浅灰底图</span>
+      <span class="chip blue">四大洲 1,166 条个体 GPS 追踪口径</span>
+      <span class="chip red">274 群 + 18 跨境热点交互地图</span>
+      <span class="chip amber">ISIMIP3b 1985–2014 基线与时空动图</span>
     </div>
   </div>
 </header>
@@ -244,9 +236,9 @@
 <section class="band alt" id="gps-lab">
   <div class="wrap">
     <div class="sec-head">
-      <span class="label">Lab 01 · Real-Basemap Movebank CC0 Telemetry Replay</span>
-      <h2>跨三大洲 Movebank 真实 GPS 迁徙动态回放（带卫星/地形底图）<span class="en">Daily GPS tracks across North America, East Africa, Central Asia & Iceland overlaid on real satellite/topographic basemaps</span></h2>
-      <p class="lead">选择任意跨洲真实迁徙个体，观察物种剪影沿真实山脉、草原、河谷与国界的季节往返，以及沿轨 300 m 人类改造度与保护覆盖对净位移和路径曲折度的影响。</p>
+      <span class="kicker">实验室一 · 真实底图 GPS 追踪动态回放</span>
+      <h2>跨洲 Movebank 真实 GPS 迁徙轨迹回放与沿轨暴露模型<span class="en">Daily GPS tracks across North America, Africa, Central Asia &amp; Iceland overlaid on real satellite/topographic basemaps</span></h2>
+      <p class="lead">选择任意跨洲真实迁徙个体，观察物种沿真实山脉、草原、河谷与国界的季节往返，并对照沿轨 300 m 人类改造度与保护覆盖对净位移与路径曲折度的混合效应估计。</p>
     </div>
 
     <div class="lab-shell">
@@ -278,8 +270,8 @@
           <div class="gps-species-head">
             <img id="gps-icon" src="assets/icons/muledeer.png" alt="物种剪影">
             <div>
-              <h3 id="gps-title" style="font-size:1.05rem;">加载轨迹...</h3>
-              <p class="sci" id="gps-sci" style="font-size:0.84rem;color:var(--muted);"></p>
+              <h3 id="gps-title" style="font-size:1.02rem;">加载轨迹...</h3>
+              <p class="sci" id="gps-sci" style="font-size:0.83rem;color:var(--muted);"></p>
             </div>
           </div>
 
@@ -289,24 +281,23 @@
             <div class="m-box"><div class="k">路径曲折度</div><div class="v" id="gps-m-tort">—</div></div>
             <div class="m-box"><div class="k">沿轨 gHM v3</div><div class="v" id="gps-m-ghm">—</div></div>
             <div class="m-box"><div class="k">沿轨保护覆盖</div><div class="v" id="gps-m-pa">—</div></div>
-            <div class="m-box"><div class="k">实时经纬度</div><div class="v" id="gps-m-coord" style="font-size:0.86rem;">—</div></div>
+            <div class="m-box"><div class="k">实时经纬度</div><div class="v" id="gps-m-coord" style="font-size:0.84rem;">—</div></div>
           </div>
 
           <div class="card-flat" style="padding:12px 14px;">
-            <span class="label">跨三大洲 1,088 条真实沿轨汇总（v34 锁定口径）</span>
-            <p style="font-size:0.81rem;color:var(--ink-soft);margin-top:5px;line-height:1.58;">
-              基于 1,088 条核验 Movebank CC0 真实轨迹（18 群、13 研究、零质心回退）在 GEE 重提 300 m gHM v3：
-              沿轨改造每 +1 SD 使位移缩短 <b>−21.7%</b>（24 点 1 km）至 <b>−24.6%</b>（60 顶点折线），非洲+冰岛达 <b>−30.8%</b>，同一动物跨年面板为 <b>−19.4%</b>；曲折度上升 <b>+10.0%–11.7%</b>；沿轨保护覆盖正向延长位移 <b>+16.0% 至 +25.7%</b>。
+            <span class="label">四大洲 1,166 条个体追踪汇总（Science v37 锁定口径）</span>
+            <p style="font-size:0.8rem;color:var(--ink-soft);margin-top:5px;line-height:1.58;">
+              1,088 条 Movebank CC0 真实追踪（18 群）显示：1 km 沿轨改造每 +1 SD 使位移缩短 <b>−21.7%</b>（折线 −24.6%，非洲+冰岛 −30.8%，同动物跨年面板 −19.4%）、曲折度增 <b>+10%–12%</b>、保护覆盖延长位移 <b>+16.0% 至 +25.7%</b>。
+              进一步纳入中国秦岭羚牛与蒙古戈壁野驴 78 条一手追踪后（<b>四大洲 1,166 条、19 群</b>），位移缩短保持 <b>−21.1%/SD</b>（折线 <b>−24.1%</b>）、保护缓冲 <b>+15.2%</b>、曲折度 <b>+9.7%–11.4%</b>。
             </p>
           </div>
         </aside>
       </div>
 
-      <!-- Movebank 1,088 True-Track Model Comparison Bars -->
       <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--rule);">
         <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-          <h3 style="font-size:0.98rem;">1,088 条跨洲真实沿轨混合效应模型效应量（<code>Table S17c</code>）</h3>
-          <span class="label">橙红 = 沿轨 gHM 改造效应（%/SD）｜ 深绿 = 沿轨保护覆盖效应（%/SD）</span>
+          <h3 style="font-size:0.96rem;">Movebank 1,088 条跨洲真追踪迹混合效应模型（<code>Table S17c</code>）</h3>
+          <span class="label">陶土红 = 沿轨 gHM 改造效应（%/SD）｜ 深林绿 = 沿轨保护覆盖效应（%/SD）</span>
         </div>
         <div id="mb-model-bars"></div>
       </div>
@@ -318,9 +309,9 @@
 <section class="band" id="global-map-lab">
   <div class="wrap">
     <div class="sec-head">
-      <span class="label">Lab 02 · Global 274-Herd & 18-Transboundary Explorer</span>
-      <h2>全球 274 迁徙畜群与 18 个跨境热点交互地图<span class="en">Zoomable real-geography explorer of 274 audited herds (31 species, 7 regions) and 18 transboundary systems</span></h2>
-      <p class="lead">按暴露象限、地理大区或跨境属性一键筛选，点击地图上任意圆点检视该畜群的单程迁徙距离、300 m 人类改造度、保护覆盖率与未来气候新颖性。</p>
+      <span class="kicker">实验室二 · 全球 274 群与 18 跨境热点地图</span>
+      <h2>全球 274 迁徙畜群与 18 套跨境保护热点交互地图<span class="en">Zoomable real-geography explorer of 274 audited herds (31 species, 7 regions) and 18 transboundary systems</span></h2>
+      <p class="lead">按双重挤压分组、地理大区、低保护阈值或跨境属性一键筛选，点击任意点检视单程迁徙距离、300 m 人类改造度、保护覆盖率与 2085 气候新颖性。</p>
     </div>
 
     <div class="lab-shell">
@@ -343,11 +334,11 @@
         </div>
         <div id="global-leaflet-map"></div>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:12px;font-size:0.81rem;color:var(--muted);align-items:center;">
-        <span><b style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#B24A38;vertical-align:middle;margin-right:4px;"></b>双重高暴露（高改造 + 高气候新颖性，71 群）</span>
-        <span><b style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#B97E24;vertical-align:middle;margin-right:4px;"></b>高改造 / 低气候新颖性</span>
-        <span><b style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#2B597A;vertical-align:middle;margin-right:4px;"></b>气候前沿（低改造 + 高气候新颖性）</span>
-        <span><b style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#22544A;vertical-align:middle;margin-right:4px;"></b>相对低暴露避难群</span>
+      <div style="display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:12px;font-size:0.8rem;color:var(--muted);align-items:center;">
+        <span><b style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#9F352C;vertical-align:middle;margin-right:4px;"></b>双重高暴露（71 群）</span>
+        <span><b style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#A66A1E;vertical-align:middle;margin-right:4px;"></b>高改造 / 低气候新颖性</span>
+        <span><b style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#234B72;vertical-align:middle;margin-right:4px;"></b>气候前沿（低改造 + 高气候）</span>
+        <span><b style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#1B4D42;vertical-align:middle;margin-right:4px;"></b>相对低暴露避难群</span>
         <span style="margin-left:auto;">圆点大小反映单程迁徙距离（log 刻度）</span>
       </div>
     </div>
@@ -358,9 +349,9 @@
 <section class="band alt" id="pgls-lab">
   <div class="wrap">
     <div class="sec-head">
-      <span class="label">Lab 03 · 203-Species Phylogenetic Comparative Animation</span>
-      <h2>203 种宏演化性状：未控体型 ↔ 控体型与系统发育动态对比<span class="en">Animated PGLS contrast across 100 Upham posterior trees showing how body-mass control separates ecological function from range loss</span></h2>
-      <p class="lead">点击切换“未控体型总效应”与“控制成年体重与 100 树系统发育后”，直观观察历史分布收缩（Range contraction）如何从显著正效应退回零线，而群居、食草、天敌丰富度与去体型功能独特性依然稳固。</p>
+      <span class="kicker">实验室三 · 203 种系统发育比较</span>
+      <h2>宏演化性状：未控体型与控制体型及系统发育对比<span class="en">PGLS contrast across 100 Upham posterior trees separating mass-independent ecological roles from size-mediated range loss</span></h2>
+      <p class="lead">切换“未控体型总效应”与“控制成年体重与 100 树系统发育后”，观察历史分布收缩如何退回零线，而群居、食草、天敌丰富度与体型独立功能独特性保持稳固。</p>
     </div>
 
     <div class="grid-2">
@@ -370,10 +361,10 @@
             <button class="tab-btn active" data-pm="total" type="button">未控体型（Total effect）</button>
             <button class="tab-btn" data-pm="mass_ctrl" type="button">控制体型 + 100 树（Mass-controlled）</button>
           </div>
-          <button class="btn sm ghost" id="pgls-auto-btn" type="button">自动切换演示</button>
+          <button class="btn sm ghost" id="pgls-auto-btn" type="button">轮播对比</button>
         </div>
         <div id="pgls-bars"></div>
-        <p style="font-size:0.79rem;color:var(--muted);margin-top:10px;">误差须为跨 100 棵系统发育树的 95% 置信区间（单位：标准化 SD）；绿色表示显著正效应（<i>P</i> &lt; 0.05），灰色表示不显著。</p>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:10px;">误差须为跨 100 棵系统发育树的 95% 置信区间（单位：标准化 SD）；深绿表示显著正效应（<i>P</i> &lt; 0.05），灰色表示不显著。</p>
       </div>
 
       <div class="lab-shell" style="display:grid;gap:12px;align-content:start;">
@@ -381,48 +372,46 @@
           <span class="chip blue">50 棵系统发育树路径分析 · 100% 支持模型 M7</span>
           <h3 style="margin-top:8px;">体型介导范围收缩，迁徙独立塑造生态功能</h3>
         </div>
-        <svg viewBox="0 0 520 275" width="100%" style="background:#F7FAF8;border:1px solid var(--rule);border-radius:9px;" aria-label="系统发育路径模型 M7 机制流向图">
+        <svg viewBox="0 0 520 275" width="100%" style="background:#F7FAF8;border:1px solid var(--rule);border-radius:8px;" aria-label="系统发育路径模型 M7 机制流向图">
           <defs>
-            <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#22544A"/></marker>
-            <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#B24A38"/></marker>
+            <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1B4D42"/></marker>
+            <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#9F352C"/></marker>
             <marker id="arrM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8A999D"/></marker>
           </defs>
-          <!-- Animated flow paths -->
-          <path d="M135,76 C210,76 235,55 322,55" fill="none" stroke="#22544A" stroke-width="3.2" marker-end="url(#arrG)"/>
-          <path d="M135,88 C210,108 235,134 322,134" fill="none" stroke="#22544A" stroke-width="2.8" marker-end="url(#arrG)"/>
-          <path d="M135,196 C225,196 245,218 322,218" fill="none" stroke="#B24A38" stroke-width="3.2" marker-end="url(#arrR)"/>
-          <path d="M84,116 L84,162" fill="none" stroke="#2B597A" stroke-width="2.8" marker-end="url(#arrG)"/>
+          <path d="M135,76 C210,76 235,55 322,55" fill="none" stroke="#1B4D42" stroke-width="3.2" marker-end="url(#arrG)"/>
+          <path d="M135,88 C210,108 235,134 322,134" fill="none" stroke="#1B4D42" stroke-width="2.8" marker-end="url(#arrG)"/>
+          <path d="M135,196 C225,196 245,218 322,218" fill="none" stroke="#9F352C" stroke-width="3.2" marker-end="url(#arrR)"/>
+          <path d="M84,116 L84,162" fill="none" stroke="#234B72" stroke-width="2.8" marker-end="url(#arrG)"/>
           <path d="M135,98 C218,148 250,194 322,208" fill="none" stroke="#8A999D" stroke-width="1.8" stroke-dasharray="5,5" marker-end="url(#arrM)"/>
-          <!-- Moving signal dots -->
-          <circle r="4" fill="#22544A"><animateMotion dur="2.6s" repeatCount="indefinite" path="M135,76 C210,76 235,55 322,55"/></circle>
-          <circle r="4" fill="#22544A"><animateMotion dur="3.0s" repeatCount="indefinite" path="M135,88 C210,108 235,134 322,134"/></circle>
-          <circle r="4" fill="#B24A38"><animateMotion dur="2.8s" repeatCount="indefinite" path="M135,196 C225,196 245,218 322,218"/></circle>
-          <!-- Nodes -->
-          <rect x="20" y="54" width="115" height="60" rx="9" fill="#E5EFEA" stroke="#22544A" stroke-width="1.6"/>
-          <text x="77" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#1B2527">季节迁徙</text>
-          <text x="77" y="99" text-anchor="middle" font-size="10.5" fill="#22544A">Migration (93/203)</text>
+          <circle r="4" fill="#1B4D42"><animateMotion dur="2.6s" repeatCount="indefinite" path="M135,76 C210,76 235,55 322,55"/></circle>
+          <circle r="4" fill="#1B4D42"><animateMotion dur="3.0s" repeatCount="indefinite" path="M135,88 C210,108 235,134 322,134"/></circle>
+          <circle r="4" fill="#9F352C"><animateMotion dur="2.8s" repeatCount="indefinite" path="M135,196 C225,196 245,218 322,218"/></circle>
 
-          <rect x="20" y="168" width="115" height="58" rx="9" fill="#E6EFF5" stroke="#2B597A" stroke-width="1.6"/>
-          <text x="77" y="193" text-anchor="middle" font-size="13" font-weight="700" fill="#1B2527">成年体重</text>
-          <text x="77" y="211" text-anchor="middle" font-size="10.5" fill="#2B597A">+0.41 SD (P=2e-8)</text>
+          <rect x="20" y="54" width="115" height="60" rx="8" fill="#E6F0EC" stroke="#1B4D42" stroke-width="1.5"/>
+          <text x="77" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#172122">季节迁徙</text>
+          <text x="77" y="99" text-anchor="middle" font-size="10.5" fill="#1B4D42">Migration (93/203)</text>
 
-          <rect x="328" y="28" width="174" height="54" rx="9" fill="#fff" stroke="#22544A" stroke-width="1.5"/>
-          <text x="415" y="51" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1B2527">群居 · 食草 · 捕食者网络</text>
-          <text x="415" y="69" text-anchor="middle" font-size="10.5" fill="#22544A">+0.45 至 +0.62 SD（强显著）</text>
+          <rect x="20" y="168" width="115" height="58" rx="8" fill="#E8F0F6" stroke="#234B72" stroke-width="1.5"/>
+          <text x="77" y="193" text-anchor="middle" font-size="13" font-weight="700" fill="#172122">成年体重</text>
+          <text x="77" y="211" text-anchor="middle" font-size="10.5" fill="#234B72">+0.41 SD (P=2e-8)</text>
 
-          <rect x="328" y="106" width="174" height="54" rx="9" fill="#fff" stroke="#22544A" stroke-width="1.5"/>
-          <text x="415" y="129" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1B2527">去体型功能独特性</text>
-          <text x="415" y="147" text-anchor="middle" font-size="10.5" fill="#22544A">+0.35 SD（P ≤ 0.018）</text>
+          <rect x="328" y="28" width="174" height="54" rx="8" fill="#FFFFFF" stroke="#1B4D42" stroke-width="1.5"/>
+          <text x="415" y="51" text-anchor="middle" font-size="12.5" font-weight="700" fill="#172122">群居 · 食草 · 捕食者网络</text>
+          <text x="415" y="69" text-anchor="middle" font-size="10.5" fill="#1B4D42">+0.45 至 +0.62 SD（强显著）</text>
 
-          <rect x="328" y="186" width="174" height="58" rx="9" fill="#F9E9E6" stroke="#B24A38" stroke-width="1.5"/>
-          <text x="415" y="210" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1B2527">物种历史分布收缩</text>
-          <text x="415" y="229" text-anchor="middle" font-size="10.5" fill="#B24A38">体型主导 · 迁徙直接效应 ns (P=0.47)</text>
+          <rect x="328" y="106" width="174" height="54" rx="8" fill="#FFFFFF" stroke="#1B4D42" stroke-width="1.5"/>
+          <text x="415" y="129" text-anchor="middle" font-size="12.5" font-weight="700" fill="#172122">体型独立功能独特性</text>
+          <text x="415" y="147" text-anchor="middle" font-size="10.5" fill="#1B4D42">+0.35 SD（P ≤ 0.018）</text>
 
-          <text x="235" y="176" text-anchor="middle" font-size="10" fill="#708084">直接路径 +0.11 SD (ns)</text>
-          <text x="232" y="232" text-anchor="middle" font-size="10" font-weight="600" fill="#B24A38">体型介导路径</text>
+          <rect x="328" y="186" width="174" height="58" rx="8" fill="#F8EAE8" stroke="#9F352C" stroke-width="1.5"/>
+          <text x="415" y="210" text-anchor="middle" font-size="12.5" font-weight="700" fill="#172122">物种历史分布收缩</text>
+          <text x="415" y="229" text-anchor="middle" font-size="10.5" fill="#9F352C">体型主导 · 迁徙直接效应 ns (P=0.47)</text>
+
+          <text x="235" y="176" text-anchor="middle" font-size="10" fill="#627073">直接路径 +0.11 SD (ns)</text>
+          <text x="232" y="232" text-anchor="middle" font-size="10" font-weight="600" fill="#9F352C">体型介导路径</text>
         </svg>
         <p style="font-size:0.84rem;color:var(--ink-soft);">
-          <b>方法启示：</b>如果仅用 IUCN 粗尺度分布区收缩衡量迁徙受威胁程度，大型定居与迁徙物种的体型效应会掩盖迁徙过程本身的隐蔽崩溃；保护评估必须下沉到种群、走廊与个体轨迹尺度。
+          <b>方法启示：</b>如果仅依赖 IUCN 粗尺度分布区收缩衡量迁徙受威胁程度，大型物种的体型效应会掩盖迁徙过程本身的隐蔽衰减；保护诊断必须下沉到种群、廊道与个体追踪尺度。
         </p>
       </div>
     </div>
@@ -433,29 +422,29 @@
 <section class="band" id="scale-lab">
   <div class="wrap">
     <div class="sec-head">
-      <span class="label">Lab 04 · Spatial Measurement Geometry & Ecological-Block Stressor Partitioning & 1 km GPS Audit</span>
-      <h2>空间测量窗口缩尺演示（50 → 10 → 2 km）与 8 项压力源机制归因（方案 A）<span class="en">Why corridor-only footprints underestimate landscape compression, and which human pressures dominate</span></h2>
+      <span class="kicker">实验室四 · 空间缩尺与 8 项压力源归因</span>
+      <h2>空间测量窗口缩尺（50 → 10 → 2 km）与生态功能块 Shapley 归因<span class="en">Why corridor-only footprints underestimate landscape compression, and which human pressures dominate</span></h2>
     </div>
 
     <div class="grid-2">
       <div class="lab-shell">
         <div class="lab-toolbar">
-          <h3 style="font-size:1rem;">128 群精确匹配空间尺度缩尺演示</h3>
+          <h3 style="font-size:0.98rem;">128 群精确匹配空间窗口缩尺演示</h3>
           <span class="chip red num" id="scale-effect-pill">−18.4% / SD</span>
         </div>
         <div style="display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px;align-items:center;">
-          <svg viewBox="0 0 180 184" width="180" height="184" style="background:#F3F6F4;border:1px solid var(--rule);border-radius:10px;">
-            <circle id="scale-ring-50" cx="90" cy="82" r="68" fill="rgba(178,74,56,0.14)" stroke="#B24A38" stroke-width="1.5" stroke-dasharray="4,3"/>
-            <circle id="scale-ring-10" cx="90" cy="82" r="34" fill="rgba(185,126,36,0.18)" stroke="#B97E24" stroke-width="1.5"/>
-            <path d="M46,112 C68,94 106,70 136,50" fill="none" stroke="#22544A" stroke-width="8" stroke-linecap="round" opacity="0.32"/>
-            <path d="M46,112 C68,94 106,70 136,50" fill="none" stroke="#22544A" stroke-width="2.4" stroke-dasharray="5,4"/>
-            <circle id="scale-active-ring" cx="90" cy="82" r="68" fill="none" stroke="#B24A38" stroke-width="3.2" style="transition:r 0.45s cubic-bezier(0.22,1,0.36,1), stroke 0.35s;"/>
-            <text id="scale-ring-txt" x="90" y="171" text-anchor="middle" font-size="11" font-weight="700" fill="#B24A38">当前窗口：50 km</text>
+          <svg viewBox="0 0 180 184" width="180" height="184" style="background:#F3F6F4;border:1px solid var(--rule);border-radius:8px;">
+            <circle id="scale-ring-50" cx="90" cy="82" r="68" fill="rgba(159,53,44,0.14)" stroke="#9F352C" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <circle id="scale-ring-10" cx="90" cy="82" r="34" fill="rgba(166,106,30,0.18)" stroke="#A66A1E" stroke-width="1.5"/>
+            <path d="M46,112 C68,94 106,70 136,50" fill="none" stroke="#1B4D42" stroke-width="8" stroke-linecap="round" opacity="0.32"/>
+            <path d="M46,112 C68,94 106,70 136,50" fill="none" stroke="#1B4D42" stroke-width="2.4" stroke-dasharray="5,4"/>
+            <circle id="scale-active-ring" cx="90" cy="82" r="68" fill="none" stroke="#9F352C" stroke-width="3.2" style="transition:r 0.45s cubic-bezier(0.22,1,0.36,1), stroke 0.35s;"/>
+            <text id="scale-ring-txt" x="90" y="171" text-anchor="middle" font-size="11" font-weight="700" fill="#9F352C">当前窗口：50 km</text>
           </svg>
           <div>
-            <p id="scale-desc" style="font-size:0.86rem;color:var(--ink-soft);margin-bottom:10px;"></p>
+            <p id="scale-desc" style="font-size:0.85rem;color:var(--ink-soft);margin-bottom:10px;"></p>
             <input type="range" id="scale-slider" min="0" max="4" value="1" style="width:100%;accent-color:var(--red);cursor:pointer;" aria-label="空间窗口尺度滑块">
-            <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--muted);margin-top:4px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.71rem;color:var(--muted);margin-top:4px;">
               <span>274群 50km</span><span>128群 50km</span><span>10km 包络</span><span>走廊内部</span><span>144群沿轨</span>
             </div>
           </div>
@@ -465,18 +454,16 @@
 
       <div class="lab-shell">
         <div class="lab-toolbar">
-          <h3 style="font-size:1rem;">8 项人类压力源机制归因与跨尺度检验（v34 方案 A）</h3>
+          <h3 style="font-size:0.98rem;">8 项人类压力源机制归因与跨尺度检验（v37）</h3>
           <div class="tabs" id="stressor-mode-tabs">
             <button class="tab-btn active" data-sm="lmm" type="button">单因子效应与共享</button>
             <button class="tab-btn" data-sm="blocks" type="button">生态功能块 Shapley</button>
             <button class="tab-btn" data-sm="rankint" type="button">Rank-INT / 随机森林</button>
-            <button class="tab-btn" data-sm="gps1km" type="button">1 km 真实沿轨</button>
+            <button class="tab-btn" data-sm="gps1km" type="button">1 km 沿轨回归</button>
           </div>
         </div>
         <div id="stressor-bars"></div>
-        <p id="stressor-caption" style="font-size:0.8rem;color:var(--muted);margin-top:10px;line-height:1.55;">
-          单因子模型中<b>人类侵入（−26.7%/SD）</b>与<b>道路交通（−21.5%/SD）</b>效应最强，高于污染与人工灯光（−19.4%/SD）与居民点（−13.5%/SD）；因 HI/TI/BU 高度共线（VIF 最高 10.3，89–99% 方差共享），生态功能块真 LMM Shapley 确认<b>物理接入与聚落块（42.6%）</b>高于污染与人工灯光（37.1%，剔除黑尾鹿后 45.4% vs 23.2%；合并接入综合体 79.9%）。
-        </p>
+        <p id="stressor-caption" style="font-size:0.79rem;color:var(--muted);margin-top:10px;line-height:1.56;"></p>
       </div>
     </div>
   </div>
@@ -486,16 +473,16 @@
 <section class="band alt" id="transboundary-lab">
   <div class="wrap">
     <div class="sec-head">
-      <span class="label">Lab 05 · Full-Annual-Cycle Three-Zone Comparison & Transboundary Protection Gaps</span>
-      <h2>夏季产仔地、迁徙走廊与越冬地并置对比及 18 套跨境保护落差<span class="en">Unbiased three-zone comparison (summer/calving range vs migration corridor vs winter range) and transboundary protection disparity</span></h2>
-      <p class="lead">分析前不预设承压或保护方向，将<b>夏季产仔/繁殖地、迁徙走廊与越冬地</b>三类功能区并置检验；可在 Movebank 231 条全年实轨、USGS 23 群方向路线与美西 72 对多边形间自由切换，同步对照人类改造度（gHM v3）与保护地覆盖率（WDPA %）。</p>
+      <span class="kicker">实验室五 · 全周期三区并置与跨境断层</span>
+      <h2>夏季产仔地、迁徙走廊与越冬地并置对比及 18 套跨境保护落差<span class="en">Unbiased three-zone comparison and transboundary protection discontinuity (in percentage points, pp)</span></h2>
+      <p class="lead">分析前不预设承压或保护方向，在 Movebank 231 条全年追踪、USGS 23 群方向路线与美西 72 对多边形间切换；所有保护差值均采用<b>百分点（pp = 两百分数直接相减）</b>计量。</p>
     </div>
 
     <div class="grid-2">
       <div class="lab-shell">
         <div class="lab-toolbar" style="margin-bottom:10px;">
           <div class="tabs" id="s3-source-tabs">
-            <button class="tab-btn active" data-src="movebank" type="button">Movebank 231 全年轨</button>
+            <button class="tab-btn active" data-src="movebank" type="button">Movebank 231 全年追踪</button>
             <button class="tab-btn" data-src="usgs" type="button">USGS 23 群路线</button>
             <button class="tab-btn" data-src="pairs72" type="button">美西 72 对多边形</button>
           </div>
@@ -504,24 +491,20 @@
             <button class="tab-btn" data-met="pa" type="button">保护覆盖 (%)</button>
           </div>
         </div>
-        <div id="s3-legend" style="display:flex;flex-wrap:wrap;gap:12px;font-size:0.76rem;color:var(--muted);margin-bottom:8px;">
-          <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#22544A;vertical-align:middle;margin-right:4px;"></b>夏季产仔/繁殖地</span>
-          <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#2B597A;vertical-align:middle;margin-right:4px;"></b>迁徙走廊</span>
-          <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#B24A38;vertical-align:middle;margin-right:4px;"></b>冬季越冬地</span>
-        </div>
+        <div id="s3-legend" style="display:flex;flex-wrap:wrap;gap:12px;font-size:0.76rem;color:var(--muted);margin-bottom:8px;"></div>
         <div id="season-bars"></div>
-        <div class="card-flat" id="s3-note" style="margin-top:12px;padding:11px 14px;font-size:0.8rem;color:var(--ink-soft);line-height:1.56;"></div>
+        <div class="card-flat" id="s3-note" style="margin-top:12px;padding:11px 14px;font-size:0.8rem;color:var(--ink-soft);line-height:1.58;"></div>
       </div>
 
       <div class="lab-shell">
         <div class="lab-toolbar">
-          <h3 style="font-size:1rem;">跨境迁徙系统双侧保护覆盖落差</h3>
+          <h3 style="font-size:0.98rem;">跨境迁徙系统双侧保护覆盖落差（单位：pp）</h3>
           <div class="tabs" id="tb-filter-tabs">
             <button class="tab-btn active" data-tbf="all" type="button">全部 18 套（中位 18.3 pp）</button>
             <button class="tab-btn" data-tbf="bal" type="button">双侧 ≥5% 均衡 9 套（38.8 pp）</button>
           </div>
         </div>
-        <div style="display:flex;gap:14px;font-size:0.77rem;color:var(--muted);margin-bottom:8px;">
+        <div style="display:flex;gap:14px;font-size:0.76rem;color:var(--muted);margin-bottom:8px;">
           <span><b style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:4px;"></b>低保护一侧国家（%）</span>
           <span><b style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--blue);margin-right:4px;"></b>高保护一侧国家（%）</span>
         </div>
@@ -531,13 +514,13 @@
   </div>
 </section>
 
-<!-- LAB 6: ISIMIP3b 2020 -> 2050 -> 2085 ANIMATED CLIMATE TIMELINE -->
+<!-- LAB 6: ISIMIP3b 1985-2085 CLIMATE EXTREMES TIMELINE & SPATIOTEMPORAL MAP -->
 <section class="band" id="climate-lab">
   <div class="wrap">
     <div class="sec-head">
-      <span class="label">Lab 06 · ISIMIP3b 2020 → 2050 → 2085 Climate Extremes Timeline</span>
-      <h2>2020→2085 极端气候多灾种演变时间轴动画<span class="en">Interactive multi-hazard climate novelty timeline across 49 mapped corridors and 14 flagship migratory ungulates</span></h2>
-      <p class="lead">点击“播放演变”观察热浪、野火、干旱与洪涝从 2020 基线经 2030 热浪涌现年（ToE）至 2085 的动态演变，实时比较高排放（SSP5-8.5）与巴黎协定强减排（SSP1-2.6，减排红利 63.0%）之间的剧烈分叉。</p>
+      <span class="kicker">实验室六 · ISIMIP3b 多情景极端气候与全球时空演进</span>
+      <h2>极端气候多灾种演变时间轴与 1985–2085 全球时空动态地图<span class="en">Multi-hazard climate novelty relative to Historical baseline (1985–2014) and 1850–2014 rolling p95 ToE threshold</span></h2>
+      <p class="lead">气候新颖性相对 <b>1985–2014 历史基线</b>与 <b>1850–2014 滚动 30 年 p95 阈值</b>计算（5 套 GCM 复算零误差 <code>max|diff|=0.000000</code>）。操作上方时间轴观察 2030 热浪涌现年至 2085 的情景分叉，或直接在下方检视真实全球 13 期空间演进与升级版 <code>Fig. 6</code>。</p>
     </div>
 
     <div class="lab-shell">
@@ -557,26 +540,48 @@
       </div>
 
       <div class="playback-bar" style="margin-top:0;margin-bottom:18px;">
-        <span class="num" style="font-size:0.8rem;color:var(--muted);">2020 基线</span>
+        <span class="num" style="font-size:0.79rem;color:var(--muted);">2020 起始</span>
         <input type="range" id="clim-year-slider" min="2020" max="2085" value="2085" step="1" aria-label="气候演变年份滑块">
-        <span class="num" style="font-size:0.8rem;color:var(--muted);">2085 世纪末</span>
+        <span class="num" style="font-size:0.79rem;color:var(--muted);">2085 世纪末</span>
         <span class="chip amber" id="clim-milestone-chip">2085 · 并发高多灾种 57.1%（28/49）</span>
       </div>
 
       <div class="grid-2">
         <div>
-          <h3 style="font-size:0.98rem;margin-bottom:10px;">49 条走廊 4 类气候极端新颖性动态仪表</h3>
+          <h3 style="font-size:0.96rem;margin-bottom:10px;">49 条走廊 4 类气候极端新颖性动态仪表</h3>
           <div class="hazard-meter" id="clim-hazard-meters"></div>
           <div class="card-flat" style="margin-top:16px;padding:13px 15px;">
-            <span class="label">情景对比曲线（2020 → 2050 → 2085 综合新颖性）</span>
+            <span class="label">情景对比曲线（相对 1985–2014 历史基线的综合新颖性）</span>
             <svg id="clim-trajectory-svg" viewBox="0 0 480 165" width="100%" style="margin-top:8px;"></svg>
           </div>
         </div>
 
         <div>
-          <h3 style="font-size:0.98rem;margin-bottom:10px;">14 个旗舰迁徙物种气候新颖性实时排行（当前年份插值）</h3>
+          <h3 style="font-size:0.96rem;margin-bottom:10px;">旗舰迁徙物种气候新颖性实时排行（当前年份插值）</h3>
           <div id="clim-species-bars"></div>
         </div>
+      </div>
+
+      <!-- Synchronized Real ISIMIP3b 1985-2085 Spatiotemporal Map & Fig 6 v40 -->
+      <div class="grid-2" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--rule);">
+        <figure class="figure-spotlight" style="margin:0;">
+          <div class="fig-stage">
+            <img src="assets/figures/gif_fig6_spatiotemporal_climate_v39.gif" alt="ISIMIP3b 1985-2085 全球极端气候 13 期时空演进动图" data-lightbox="assets/figures/Fig6_Spatiotemporal_Map_v39.png" data-caption="ISIMIP3b 1985–2085 全球四灾种综合气候新颖性时空演进（SSP5-8.5，5 GCM 集合）：点击查看 4 时期高清静态对照图。">
+          </div>
+          <figcaption class="fig-meta">
+            <span class="label">真实 ISIMIP3b 1985–2085 13 期时空演进（点击看高清静态对照图）</span>
+            <p>直观呈现全球有蹄类迁徙区及 71 个双重挤压畜群从 1985–2014 历史基线至 2085 年的复合极端气候空间扩展。</p>
+          </figcaption>
+        </figure>
+        <figure class="figure-spotlight" style="margin:0;">
+          <div class="fig-stage">
+            <img src="assets/figures/Fig6.png" alt="Fig. 6 v40 定稿图：拉宽历史基线横轴与四灾种涌现" data-lightbox="assets/figures/Fig6.png" data-caption="Fig. 6（v40 升级定稿）：A 面板显式拉宽 Historical baseline (1985–2014) 横轴并设双斜线断轴，清晰呈现 2030–2085 演进；B 面板展示全球减排红利；C 面板呈现 71 群双重挤压格局。">
+          </div>
+          <figcaption class="fig-meta">
+            <span class="label">Fig. 6（v40 升级版 · 点击全屏放大）</span>
+            <p>显式呈现 <b>Historical baseline (1985–2014)</b> 与 <b>2030–2085</b> 断轴过渡，完整整合 ToE 涌现年、减排红利与 71 群双重挤压。</p>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </div>
@@ -589,12 +594,12 @@
 <script src="assets/portal_shell.js"></script>
 <script>
 PortalShell.mountHeader("interactive", [
-  ["gps-lab", "真实底图 GPS 回放"],
+  ["gps-lab", "真实底图 GPS 追踪"],
   ["global-map-lab", "全球 274 群地图"],
-  ["pgls-lab", "203 种宏演化动画"],
+  ["pgls-lab", "203 种宏演化"],
   ["scale-lab", "缩尺与 8 压力源"],
   ["transboundary-lab", "季节与跨境断层"],
-  ["climate-lab", "2020→2085 气候动画"]
+  ["climate-lab", "极端气候时空演进"]
 ]);
 PortalShell.mountFooter();
 PortalShell.setupLightbox();
@@ -612,7 +617,6 @@ function makeTileLayer(kind) {
       maxZoom: 17, attribution: "Tiles © Esri — World Topo"
     });
   }
-  // Free, zero-API-key scientific light-gray basemap with clean geographic borders
   return L.layerGroup([
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
       maxZoom: 16, attribution: "Tiles © Esri — Light Gray Canvas"
@@ -623,20 +627,13 @@ function makeTileLayer(kind) {
   ]);
 }
 
-/* =========================================================================
-   LAB 1: REAL-BASEMAP MOVEBANK GPS REPLAY
-   ========================================================================= */
+/* LAB 1: REAL-BASEMAP MOVEBANK GPS REPLAY */
 (function initGpsLab() {
   const tracks = D.movebank_tracks;
   const iconMap = {
-    "Equus quagga": "zebra",
-    "Connochaetes taurinus": "wildebeest",
-    "Rangifer tarandus": "caribou",
-    "Antilocapra americana": "pronghorn",
-    "Odocoileus hemionus": "muledeer",
-    "Alces alces": "elk",
-    "Giraffa camelopardalis": "giraffe",
-    "Saiga tatarica": "saiga"
+    "Equus quagga": "zebra", "Connochaetes taurinus": "wildebeest", "Rangifer tarandus": "caribou",
+    "Antilocapra americana": "pronghorn", "Odocoileus hemionus": "muledeer", "Alces alces": "elk",
+    "Giraffa camelopardalis": "giraffe", "Saiga tatarica": "saiga"
   };
 
   const map = L.map("gps-leaflet-map", { zoomControl: true, scrollWheelZoom: false }).setView([-19.5, 24.5], 7);
@@ -668,14 +665,12 @@ function makeTileLayer(kind) {
     const p = i / total;
     if (p < 0.25) return "#3B82A6";
     if (p < 0.5) return "#2E9E6B";
-    if (p < 0.75) return "#D49B35";
-    return "#C2513B";
+    if (p < 0.75) return "#C98D2B";
+    return "#B24536";
   }
 
   function updateStep(i) {
-    const tr = tracks[curIdx];
-    const pts = tr.pts;
-    const n = pts.length;
+    const tr = tracks[curIdx], pts = tr.pts, n = pts.length;
     step = Math.max(0, Math.min(n - 1, i));
     const latlngs = pts.slice(0, step + 1).map(p => [p[1], p[0]]);
     if (activeLine) activeLine.setLatLngs(latlngs).setStyle({ color: seasonColor(step, n) });
@@ -683,8 +678,7 @@ function makeTileLayer(kind) {
     if (animalMark) animalMark.setLatLng([cur[1], cur[0]]);
 
     const slider = document.getElementById("gps-slider");
-    slider.max = n - 1;
-    slider.value = step;
+    slider.max = n - 1; slider.value = step;
     const month = Math.min(12, Math.floor((step / n) * 12) + 1);
     const sLabel = month <= 2 || month === 12 ? "冬季" : month <= 5 ? "春季" : month <= 8 ? "夏季" : "秋季";
     document.getElementById("gps-month-pill").textContent = `${month} 月 · ${sLabel}`;
@@ -694,10 +688,7 @@ function makeTileLayer(kind) {
   function selectTrack(idx) {
     curIdx = idx;
     [...tabsEl.children].forEach((b, j) => b.classList.toggle("active", j === idx));
-    const tr = tracks[idx];
-    const allLL = tr.pts.map(p => [p[1], p[0]]);
-    const iconKey = iconMap[tr.latin] || "muledeer";
-
+    const tr = tracks[idx], allLL = tr.pts.map(p => [p[1], p[0]]), iconKey = iconMap[tr.latin] || "muledeer";
     if (fullLine) map.removeLayer(fullLine);
     if (activeLine) map.removeLayer(activeLine);
     if (startMark) map.removeLayer(startMark);
@@ -705,14 +696,12 @@ function makeTileLayer(kind) {
 
     fullLine = L.polyline(allLL, { color: "#FFFFFF", weight: 4.5, opacity: 0.45, dashArray: "6,6" }).addTo(map);
     activeLine = L.polyline([allLL[0]], { color: "#2E9E6B", weight: 4, opacity: 0.96 }).addTo(map);
-    startMark = L.circleMarker(allLL[0], { radius: 6, fillColor: "#F5C451", color: "#1B2527", weight: 2, fillOpacity: 1 })
+    startMark = L.circleMarker(allLL[0], { radius: 6, fillColor: "#F5C451", color: "#172122", weight: 2, fillOpacity: 1 })
       .bindTooltip("年度追踪起点").addTo(map);
 
     const divIcon = L.divIcon({
-      className: "",
-      html: `<div class="animal-marker"><img src="assets/icons/${iconKey}.png" alt=""></div>`,
-      iconSize: [44, 44],
-      iconAnchor: [22, 22]
+      className: "", html: `<div class="animal-marker"><img src="assets/icons/${iconKey}.png" alt=""></div>`,
+      iconSize: [44, 44], iconAnchor: [22, 22]
     });
     animalMark = L.marker(allLL[0], { icon: divIcon }).addTo(map);
     map.fitBounds(fullLine.getBounds(), { padding: [46, 46], maxZoom: 11 });
@@ -720,13 +709,12 @@ function makeTileLayer(kind) {
     document.getElementById("gps-icon").src = `assets/icons/${iconKey}.png`;
     document.getElementById("gps-title").textContent = `${tr.cn}（${tr.year} 年）`;
     document.getElementById("gps-sci").textContent = `${tr.latin} · ${tr.loc}`;
-    document.getElementById("gps-region-chip").textContent = `真实实轨 · ${tr.n_days} 追踪日 · ${tr.pts.length} 采样顶点`;
+    document.getElementById("gps-region-chip").textContent = `真实追踪 · ${tr.n_days} 追踪日 · ${tr.pts.length} 采样顶点`;
     document.getElementById("gps-m-disp").textContent = `${Number(tr.net_disp_km || 0).toFixed(1)} km`;
     document.getElementById("gps-m-len").textContent = `${Number(tr.annual_km || 0).toFixed(0)} km`;
     document.getElementById("gps-m-tort").textContent = `${Number(tr.tort || 1).toFixed(2)}×`;
     document.getElementById("gps-m-ghm").textContent = `${Number(tr.ghm_track || 0).toFixed(4)}`;
     document.getElementById("gps-m-pa").textContent = `${Number(tr.pa_pct || 0).toFixed(1)}%`;
-
     updateStep(Math.min(28, tr.pts.length - 1));
   }
 
@@ -734,15 +722,11 @@ function makeTileLayer(kind) {
     if (timer) clearInterval(timer);
     timer = setInterval(() => {
       if (!playing) return;
-      const n = tracks[curIdx].pts.length;
-      updateStep((step + 1) % n);
+      updateStep((step + 1) % tracks[curIdx].pts.length);
     }, Math.round(145 / speed));
   }
 
-  document.getElementById("gps-play-btn").addEventListener("click", e => {
-    playing = !playing;
-    e.target.textContent = playing ? "暂停" : "播放";
-  });
+  document.getElementById("gps-play-btn").addEventListener("click", e => { playing = !playing; e.target.textContent = playing ? "暂停" : "播放"; });
   document.getElementById("gps-reset-btn").addEventListener("click", () => updateStep(0));
   document.getElementById("gps-speed-btn").addEventListener("click", e => {
     speed = speed === 1 ? 2 : speed === 2 ? 0.5 : 1;
@@ -750,37 +734,31 @@ function makeTileLayer(kind) {
     startLoop();
   });
   document.getElementById("gps-slider").addEventListener("input", e => updateStep(Number(e.target.value)));
-
   selectTrack(0);
   startLoop();
 
-  // Render Movebank 1,088 true-track model bars
   const mbHost = document.getElementById("mb-model-bars");
   mbHost.innerHTML = D.movebank_models.map(m => {
     const scaleMin = -55, scaleMax = 35, span = scaleMax - scaleMin;
     const zPct = ((0 - scaleMin) / span) * 100;
     const gPct = ((m.ghm_pct - scaleMin) / span) * 100;
-    const gLeft = Math.min(zPct, gPct), gW = Math.abs(gPct - zPct);
     const pPct = ((m.pa_pct - scaleMin) / span) * 100;
-    const pLeft = Math.min(zPct, pPct), pW = Math.abs(pPct - zPct);
     return `<div class="bar-row">
-      <div><b>${m.label}</b><span style="display:block;font-size:0.74rem;color:var(--muted);">n = ${m.n} · P = ${m.p}</span></div>
+      <div><b>${m.label}</b><span style="display:block;font-size:0.73rem;color:var(--muted);">n = ${m.n} · P = ${m.p}</span></div>
       <div class="bar-track" style="height:26px;">
         <div class="zero-line" style="left:${zPct}%;"></div>
-        <div class="bar-fill" style="top:2px;bottom:14px;left:${gLeft}%;width:${gW}%;background:${m.ghm_pct < 0 ? '#B24A38' : '#C67B28'};"></div>
-        <div class="bar-fill" style="top:14px;bottom:2px;left:${pLeft}%;width:${pW}%;background:#22544A;"></div>
+        <div class="bar-fill" style="top:2px;bottom:14px;left:${Math.min(zPct, gPct)}%;width:${Math.abs(gPct - zPct)}%;background:${m.ghm_pct < 0 ? '#9F352C' : '#A66A1E'};"></div>
+        <div class="bar-fill" style="top:14px;bottom:2px;left:${Math.min(zPct, pPct)}%;width:${Math.abs(pPct - zPct)}%;background:#1B4D42;"></div>
       </div>
-      <div class="num" style="text-align:right;font-size:0.78rem;line-height:1.25;">
-        <span style="color:#B24A38;font-weight:700;">${m.ghm_pct > 0 ? '+' : ''}${m.ghm_pct}%</span><br>
-        <span style="color:#22544A;">${m.pa_pct > 0 ? '+' : ''}${m.pa_pct}%</span>
+      <div class="num" style="text-align:right;font-size:0.77rem;line-height:1.25;">
+        <span style="color:#9F352C;font-weight:700;">${m.ghm_pct > 0 ? '+' : ''}${m.ghm_pct}%</span><br>
+        <span style="color:#1B4D42;">${m.pa_pct > 0 ? '+' : ''}${m.pa_pct}%</span>
       </div>
     </div>`;
   }).join("");
 })();
 
-/* =========================================================================
-   LAB 2: GLOBAL 274 HERDS + 18 TRANSBOUNDARY LEAFLET MAP
-   ========================================================================= */
+/* LAB 2: GLOBAL 274 HERDS + 18 TRANSBOUNDARY LEAFLET MAP */
 (function initGlobalMap() {
   const map = L.map("global-leaflet-map", { zoomControl: true, scrollWheelZoom: false, worldCopyJump: true }).setView([28, 12], 2);
   let curBase = makeTileLayer("gray").addTo(map);
@@ -796,12 +774,11 @@ function makeTileLayer(kind) {
   });
 
   const herds = D.herds_274;
-
   function herdColor(h) {
-    if (h.cat === "double") return "#B24A38";
-    if (h.cat === "hm") return "#B97E24";
-    if (h.cat === "climate") return "#2B597A";
-    return "#22544A";
+    if (h.cat === "double") return "#9F352C";
+    if (h.cat === "hm") return "#A66A1E";
+    if (h.cat === "climate") return "#234B72";
+    return "#1B4D42";
   }
 
   function renderFilter(mode) {
@@ -816,16 +793,14 @@ function makeTileLayer(kind) {
         const gap = Number(tb.gap || 0);
         L.circleMarker([c.lat, c.lon], {
           radius: 7 + Math.min(11, gap / 7),
-          fillColor: gap >= 30 ? "#B24A38" : "#2B597A",
-          color: "#fff",
-          weight: 1.8,
-          fillOpacity: 0.88
+          fillColor: gap >= 30 ? "#9F352C" : "#234B72",
+          color: "#FFFFFF", weight: 1.8, fillOpacity: 0.88
         }).bindPopup(`
           <div style="font-size:12.5px;line-height:1.5;">
             <b>${tb.herd}</b><br>
             ${tb.lo_iso} (${Number(tb.lo_pa).toFixed(1)}%) vs ${tb.hi_iso} (${Number(tb.hi_pa).toFixed(1)}%)<br>
             保护覆盖差：<b>${gap.toFixed(1)} pp</b><br>
-            ${tb.bal5 ? '<span style="color:#B24A38;font-weight:600;">双侧面积 ≥5% 均衡跨境系统</span>' : '几何跨境系统（≥1% 阈值）'}
+            ${tb.bal5 ? '<span style="color:#9F352C;font-weight:600;">双侧面积 ≥5% 均衡跨境系统</span>' : '几何跨境系统（≥1% 阈值）'}
           </div>
         `).addTo(layerGroup);
       });
@@ -846,15 +821,11 @@ function makeTileLayer(kind) {
       const dist = Number(h.dist || 20);
       const r = Math.max(4.5, Math.min(13, 3.2 + Math.log10(dist + 1) * 3.4));
       L.circleMarker([h.lat, h.lon], {
-        radius: r,
-        fillColor: herdColor(h),
-        color: "#ffffff",
-        weight: 1.1,
-        fillOpacity: 0.84
+        radius: r, fillColor: herdColor(h), color: "#FFFFFF", weight: 1.1, fillOpacity: 0.84
       }).bindPopup(`
         <div style="font-size:12.5px;line-height:1.55;">
           <b>${h.herd}</b><br>
-          <i style="color:#5F6E72;">${h.sp}</i> · ${h.reg}<br>
+          <i style="color:#627073;">${h.sp}</i> · ${h.reg}<br>
           单程迁徙距离：<b>${dist.toFixed(1)} km</b><br>
           50 km gHM v3：<b>${Number(h.hm || 0).toFixed(3)}</b> · 保护覆盖：<b>${Number(h.pa || 0).toFixed(1)}%</b><br>
           SSP5-8.5 气候新颖性：<b>${Number(h.nov585 || 0).toFixed(3)}</b>
@@ -874,17 +845,13 @@ function makeTileLayer(kind) {
   renderFilter("all");
 })();
 
-/* =========================================================================
-   LAB 3: 203-SPECIES MACROEVOLUTION ANIMATED PGLS CONTRAST
-   ========================================================================= */
+/* LAB 3: 203-SPECIES MACROEVOLUTION CONTRAST */
 (function initPglsLab() {
   const host = document.getElementById("pgls-bars");
-  let mode = "total";
-  let autoTimer = null;
+  let mode = "total", autoTimer = null;
 
   function renderPgls() {
-    const minV = -0.35, maxV = 1.25, span = maxV - minV;
-    const zPct = ((0 - minV) / span) * 100;
+    const minV = -0.35, maxV = 1.25, span = maxV - minV, zPct = ((0 - minV) / span) * 100;
     host.innerHTML = D.pgls_203.map(row => {
       const m = row[mode] || row.total;
       const bPct = ((m.beta - minV) / span) * 100;
@@ -892,17 +859,16 @@ function makeTileLayer(kind) {
       const hiPct = ((m.hi - minV) / span) * 100;
       const sig = m.lo > 0 || m.hi < 0;
       const isRange = row.key === "range_loss";
-      const col = isRange ? (sig ? "#B24A38" : "#8A999D") : (sig ? "#22544A" : "#8A999D");
-      const left = Math.min(zPct, bPct), width = Math.abs(bPct - zPct);
+      const col = isRange ? (sig ? "#9F352C" : "#8A999D") : (sig ? "#1B4D42" : "#8A999D");
       return `<div class="bar-row" style="${isRange ? 'background:#FDF6F5;border-radius:6px;padding-inline:6px;' : ''}">
-        <div><b>${row.zh}</b><span style="display:block;font-size:0.72rem;color:var(--muted);">${row.en} (n=${row.n})</span></div>
+        <div><b>${row.zh}</b><span style="display:block;font-size:0.71rem;color:var(--muted);">${row.en} (n=${row.n})</span></div>
         <div class="bar-track">
           <div class="zero-line" style="left:${zPct}%;"></div>
-          <div class="bar-fill" style="left:${left}%;width:${width}%;background:${col};opacity:0.32;"></div>
+          <div class="bar-fill" style="left:${Math.min(zPct, bPct)}%;width:${Math.abs(bPct - zPct)}%;background:${col};opacity:0.32;"></div>
           <div class="ci-whisker" style="left:${Math.max(0, loPct)}%;width:${Math.max(1, hiPct - loPct)}%;background:${col};"></div>
           <div class="ci-dot" style="left:${bPct}%;background:${col};"></div>
         </div>
-        <div class="num" style="text-align:right;font-size:0.79rem;color:${col};font-weight:700;">
+        <div class="num" style="text-align:right;font-size:0.78rem;color:${col};font-weight:700;">
           ${m.beta >= 0 ? '+' : ''}${m.beta.toFixed(2)} SD<br>
           <span style="font-weight:400;font-size:0.7rem;color:var(--muted);">P=${m.p}</span>
         </div>
@@ -912,7 +878,7 @@ function makeTileLayer(kind) {
 
   document.querySelectorAll("#pgls-mode-tabs .tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; document.getElementById("pgls-auto-btn").textContent = "自动切换演示"; }
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; document.getElementById("pgls-auto-btn").textContent = "轮播对比"; }
       document.querySelectorAll("#pgls-mode-tabs .tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       mode = btn.dataset.pm;
@@ -921,11 +887,9 @@ function makeTileLayer(kind) {
   });
 
   document.getElementById("pgls-auto-btn").addEventListener("click", e => {
-    if (autoTimer) {
-      clearInterval(autoTimer); autoTimer = null;
-      e.target.textContent = "自动切换演示";
-    } else {
-      e.target.textContent = "停止自动切换";
+    if (autoTimer) { clearInterval(autoTimer); autoTimer = null; e.target.textContent = "轮播对比"; }
+    else {
+      e.target.textContent = "停止轮播";
       autoTimer = setInterval(() => {
         mode = mode === "total" ? "mass_ctrl" : "total";
         document.querySelectorAll("#pgls-mode-tabs .tab-btn").forEach(b => b.classList.toggle("active", b.dataset.pm === mode));
@@ -936,13 +900,11 @@ function makeTileLayer(kind) {
   renderPgls();
 })();
 
-/* =========================================================================
-   LAB 4: SPATIAL MEASUREMENT GEOMETRY SLIDER + 8 STRESSORS SHAPLEY
-   ========================================================================= */
+/* LAB 4: SPATIAL SCALE SLIDER + 8 STRESSORS SHAPLEY (BUG FIXED: SAFE KEY LOOKUP) */
 (function initScaleAndStressors() {
   const scales = D.spatial_scales;
   const ringR = [68, 68, 34, 16, 10];
-  const ringCol = ["#B24A38", "#B24A38", "#B97E24", "#2B597A", "#22544A"];
+  const ringCol = ["#9F352C", "#9F352C", "#A66A1E", "#234B72", "#1B4D42"];
   const barsHost = document.getElementById("scale-bars");
 
   function renderScale(idx) {
@@ -950,20 +912,14 @@ function makeTileLayer(kind) {
     document.getElementById("scale-effect-pill").textContent = `${s.pct.toFixed(1)}% / SD (n=${s.n})`;
     document.getElementById("scale-desc").innerHTML = `<b>${s.scale}（${s.en}）：</b>每 +1 SD 人类改造对应迁徙变化 <b>${s.pct.toFixed(1)}%</b>（95% 区间 ${s.lo.toFixed(1)}% 至 ${s.hi.toFixed(1)}%）。${s.note}。`;
     const ring = document.getElementById("scale-active-ring");
-    ring.setAttribute("r", ringR[idx]);
-    ring.setAttribute("stroke", ringCol[idx]);
+    ring.setAttribute("r", ringR[idx]); ring.setAttribute("stroke", ringCol[idx]);
     const txt = document.getElementById("scale-ring-txt");
-    txt.textContent = `当前窗口：${s.radius_km} km`;
-    txt.setAttribute("fill", ringCol[idx]);
+    txt.textContent = `当前窗口：${s.radius_km} km`; txt.setAttribute("fill", ringCol[idx]);
 
-    const minV = -32, maxV = 10, span = maxV - minV;
-    const zPct = ((0 - minV) / span) * 100;
+    const minV = -32, maxV = 10, span = maxV - minV, zPct = ((0 - minV) / span) * 100;
     barsHost.innerHTML = scales.map((x, i) => {
-      const p = ((x.pct - minV) / span) * 100;
-      const lo = ((x.lo - minV) / span) * 100;
-      const hi = ((x.hi - minV) / span) * 100;
-      const act = i === idx;
-      const col = act ? "#B24A38" : "#6C8288";
+      const p = ((x.pct - minV) / span) * 100, lo = ((x.lo - minV) / span) * 100, hi = ((x.hi - minV) / span) * 100;
+      const act = i === idx, col = act ? "#9F352C" : "#6C8288";
       return `<div class="bar-row" style="${act ? 'background:#FDF6F5;border-radius:6px;padding-inline:6px;' : ''}">
         <div><b>${x.scale}</b></div>
         <div class="bar-track">
@@ -980,121 +936,87 @@ function makeTileLayer(kind) {
   document.getElementById("scale-slider").addEventListener("input", e => renderScale(Number(e.target.value)));
   renderScale(1);
 
-  // 8 Stressors — Scheme A (Single-stressor + Commonality + Ecological-block Shapley + Rank-INT/RF + 1 km GPS)
   let smode = "lmm";
   const stHost = document.getElementById("stressor-bars");
-  const stCap  = document.getElementById("stressor-caption");
+  const stCap = document.getElementById("stressor-caption");
   function renderStressors() {
     if (smode === "lmm") {
       stHost.innerHTML = D.stressors_8.map(st => {
-        const val = st.lmm_pct;
-        const minV = -32, maxV = 10, span = maxV - minV;
-        const z = ((0 - minV) / span) * 100;
-        const p = ((val - minV) / span) * 100;
-        const col = st.group === "physical" ? "#B24A38" : (st.group === "pollution" ? "#B97E24" : "#7C939A");
-        const meta = st.group !== "landuse"
-          ? `FDR q=${st.lmm_q} · 共享方差 ${Math.round(st.shared_pct)}% (VIF ${st.vif})`
-          : `FDR q=${st.lmm_q} · VIF ${st.vif}`;
+        const val = st.lmm_pct, minV = -32, maxV = 10, span = maxV - minV, z = ((0 - minV) / span) * 100, p = ((val - minV) / span) * 100;
+        const col = st.group === "physical" ? "#9F352C" : (st.group === "pollution" ? "#A66A1E" : "#7C939A");
+        const meta = st.group !== "landuse" ? `FDR q=${st.lmm_q} · 共享方差 ${Math.round(st.shared_pct)}% (VIF ${st.vif})` : `FDR q=${st.lmm_q} · VIF ${st.vif}`;
         return `<div class="bar-row">
           <div><b>${st.zh}</b><span style="display:block;font-size:0.71rem;color:var(--muted);">${meta}</span></div>
-          <div class="bar-track">
-            <div class="zero-line" style="left:${z}%;"></div>
-            <div class="bar-fill" style="left:${Math.min(z, p)}%;width:${Math.abs(p - z)}%;background:${col};"></div>
-          </div>
+          <div class="bar-track"><div class="zero-line" style="left:${z}%;"></div><div class="bar-fill" style="left:${Math.min(z, p)}%;width:${Math.abs(p - z)}%;background:${col};"></div></div>
           <div class="num" style="text-align:right;font-weight:700;color:${col};">${val > 0 ? '+' : ''}${val.toFixed(1)}%</div>
         </div>`;
       }).join("");
-      stCap.innerHTML = `单因子模型中<b>人类侵入（−26.7%/SD）</b>与<b>道路交通（−21.5%/SD）</b>效应最强，高于污染与人工灯光（−19.4%/SD）与居民点（−13.5%/SD）；共性分解显示道路 99%、居民点 97%、人类侵入 89% 的方差在接入组内共线共享（总共享方差 65.8%）。`;
+      stCap.innerHTML = `单因子模型中<b>人类侵入（−26.7%/SD）</b>与<b>道路交通（−21.5%/SD）</b>效应最强，高于污染与灯光（−19.4%/SD）与居民点（−13.5%/SD）；共性分解显示道路 99%、居民点 97%、人类侵入 89% 的方差在接入组内共线共享（总共享方差 65.8%）。`;
     } else if (smode === "blocks") {
-      const blks = D.stressor_blocks_v34.blocks_6;
+      const blkObj = D.stressor_blocks_v36 || D.stressor_blocks_v31;
+      const blks = blkObj ? blkObj.blocks_6 : [];
       stHost.innerHTML = blks.map(b => {
         const w = Math.min(100, (b.lmm_shap_pct / 50) * 100);
-        const col = b.role === "physical" ? "#B24A38" : (b.role === "pollution" ? "#B97E24" : "#7C939A");
+        const col = b.role === "physical" ? "#9F352C" : (b.role === "pollution" ? "#A66A1E" : "#7C939A");
         return `<div class="bar-row">
           <div><b>${b.zh}</b><span style="display:block;font-size:0.71rem;color:var(--muted);">单块 LMM ΔlogLik = ${b.single_dll.toFixed(2)}（含 ${b.n_vars} 项图层）</span></div>
           <div class="bar-track"><div class="bar-fill" style="left:0;width:${w}%;background:${col};"></div></div>
           <div class="num" style="text-align:right;font-weight:700;color:${col};">${b.lmm_shap_pct.toFixed(1)}%</div>
         </div>`;
       }).join("");
-      stCap.innerHTML = `合并高度共线的物理设施（HI+TI+BU）后，真 LMM 生态功能块 Shapley 恢复<b>物理接入与聚落块居首（42.6% vs PO 37.1%）</b>；剔除北美黑尾鹿后拉大至 <b>45.4% vs 23.2%</b>，北美外 63 群为 <b>29.4% vs 8.4%</b>；5 块合并接入综合体占 <b>79.9%</b>。`;
+      stCap.innerHTML = `合并高度共线的物理设施（HI+TI+BU）后，真 LMM 生态功能块 Shapley 恢复<b>物理接入与聚落块居首（42.6% vs 污染与灯光 37.1%）</b>；剔除北美黑尾鹿后拉大至 <b>45.4% vs 23.2%</b>，北美外 63 群为 <b>29.4% vs 8.4%</b>；5 块合并接入综合体占 <b>79.9%</b>。`;
     } else if (smode === "rankint") {
       const sorted = [...D.stressors_8].sort((a, b) => a.rank_int_pct - b.rank_int_pct);
       stHost.innerHTML = sorted.map(st => {
-        const val = st.rank_int_pct;
-        const minV = -34, maxV = 8, span = maxV - minV;
-        const z = ((0 - minV) / span) * 100;
-        const p = ((val - minV) / span) * 100;
-        const col = st.group === "physical" ? "#B24A38" : (st.group === "pollution" ? "#B97E24" : "#7C939A");
+        const val = st.rank_int_pct, minV = -34, maxV = 8, span = maxV - minV, z = ((0 - minV) / span) * 100, p = ((val - minV) / span) * 100;
+        const col = st.group === "physical" ? "#9F352C" : (st.group === "pollution" ? "#A66A1E" : "#7C939A");
         return `<div class="bar-row">
           <div><b>${st.zh}</b><span style="display:block;font-size:0.71rem;color:var(--muted);">Rank-INT 纠偏 LMM · 随机森林重要性 ${st.rf_imp.toFixed(4)}</span></div>
-          <div class="bar-track">
-            <div class="zero-line" style="left:${z}%;"></div>
-            <div class="bar-fill" style="left:${Math.min(z, p)}%;width:${Math.abs(p - z)}%;background:${col};"></div>
-          </div>
+          <div class="bar-track"><div class="zero-line" style="left:${z}%;"></div><div class="bar-fill" style="left:${Math.min(z, p)}%;width:${Math.abs(p - z)}%;background:${col};"></div></div>
           <div class="num" style="text-align:right;font-weight:700;color:${col};">${val > 0 ? '+' : ''}${val.toFixed(1)}%</div>
         </div>`;
       }).join("");
-      stCap.innerHTML = `经反常态分位数（Rank-INT）消除 50 km 分布右偏后，<b>道路交通（−29.0%/SD）</b>、<b>人类侵入（−27.3%/SD）</b>与<b>居民点（−23.6%/SD）</b>全部反超污染与灯光（−21.2%/SD）；全 13 特征随机森林（OOB R² = 13.6%–15.2%）在全部 7 组超参数与 ExtraTrees 下均以<b>人类侵入 HI 稳居 #1（22.9%–27.6%）</b>，标准排序 <b>HI > TI > PO > BU</b>；ExtraTrees 功能块 Shapley 同样确认<b>物理接入（45.9%）> 污染与灯光（38.4%）</b>（接入综合体 84.6%）。`;
+      stCap.innerHTML = `经反常态分位数（Rank-INT）纠偏后，<b>道路交通（−29.0%/SD）</b>、<b>人类侵入（−27.3%/SD）</b>与<b>居民点（−23.6%/SD）</b>全部高于污染与灯光（−21.2%/SD）；随机森林（OOB R² = 13.6%–15.2%）在全部 7 组超参数下均以<b>人类侵入 HI 稳居 #1（22.9%–27.6%）</b>；ExtraTrees 功能块 Shapley 同样确认<b>物理接入（45.9%）> 污染与灯光（38.4%）</b>（接入综合体 84.6%）。`;
     } else {
       const sorted = [...D.stressors_8].sort((a, b) => a.mb_1km_pct - b.mb_1km_pct);
       stHost.innerHTML = sorted.map(st => {
-        const val = st.mb_1km_pct;
-        const minV = -18, maxV = 8, span = maxV - minV;
-        const z = ((0 - minV) / span) * 100;
-        const p = ((val - minV) / span) * 100;
-        const sig = Number(st.mb_1km_q) < 0.05;
-        const col = sig ? "#22544A" : "#9BA8AC";
+        const val = st.mb_1km_pct, minV = -18, maxV = 8, span = maxV - minV, z = ((0 - minV) / span) * 100, p = ((val - minV) / span) * 100;
+        const sig = Number(st.mb_1km_q) < 0.05, col = sig ? "#1B4D42" : "#9BA8AC";
         return `<div class="bar-row">
           <div><b>${st.zh}</b><span style="display:block;font-size:0.71rem;color:var(--muted);">1 km 沿轨 FDR q=${st.mb_1km_q} · LMM Shapley ${st.mb_1km_shap.toFixed(1)}%</span></div>
-          <div class="bar-track">
-            <div class="zero-line" style="left:${z}%;"></div>
-            <div class="bar-fill" style="left:${Math.min(z, p)}%;width:${Math.abs(p - z)}%;background:${col};"></div>
-          </div>
+          <div class="bar-track"><div class="zero-line" style="left:${z}%;"></div><div class="bar-fill" style="left:${Math.min(z, p)}%;width:${Math.abs(p - z)}%;background:${col};"></div></div>
           <div class="num" style="text-align:right;font-weight:700;color:${col};">${val > 0 ? '+' : ''}${val.toFixed(1)}%</div>
         </div>`;
       }).join("");
-      stCap.innerHTML = `在跨三大洲 <b>1,088 条真实 1 km Movebank GPS 沿轨</b>尺度上，<b>能源矿业（−14.4%/SD，Shapley 68.2%）</b>与<b>人类侵入（−8.8%/SD，Shapley 20.2%）</b>主导个体位移缩短与绕避，而污染与灯光效应归零（−3.3%/SD，q = 0.31，Shapley 仅 1.3%）。`;
+      stCap.innerHTML = `在 1 km 个体 GPS 沿轨尺度（1,088 Movebank 及四大洲 1,166 追踪）上，<b>能源矿业（−14.4%/SD，Shapley 68.2%）</b>与<b>人类侵入（−8.8%/SD，Shapley 20.2%）</b>主导位移缩短与绕避，而线性污染与灯光效应归零（q = 0.31，Shapley 1.3%）。`;
     }
   }
   document.querySelectorAll("#stressor-mode-tabs .tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#stressor-mode-tabs .tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      smode = btn.dataset.sm;
-      renderStressors();
+      btn.classList.add("active"); smode = btn.dataset.sm; renderStressors();
     });
   });
   renderStressors();
 })();
 
-/* =========================================================================
-   LAB 5: FULL-ANNUAL-CYCLE 3-ZONE COMPARISON & 18 TRANSBOUNDARY DUMBBELLS
-   ========================================================================= */
+/* LAB 5: FULL-ANNUAL-CYCLE 3-ZONE COMPARISON & 18 TRANSBOUNDARY DUMBBELLS */
 (function initSeasonAndTransboundary() {
-  const sHost = document.getElementById("season-bars");
-  const sNote = document.getElementById("s3-note");
-  const sLegend = document.getElementById("s3-legend");
-  let curSrc = "movebank";
-  let curMet = "hm";
-
-  function fmtP(p) {
-    if (p == null) return "—";
-    if (p < 0.001) return p.toExponential(1);
-    return p.toFixed(3);
-  }
+  const sHost = document.getElementById("season-bars"), sNote = document.getElementById("s3-note"), sLegend = document.getElementById("s3-legend");
+  let curSrc = "movebank", curMet = "hm";
 
   function renderSeason3() {
     if (curSrc === "pairs72") {
       sLegend.innerHTML = `
-        <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#2B597A;vertical-align:middle;margin-right:4px;"></b>迁徙走廊（Corridor）</span>
-        <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#B24A38;vertical-align:middle;margin-right:4px;"></b>冬季越冬地（Winter range）</span>
+        <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#234B72;vertical-align:middle;margin-right:4px;"></b>迁徙走廊（Corridor）</span>
+        <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#9F352C;vertical-align:middle;margin-right:4px;"></b>冬季越冬地（Winter range）</span>
         <span style="margin-left:auto;color:var(--muted);">注：USGS 官方多边形仅发布走廊与越冬地</span>
       `;
       const sLabels = {
         "all": "全部 72 对（Overall）",
-        "Mule deer": "黑尾鹿 O. hemionus (51 对)",
-        "Elk": "马鹿 C. canadensis (12 对)",
-        "Pronghorn": "叉角羚 A. americana (8 对)",
+        "Mule deer": "黑尾鹿 <i class='sci'>Odocoileus hemionus</i> (51 对)",
+        "Elk": "北美马鹿 <i class='sci'>Cervus canadensis</i> (12 对)",
+        "Pronghorn": "草原叉角羚 <i class='sci'>Antilocapra americana</i> (8 对)",
         "other": "非黑尾鹿合并 (21 对)"
       };
       if (curMet === "hm") {
@@ -1109,169 +1031,134 @@ function makeTileLayer(kind) {
           <div class="bar-row">
             <div><b>${sLabels[r.group]}</b><span style="display:block;font-size:0.71rem;color:var(--muted);">走廊 ${r.c.toFixed(3)} vs 越冬 ${r.w.toFixed(3)} (P=${r.p})</span></div>
             <div class="bar-track" style="height:24px;">
-              <div class="bar-fill" style="top:2px;bottom:13px;left:0;width:${Math.min(100, r.c / 0.08 * 100)}%;background:#2B597A;"></div>
-              <div class="bar-fill" style="top:13px;bottom:2px;left:0;width:${Math.min(100, r.w / 0.08 * 100)}%;background:#B24A38;"></div>
+              <div class="bar-fill" style="top:2px;bottom:13px;left:0;width:${Math.min(100, r.c / 0.08 * 100)}%;background:#234B72;"></div>
+              <div class="bar-fill" style="top:13px;bottom:2px;left:0;width:${Math.min(100, r.w / 0.08 * 100)}%;background:#9F352C;"></div>
             </div>
-            <div class="num" style="text-align:right;font-weight:700;color:${r.w > r.c * 1.1 ? '#B24A38' : '#5F6E72'};">${r.ratio}</div>
+            <div class="num" style="text-align:right;font-weight:700;color:${r.w > r.c * 1.1 ? '#9F352C' : '#627073'};">${r.ratio}</div>
           </div>
         `).join("");
-        sNote.innerHTML = "<b>美西 72 对多边形复核（改造度）：</b>总体越冬地改造度为走廊 <b>1.32×</b>（黑尾鹿 51 对 1.43×），但马鹿（0.98×）与叉角羚（1.03×）两区间几乎无差异，印证压力格局高度依赖物种生态习性。";
+        sNote.innerHTML = "<b>美西 72 对多边形复核（改造度）：</b>总体越冬地改造度为走廊 <b>1.32×</b>（黑尾鹿 51 对 1.43×），但马鹿（0.98×）与叉角羚（1.03×）几乎无差异，印证瓶颈方向高度依赖物种生态习性。";
       } else {
         sHost.innerHTML = D.season_72.map(r => {
-          const w = Number(r.winter * 100 || 0);
-          const c = Number(r.corridor * 100 || 0);
-          const diff = w - c;
-          const col = diff < -2 ? "#B24A38" : diff > 2 ? "#22544A" : "#5F6E72";
+          const w = Number(r.winter * 100 || 0), c = Number(r.corridor * 100 || 0), diff = w - c;
+          const col = diff < -2 ? "#9F352C" : diff > 2 ? "#1B4D42" : "#627073";
           return `<div class="bar-row">
             <div><b>${sLabels[r.group] || r.group}</b><span style="display:block;font-size:0.71rem;color:var(--muted);">走廊 ${c.toFixed(1)}% vs 越冬 ${w.toFixed(1)}%</span></div>
             <div class="bar-track" style="height:24px;">
-              <div class="bar-fill" style="top:2px;bottom:13px;left:0;width:${Math.min(100, c * 3.8)}%;background:#2B597A;"></div>
-              <div class="bar-fill" style="top:13px;bottom:2px;left:0;width:${Math.min(100, w * 3.8)}%;background:#B24A38;"></div>
+              <div class="bar-fill" style="top:2px;bottom:13px;left:0;width:${Math.min(100, c * 3.8)}%;background:#234B72;"></div>
+              <div class="bar-fill" style="top:13px;bottom:2px;left:0;width:${Math.min(100, w * 3.8)}%;background:#9F352C;"></div>
             </div>
             <div class="num" style="text-align:right;font-weight:700;color:${col};">${diff > 0 ? '+' : ''}${diff.toFixed(1)} pp</div>
           </div>`;
         }).join("");
-        sNote.innerHTML = "<b>美西 72 对多边形复核（保护覆盖）：</b>总体差 −1.8 pp（P = 0.089），物种方向显著分异——黑尾鹿越冬地显著低于走廊（−4.5 pp, P = 0.0046），而马鹿（+7.2 pp）与叉角羚（+1.8 pp）反向偏高。";
+        sNote.innerHTML = "<b>美西 72 对多边形复核（保护覆盖，单位 pp）：</b>总体差 −1.8 pp（P = 0.089），物种方向显著分异——黑尾鹿越冬地显著低于走廊（<b>−4.5 pp</b>, P = 0.0046），而马鹿（<b>+7.2 pp</b>）反向偏高。";
       }
       return;
     }
 
-    // 3-zone comparison: Summer/Calving vs Corridor vs Winter
     sLegend.innerHTML = `
-      <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#22544A;vertical-align:middle;margin-right:4px;"></b>夏季产仔/繁殖地</span>
-      <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#2B597A;vertical-align:middle;margin-right:4px;"></b>迁徙走廊</span>
-      <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#B24A38;vertical-align:middle;margin-right:4px;"></b>冬季越冬地</span>
+      <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#1B4D42;vertical-align:middle;margin-right:4px;"></b>夏季产仔/繁殖地</span>
+      <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#234B72;vertical-align:middle;margin-right:4px;"></b>迁徙走廊</span>
+      <span><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#9F352C;vertical-align:middle;margin-right:4px;"></b>冬季越冬地</span>
     `;
     const rows = D.seasonal_3zone[curSrc];
     const maxV = curMet === "hm" ? (curSrc === "usgs" ? 0.085 : 0.04) : (curSrc === "movebank" ? 75 : 26);
     sHost.innerHTML = rows.map(r => {
-      const s = curMet === "hm" ? r.hm_s : r.pa_s;
-      const c = curMet === "hm" ? r.hm_c : r.pa_c;
-      const w = curMet === "hm" ? r.hm_w : r.pa_w;
-      const pv = curMet === "hm" ? r.hm_p : r.pa_p;
+      const s = curMet === "hm" ? r.hm_s : r.pa_s, c = curMet === "hm" ? r.hm_c : r.pa_c, w = curMet === "hm" ? r.hm_w : r.pa_w;
       const fmt = v => curMet === "hm" ? v.toFixed(4) : v.toFixed(1) + "%";
       return `<div class="bar-row" style="grid-template-columns:168px minmax(0,1fr) 92px;">
-        <div>
-          <b>${r.label}</b>
-          <span style="display:block;font-size:0.7rem;color:var(--muted);">${r.n_txt} · 海拔 ${r.el_s}→${r.el_w} m</span>
-        </div>
+        <div><b>${r.label}</b><span style="display:block;font-size:0.7rem;color:var(--muted);">${r.n_txt} · 海拔 ${r.el_s}→${r.el_w} m</span></div>
         <div class="bar-track" style="height:34px;background:#EFF3F0;">
-          <div class="bar-fill" style="top:2px;height:8px;left:0;width:${Math.min(100, s / maxV * 100)}%;background:#22544A;" title="夏季产仔/繁殖地 ${fmt(s)}"></div>
-          <div class="bar-fill" style="top:13px;height:8px;left:0;width:${Math.min(100, c / maxV * 100)}%;background:#2B597A;" title="迁徙走廊 ${fmt(c)}"></div>
-          <div class="bar-fill" style="top:24px;height:8px;left:0;width:${Math.min(100, w / maxV * 100)}%;background:#B24A38;" title="冬季越冬地 ${fmt(w)}"></div>
+          <div class="bar-fill" style="top:2px;height:8px;left:0;width:${Math.min(100, s / maxV * 100)}%;background:#1B4D42;"></div>
+          <div class="bar-fill" style="top:13px;height:8px;left:0;width:${Math.min(100, c / maxV * 100)}%;background:#234B72;"></div>
+          <div class="bar-fill" style="top:24px;height:8px;left:0;width:${Math.min(100, w / maxV * 100)}%;background:#9F352C;"></div>
         </div>
         <div class="num" style="text-align:right;font-size:0.72rem;line-height:1.25;">
-          <span style="color:#22544A;">夏 ${fmt(s)}</span><br>
-          <span style="color:#2B597A;">廊 ${fmt(c)}</span><br>
-          <span style="color:#B24A38;font-weight:700;">冬 ${fmt(w)}</span>
+          <span style="color:#1B4D42;">夏 ${fmt(s)}</span><br>
+          <span style="color:#234B72;">廊 ${fmt(c)}</span><br>
+          <span style="color:#9F352C;font-weight:700;">冬 ${fmt(w)}</span>
         </div>
       </div>`;
     }).join("");
 
     if (curSrc === "movebank") {
       sNote.innerHTML = curMet === "hm"
-        ? "<b>Movebank 231 条全年实轨（300 m gHM v3，按生态年 4 月–次年 3 月切分）：</b>高纬/山地物种呈现陡峭的夏→廊→冬递增梯度（驯鹿冬季为夏季 <b>5.4×</b>，Friedman <i>P</i> = 6.5×10⁻³³）；海拔跨度仅 23 m 的草原叉角羚三季改造则高度接近（0.0244–0.0265）。"
-        : "<b>Movebank 231 条全年实轨（WDPA 保护覆盖）：</b>红鹿夏季产仔地保护达 <b>68.7%</b>、走廊 22.2%、越冬地跌至 <b>0.3%</b>（<i>P</i> = 0.00011）；驯鹿由 18.8% 渐降至 12.3%；草原叉角羚全周期均低于 16%。";
+        ? "<b>Movebank 231 条全年追踪（300 m gHM v3，按生态年 4 月–次年 3 月切分）：</b>高纬/山地物种呈现陡峭的夏→廊→冬递增梯度（驯鹿冬季为夏季 <b>5.4×</b>，Friedman <i>P</i> = 6.5×10⁻³³）；海拔跨度仅 23 m 的草原叉角羚三季改造高度接近（0.0244–0.0265）。"
+        : "<b>Movebank 231 条全年追踪（WDPA 保护覆盖）：</b>红鹿夏季产仔地保护达 <b>68.7%</b>、走廊 22.2%、越冬地跌至 <b>0.3%</b>（<i>P</i> = 0.00011）；驯鹿由 18.8% 渐降至 12.3%；草原叉角羚全周期均低于 16%。";
     } else {
       sNote.innerHTML = curMet === "hm"
-        ? "<b>美西 USGS 23 群方向路线（2,540 条，DEM 验证 23/23 夏季端更高）：</b>黑尾鹿（14 群）越冬端改造最高（0.0745 vs 夏 0.0480 / 廊 0.0479），马鹿梯度温和，而<b>草原叉角羚（3 群）夏季端改造（0.0488）反而高于越冬端（0.0448）与走廊（0.0387）</b>。"
-        : "<b>美西 USGS 23 群方向路线（WDPA 保护覆盖）：</b>三区总体均值均不足 18%（夏 17.7% / 廊 13.2% / 冬 14.0%，Friedman <i>P</i> = 0.33），其中叉角羚夏季、走廊与越冬三区保护均仅 <b>2.3%–3.1%</b>，说明全周期保护缺口普遍存在。";
+        ? "<b>美西 USGS 23 群方向路线（2,540 条，DEM 验证 23/23 夏季端更高）：</b>黑尾鹿（14 群）越冬端改造最高（0.0745 vs 夏 0.0480），而<b>草原叉角羚（3 群）夏季端改造（0.0488）略高于越冬端（0.0448）</b>。"
+        : "<b>美西 USGS 23 群方向路线（WDPA 保护覆盖）：</b>三区总体均值均不足 18%（夏 17.7% / 廊 13.2% / 冬 14.0%），其中叉角羚三区保护均仅 <b>2.3%–3.1%</b>。";
     }
   }
 
   document.querySelectorAll("#s3-source-tabs .tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#s3-source-tabs .tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      curSrc = btn.dataset.src;
-      renderSeason3();
+      btn.classList.add("active"); curSrc = btn.dataset.src; renderSeason3();
     });
   });
   document.querySelectorAll("#s3-metric-tabs .tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#s3-metric-tabs .tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      curMet = btn.dataset.met;
-      renderSeason3();
+      btn.classList.add("active"); curMet = btn.dataset.met; renderSeason3();
     });
   });
   renderSeason3();
 
   const tbHost = document.getElementById("tb-dumbbells");
   function renderTb(filter) {
-    const rows = D.transboundary_18.filter(x => filter === "all" ? true : !!x.bal5)
-      .slice().sort((a, b) => Number(b.gap) - Number(a.gap));
+    const rows = D.transboundary_18.filter(x => filter === "all" ? true : !!x.bal5).slice().sort((a, b) => Number(b.gap) - Number(a.gap));
     tbHost.innerHTML = rows.map(r => {
       const lo = Number(r.lo_pa), hi = Number(r.hi_pa), gap = Number(r.gap);
       return `<div class="db-row">
         <div><b>${r.herd}</b><span style="display:block;font-size:0.71rem;color:var(--muted);">${r.lo_iso} (${lo.toFixed(0)}%) vs ${r.hi_iso} (${hi.toFixed(0)}%)</span></div>
         <div class="db-track">
           <div class="db-seg" style="left:${lo}%;width:${Math.max(1, hi - lo)}%;"></div>
-          <div class="db-dot" style="left:${lo}%;background:#B24A38;" title="低保护侧 ${lo.toFixed(1)}%"></div>
-          <div class="db-dot" style="left:${hi}%;background:#2B597A;" title="高保护侧 ${hi.toFixed(1)}%"></div>
+          <div class="db-dot" style="left:${lo}%;background:#9F352C;" title="低保护侧 ${lo.toFixed(1)}%"></div>
+          <div class="db-dot" style="left:${hi}%;background:#234B72;" title="高保护侧 ${hi.toFixed(1)}%"></div>
         </div>
-        <div class="num" style="text-align:right;font-weight:700;color:${gap >= 30 ? '#B24A38' : '#2B597A'};">${gap.toFixed(1)} pp</div>
+        <div class="num" style="text-align:right;font-weight:700;color:${gap >= 30 ? '#9F352C' : '#234B72'};">${gap.toFixed(1)} pp</div>
       </div>`;
     }).join("");
   }
   document.querySelectorAll("#tb-filter-tabs .tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#tb-filter-tabs .tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderTb(btn.dataset.tbf);
+      btn.classList.add("active"); renderTb(btn.dataset.tbf);
     });
   });
   renderTb("all");
 })();
 
-/* =========================================================================
-   LAB 6: ISIMIP3b 2020 -> 2050 -> 2085 ANIMATED CLIMATE TIMELINE
-   ========================================================================= */
+/* LAB 6: ISIMIP3b 2020 -> 2085 CLIMATE TIMELINE */
 (function initClimateTimeline() {
-  let ssp = "ssp585";
-  let year = 2085;
-  let playing = false;
-  let timer = null;
-
+  let ssp = "ssp585", year = 2085, playing = false, timer = null;
   function interp3(arr, yr) {
-    // arr = [v2020, v2050, v2085]
-    if (yr <= 2050) {
-      const f = (yr - 2020) / 30;
-      return arr[0] + (arr[1] - arr[0]) * Math.max(0, Math.min(1, f));
-    }
-    const f = (yr - 2050) / 35;
-    return arr[1] + (arr[2] - arr[1]) * Math.max(0, Math.min(1, f));
+    if (yr <= 2050) return arr[0] + (arr[1] - arr[0]) * Math.max(0, Math.min(1, (yr - 2020) / 30));
+    return arr[1] + (arr[2] - arr[1]) * Math.max(0, Math.min(1, (yr - 2050) / 35));
   }
 
   function renderClimate() {
     document.getElementById("clim-year-val").textContent = year;
     document.getElementById("clim-year-slider").value = year;
     const cs = D.climate_summary[ssp];
-
-    const heat = interp3(cs.heat_mean, year);
-    const fire = interp3(cs.fire_mean, year);
-    const drgt = interp3(cs.drought_mean, year);
-    const flod = interp3(cs.flood_mean, year);
-    const comp = interp3(cs.comp_mean, year);
-    const multiPct = interp3(cs.multi_ge2_pct, year);
+    const heat = interp3(cs.heat_mean, year), fire = interp3(cs.fire_mean, year), drgt = interp3(cs.drought_mean, year),
+          flod = interp3(cs.flood_mean, year), comp = interp3(cs.comp_mean, year), multiPct = interp3(cs.multi_ge2_pct, year);
 
     const ms = document.getElementById("clim-milestone-chip");
-    if (year < 2030) {
-      ms.textContent = `${year} · 基线抬升期（热浪中位涌现年 2030）`;
-    } else if (year <= 2050) {
-      ms.textContent = `${year} · 96–100% 走廊热浪显现 · 综合新颖性 ${comp.toFixed(3)}`;
-    } else {
-      ms.textContent = ssp === "ssp126"
-        ? `${year} · SSP1-2.6 减排红利 −63.0% · 并发多灾种 0.0%`
-        : `${year} · 并发高多灾种 ${multiPct.toFixed(1)}% · 综合新颖性 ${comp.toFixed(3)}`;
-    }
+    if (year < 2030) ms.textContent = `${year} · 相对 1985–2014 基线抬升期（热浪中位 ToE 2030）`;
+    else if (year <= 2050) ms.textContent = `${year} · 96%–100% 走廊跨过热浪阈值 · 综合新颖性 ${comp.toFixed(3)}`;
+    else ms.textContent = ssp === "ssp126"
+      ? `${year} · SSP1-2.6 减排红利 −63.0% · 高并发多灾种 0.0%`
+      : `${year} · 并发高多灾种 ${multiPct.toFixed(1)}% · 综合新颖性 ${comp.toFixed(3)}`;
 
     const hazards = [
-      { label: "极端热浪（Heatwave novelty）", val: heat, max: 0.9, col: "#B24A38" },
-      { label: "极端野火（Wildfire novelty）", val: fire, max: 0.9, col: "#D47A2A" },
-      { label: "严重干旱（Drought novelty）", val: drgt, max: 0.9, col: "#B9922A" },
-      { label: "极端洪涝（Flood novelty）", val: flod, max: 0.9, col: "#2B597A" },
-      { label: "四灾种综合气候新颖性（Compound）", val: comp, max: 0.45, col: "#22544A" }
+      { label: "极端热浪（Heatwave novelty）", val: heat, max: 0.9, col: "#9F352C" },
+      { label: "极端野火（Wildfire novelty）", val: fire, max: 0.9, col: "#C86B26" },
+      { label: "严重干旱（Drought novelty）", val: drgt, max: 0.9, col: "#A67C22" },
+      { label: "极端洪涝（Flood novelty）", val: flod, max: 0.9, col: "#234B72" },
+      { label: "四灾种综合气候新颖性（Compound）", val: comp, max: 0.45, col: "#1B4D42" }
     ];
     document.getElementById("clim-hazard-meters").innerHTML = hazards.map(h => `
       <div class="hm-item">
@@ -1280,49 +1167,43 @@ function makeTileLayer(kind) {
       </div>
     `).join("");
 
-    // Draw 3-SSP bifurcation trajectory SVG with animated year vertical marker
     const svg = document.getElementById("clim-trajectory-svg");
-    const xMap = yr => 44 + ((yr - 2020) / 65) * 412;
-    const yMap = v => 136 - (v / 0.34) * 112;
-    const curX = xMap(year);
+    const xMap = yr => 44 + ((yr - 2020) / 65) * 412, yMap = v => 136 - (v / 0.34) * 112, curX = xMap(year);
     const curves = [
-      { key: "ssp585", col: "#B24A38", lbl: "SSP5-8.5" },
-      { key: "ssp370", col: "#B97E24", lbl: "SSP3-7.0" },
-      { key: "ssp126", col: "#22544A", lbl: "SSP1-2.6" }
+      { key: "ssp585", col: "#9F352C", lbl: "SSP5-8.5" },
+      { key: "ssp370", col: "#A66A1E", lbl: "SSP3-7.0" },
+      { key: "ssp126", col: "#1B4D42", lbl: "SSP1-2.6" }
     ];
     let paths = `
       <line x1="44" y1="136" x2="456" y2="136" stroke="#CBD4CE"/>
       <line x1="44" y1="24" x2="44" y2="136" stroke="#CBD4CE"/>
-      <line x1="${xMap(2030)}" y1="24" x2="${xMap(2030)}" y2="136" stroke="#D47A2A" stroke-dasharray="3,3" opacity="0.7"/>
-      <text x="${xMap(2030)+3}" y="35" font-size="9.5" fill="#B86217">ToE=2030</text>
-      <text x="44" y="152" font-size="10" fill="#5F6E72">2020</text>
-      <text x="${xMap(2050)-12}" y="152" font-size="10" fill="#5F6E72">2050</text>
-      <text x="${xMap(2085)-24}" y="152" font-size="10" fill="#5F6E72">2085</text>
+      <line x1="${xMap(2030)}" y1="24" x2="${xMap(2030)}" y2="136" stroke="#C86B26" stroke-dasharray="3,3" opacity="0.7"/>
+      <text x="${xMap(2030)+3}" y="35" font-size="9.5" fill="#A65514">ToE=2030</text>
+      <text x="44" y="152" font-size="10" fill="#627073">2020</text>
+      <text x="${xMap(2050)-12}" y="152" font-size="10" fill="#627073">2050</text>
+      <text x="${xMap(2085)-24}" y="152" font-size="10" fill="#627073">2085</text>
     `;
     curves.forEach(c => {
       const arr = D.climate_summary[c.key].comp_mean;
       const dStr = `M${xMap(2020)},${yMap(arr[0])} L${xMap(2050)},${yMap(arr[1])} L${xMap(2085)},${yMap(arr[2])}`;
-      const act = c.key === ssp;
-      const cy = yMap(interp3(arr, year));
+      const act = c.key === ssp, cy = yMap(interp3(arr, year));
       paths += `<path d="${dStr}" fill="none" stroke="${c.col}" stroke-width="${act ? 3.2 : 1.7}" opacity="${act ? 1 : 0.45}"/>`;
-      paths += `<circle cx="${curX}" cy="${cy}" r="${act ? 5.2 : 3.2}" fill="${c.col}" stroke="#fff" stroke-width="1.5"/>`;
+      paths += `<circle cx="${curX}" cy="${cy}" r="${act ? 5.2 : 3.2}" fill="${c.col}" stroke="#FFFFFF" stroke-width="1.5"/>`;
       paths += `<text x="460" y="${yMap(arr[2]) + 4}" font-size="9.5" font-weight="${act ? 700 : 400}" fill="${c.col}">${c.lbl}</text>`;
     });
-    paths += `<line x1="${curX}" y1="20" x2="${curX}" y2="138" stroke="#1B2527" stroke-width="1.2" stroke-dasharray="4,3"/>`;
+    paths += `<line x1="${curX}" y1="20" x2="${curX}" y2="138" stroke="#172122" stroke-width="1.2" stroke-dasharray="4,3"/>`;
     svg.innerHTML = paths;
 
-    // 14 flagship species dynamic bar ranking
     const frac = (year - 2020) / 65;
     const spRows = D.species_climate_14.map(s => {
       const target = ssp === "ssp585" ? Number(s.ssp585) : ssp === "ssp370" ? Number(s.ssp370) : Number(s.ssp126);
-      // smooth nonlinear climate ramp
       const curVal = target * Math.pow(frac, ssp === "ssp126" ? 0.55 : 1.15);
       return { ...s, curVal, target };
     }).sort((a, b) => b.curVal - a.curVal).slice(0, 10);
 
     document.getElementById("clim-species-bars").innerHTML = spRows.map(s => {
       const w = Math.min(100, (s.curVal / 0.42) * 100);
-      const col = ssp === "ssp126" ? "#22544A" : (s.curVal >= 0.28 ? "#B24A38" : "#B97E24");
+      const col = ssp === "ssp126" ? "#1B4D42" : (s.curVal >= 0.28 ? "#9F352C" : "#A66A1E");
       return `<div class="bar-row" style="padding-block:5px;">
         <div><b>${s.cn || s.en || s.sp}</b><span class="sci" style="display:block;font-size:0.7rem;color:var(--muted);">${s.sp} (n=${s.n})</span></div>
         <div class="bar-track" style="height:16px;"><div class="bar-fill" style="left:0;width:${w}%;background:${col};"></div></div>
@@ -1334,15 +1215,10 @@ function makeTileLayer(kind) {
   document.querySelectorAll("#clim-ssp-tabs .tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#clim-ssp-tabs .tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      ssp = btn.dataset.ssp;
-      renderClimate();
+      btn.classList.add("active"); ssp = btn.dataset.ssp; renderClimate();
     });
   });
-  document.getElementById("clim-year-slider").addEventListener("input", e => {
-    year = Number(e.target.value);
-    renderClimate();
-  });
+  document.getElementById("clim-year-slider").addEventListener("input", e => { year = Number(e.target.value); renderClimate(); });
   document.getElementById("clim-play-btn").addEventListener("click", e => {
     playing = !playing;
     e.target.textContent = playing ? "暂停演变" : "播放 2020→2085 演变";
@@ -1350,17 +1226,10 @@ function makeTileLayer(kind) {
       if (year >= 2085) year = 2020;
       timer = setInterval(() => {
         year += 1;
-        if (year > 2085) {
-          year = 2085;
-          playing = false;
-          clearInterval(timer);
-          e.target.textContent = "重播 2020→2085 演变";
-        }
+        if (year > 2085) { year = 2085; playing = false; clearInterval(timer); e.target.textContent = "重播 2020→2085 演变"; }
         renderClimate();
       }, 95);
-    } else if (timer) {
-      clearInterval(timer);
-    }
+    } else if (timer) clearInterval(timer);
   });
   renderClimate();
 })();

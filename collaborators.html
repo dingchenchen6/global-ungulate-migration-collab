@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>国际合作团队 · 全球有蹄类迁徙保护研究（在研工作稿 v34）</title>
-<meta name="description" content="拟邀开展学术合作与稿件讨论的 8 支国际学者团队与 16 位核心科学家人物档案、真实官网肖像、代表性论著 DOI 及协作切入点。">
+<title>合作团队与研究脉络 · 全球有蹄类迁徙保护研究（Science v37）</title>
+<meta name="description" content="拟邀开展学术合作与稿件讨论的 8 支国际学者团队（16 位核心科学家）核验档案，以及中国青藏与荒漠有蹄类迁移研究学术脉络。">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#22544A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2322544A'/%3E%3Cpath d='M6 21c5-2 7-10 11-10s5 5 9 2' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1B4D42">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B4D42'/%3E%3Cpath d='M6 21c5-2 7-10 11-10s5 5 9 2' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/portal.css">
 <style>
-.team-grid { display: grid; gap: 22px; }
+.team-grid { display: grid; gap: 20px; }
 .team-card {
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-top: 4px solid var(--accent);
-  border-radius: 12px;
+  border-top: 3.5px solid var(--accent);
+  border-radius: var(--radius-lg);
   padding: 22px 24px;
-  box-shadow: var(--shadow);
   display: grid;
   gap: 16px;
 }
 .team-card.tier2 { border-top-color: var(--blue); }
+.team-card.domestic { border-top-color: var(--amber); }
 .team-head {
   display: flex;
   flex-wrap: wrap;
@@ -30,6 +30,15 @@
   gap: 10px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--rule);
+}
+.team-head h3 .en {
+  display: block;
+  margin-top: 3px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.88rem;
+  color: var(--muted);
 }
 .team-members {
   display: grid;
@@ -42,40 +51,40 @@
   align-items: flex-start;
   background: var(--bg);
   border: 1px solid var(--rule);
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 13px 14px;
 }
 .avatar-wrap {
-  width: 78px;
+  width: 76px;
   height: 92px;
-  border-radius: 8px;
+  border-radius: 7px;
   overflow: hidden;
   flex: none;
-  border: 1px solid #C8D4CE;
-  background: linear-gradient(145deg, #22544A, #2B597A);
+  border: 1px solid var(--rule-strong);
+  background: linear-gradient(145deg, #1B4D42, #234B72);
   display: grid;
   place-items: center;
-  color: #fff;
+  color: #FFFFFF;
   font-family: var(--serif);
-  font-size: 1.35rem;
+  font-size: 1.32rem;
   font-weight: 700;
 }
 .avatar-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 18%;
 }
 .person-info { min-width: 0; display: grid; gap: 3px; }
-.person-info h4 { font-size: 1rem; font-family: var(--serif); }
-.person-info .role { font-size: 0.79rem; color: var(--ink-soft); line-height: 1.4; }
-.person-info .affil { font-size: 0.77rem; color: var(--muted); line-height: 1.35; }
+.person-info h4 { font-size: 0.98rem; font-family: var(--serif); }
+.person-info .role { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.42; }
+.person-info .affil { font-size: 0.76rem; color: var(--muted); line-height: 1.36; }
 .person-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
 .mini-link {
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   padding: 2px 8px;
   border-radius: 5px;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--rule-strong);
   background: var(--surface);
   color: var(--accent);
   cursor: pointer;
@@ -90,16 +99,17 @@
   gap: 16px;
 }
 .pub-box, .synergy-box {
-  background: #FAFBF9;
+  background: var(--bg-warm);
   border: 1px solid var(--rule);
-  border-radius: 9px;
+  border-radius: var(--radius);
   padding: 13px 16px;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
 }
-.synergy-box { background: #F1F6F3; border-left: 3px solid var(--accent); }
+.synergy-box { background: #F0F6F3; border-left: 3px solid var(--accent); }
 .team-card.tier2 .synergy-box { background: #F1F5F8; border-left-color: var(--blue); }
-.pub-box ul { margin: 7px 0 0; padding-left: 1.15em; display: grid; gap: 6px; color: var(--ink-soft); }
-.pub-box a { font-family: var(--mono); font-size: 0.74rem; }
+.team-card.domestic .synergy-box { background: #FAF5EB; border-left-color: var(--amber); }
+.pub-box ul { margin: 7px 0 0; padding-left: 1.15em; display: grid; gap: 6px; color: var(--ink-soft); line-height: 1.54; }
+.pub-box a { font-family: var(--mono); font-size: 0.73rem; }
 
 @media (max-width: 820px) {
   .team-body { grid-template-columns: 1fr; }
@@ -111,15 +121,15 @@
 
 <header class="page-head">
   <div class="wrap">
-    <span class="label">Prospective International Collaborators · 8 Research Teams · 16 Core Scholars</span>
-    <h1>潜在国际合作团队与代表性成果档案<span class="en">Prospective collaborator profiles, verified institutional portraits, key publications & collaboration entry points for Science / PNAS</span></h1>
+    <span class="kicker">拟邀国际合作团队与国内研究脉络 · Science v37</span>
+    <h1>潜在国际合作团队档案与中国有蹄类迁移研究脉络<span class="en">Prospective international collaborator profiles, verified institutional portraits, key publications, and Chinese ungulate conservation context</span></h1>
     <p class="lede">
-      为进一步完善本研究（拟投稿期刊：<i>Science</i> / <i>PNAS</i>）的跨洲实证厚度、轨迹数据覆盖与国际保护政策讨论，我们梳理了 <b>第一梯队（3 支核心领衔团队）</b> 与 <b>第二梯队（5 支区域与专题补强团队）</b> 共 16 位相关领域学者。所有人物肖像均采自大学/研究所官方主页或公开学术档案，代表性论文与 DOI 均经 Crossref 核实。
+      为充实本研究（拟投稿 <i>Science</i> / <i>PNAS</i>）的跨洲实证覆盖、多国保护地底图对接（含亚洲与非洲 WDPA 代表性不足国家）及跨境治理深度，本页梳理了 <b>8 支拟邀国际核心研究团队（16 位科学家）</b>，并单列<b>国内有蹄类迁移保护指导与经典实证脉络</b>以清晰区分角色定位。全部人物肖像采自机构公开主页，代表论著均经核验。
     </p>
     <div class="meta">
-      <span class="chip green">第一梯队：3 支优先邀约团队</span>
-      <span class="chip blue">第二梯队：5 支专题与区域补强团队</span>
-      <span class="chip amber">16 位核心学者真实官方肖像与代表作 DOI</span>
+      <span class="chip green">第一梯队：3 支优先拟邀团队</span>
+      <span class="chip blue">第二梯队：5 支区域与专题补强团队</span>
+      <span class="chip amber">国内学术指导与青藏/荒漠研究脉络</span>
     </div>
   </div>
 </header>
@@ -128,7 +138,7 @@
   <div class="wrap">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;">
       <div class="tabs" id="team-filter-tabs">
-        <button class="tab-btn active" data-f="all" type="button">全部 8 支团队（16 位学者）</button>
+        <button class="tab-btn active" data-f="all" type="button">全部 8 支拟邀国际团队（16 位学者）</button>
         <button class="tab-btn" data-f="tier1" type="button">第一梯队 · 核心优先（3 支）</button>
         <button class="tab-btn" data-f="tier2" type="button">第二梯队 · 专题补强（5 支）</button>
         <button class="tab-btn" data-f="policy" type="button">跨境与围栏治理</button>
@@ -141,283 +151,202 @@
   </div>
 </section>
 
+<!-- Domestic Academic Guidance & Chinese Ungulate Conservation Context -->
+<section class="band" id="domestic-context">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">国内指导与青藏—荒漠实证脉络</span>
+      <h2>中国陆生有蹄类迁徙与屏障效应代表性研究脉络<span class="en">Academic mentorship and foundational field research on Tibetan Plateau and arid-Asia ungulate barriers</span></h2>
+      <p class="lead">本板块如实记录本研究在青藏高原与亚洲干旱区屏障生态方面的学术指导渊源与一手文献脉络（不与上列拟邀国际合作团队混同）。</p>
+    </div>
+
+    <article class="team-card domestic">
+      <div class="team-head">
+        <div>
+          <span class="chip amber">学术指导渊源与青藏/中国代表实证</span>
+          <h3 style="margin-top:6px;font-size:1.18rem;">中国科学院动物研究所 / 南京大学 青藏高原有蹄类保护生态研究脉络<span class="en">Foundational Chinese field evidence on grassland fencing, Qinghai–Tibet Railway passages &amp; plateau ungulates</span></h3>
+        </div>
+      </div>
+
+      <div class="team-members">
+        <div class="person-card">
+          <div class="avatar-wrap">
+            <img src="assets/scholars/jiang_zhigang.jpg" alt="蒋志刚研究员官方肖像">
+          </div>
+          <div class="person-info">
+            <h4>蒋志刚（Zhigang Jiang）</h4>
+            <div class="role">研究员 / 博士生导师（作者硕士与博士阶段导师）</div>
+            <div class="affil">中国科学院动物研究所 · 中华人民共和国濒危物种科学委员会原常务副主任</div>
+          </div>
+        </div>
+
+        <div class="person-card">
+          <div class="avatar-wrap">
+            <img src="assets/scholars/li_zhongqiu.jpg" alt="李忠秋教授官方肖像">
+          </div>
+          <div class="person-info">
+            <h4>李忠秋（Zhongqiu Li）</h4>
+            <div class="role">教授 / 博士生导师（动物行为与保护生态学）</div>
+            <div class="affil">南京大学生命科学学院</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-body">
+        <div class="pub-box">
+          <span class="label">本文引用的中国及亚洲一手文献脉络（已核验）</span>
+          <ul>
+            <li>You, Z., Jiang, Z., Li, C. &amp; Mallon, D. (2013) Impacts of grassland fence on the behavior and habitat area of the critically endangered Przewalski's gazelle (<i class="sci">Procapra przewalskii</i>) around the Qinghai Lake. <i>Chin. Sci. Bull.</i> 58, 2262–2268.</li>
+            <li>Yu, H. et al. (2017) Effects of the Qinghai–Tibet Railway on the landscape genetics of the endangered Przewalski's gazelle (<i class="sci">Procapra przewalskii</i>). <i>Sci. Rep.</i> 7, 17983.</li>
+            <li>Zeng, Z.-G., Skidmore, A. K., Song, Y.-L., Wang, T.-J. &amp; Gong, H.-S. (2008) Seasonal altitudinal movements of golden takin (<i class="sci">Budorcas taxicolor</i>) in the Qinling Mountains of China. <i>J. Wildl. Manage.</i> 72, 611–617.</li>
+            <li>Fu, M., Wang, J., Li, S., Qin, L., Li, J. &amp; Jin, S. (2025) Utilization patterns and optimization suggestions for wildlife passages in Xinjiang nature reserves. <i>Ecol. Evol.</i> 15, e70969.</li>
+          </ul>
+        </div>
+        <div class="synergy-box">
+          <span class="label">与中国及亚洲实证板块的衔接</span>
+          <p style="margin-top:7px;color:var(--ink-soft);line-height:1.64;">
+            中国学者在青海湖普氏原羚（<i class="sci">Procapra przewalskii</i>）草场围栏阻隔、青藏铁路廊道效应、秦岭羚牛（<i class="sci">Budorcas taxicolor</i>）垂直迁移及新疆卡拉麦里 23 处通道实测方面的长期积累，为本稿 <code>Fig. S8</code> 东亚/中亚 78 条一手追踪整合（使个体追踪扩展至四大洲 1,166 条）及中国 1,028 处保护地协调提供了关键生态机制参照。
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
 <div id="portal-footer"></div>
 
 <script src="assets/portal_shell.js"></script>
 <script>
 PortalShell.mountHeader("collaborators", [
-  ["teams", "8 支合作团队档案"],
+  ["teams", "8 支拟邀国际团队"],
+  ["domestic-context", "国内指导与研究脉络"],
   ["contact", "协作联系"]
 ]);
 PortalShell.mountFooter();
 
 const TEAMS = [
   {
-    id: "t1",
-    tier: "tier1",
-    tags: ["tier1", "gps", "policy"],
+    id: "t1", tier: "tier1", tags: ["tier1", "gps", "policy"],
     badge: "第一梯队 · 优先邀约 01",
     name: "怀俄明大学 / USGS / WEST Inc. 全球迁徙核心组",
     en: "Global Initiative on Ungulate Migration (GIUM) & Western US Corridor Leadership",
     members: [
-      {
-        name: "Matthew J. Kauffman",
-        initials: "MK",
-        photo: "assets/scholars/matthew_kauffman.jpg",
-        role: "教授 / USGS 怀俄明合作研究站主任 / GIUM 联合发起人",
-        affil: "University of Wyoming & U.S. Geological Survey",
-        email: "mkauffm1@uwyo.edu",
-        url: "https://www.usgs.gov/staff-profiles/matthew-kauffman"
-      },
-      {
-        name: "Jerod A. Merkle",
-        initials: "JM",
-        photo: "assets/scholars/jerod_merkle.jpg",
-        role: "副教授 / Knobloch 迁徙生态讲席教授",
-        affil: "University of Wyoming (Wyoming Migration Initiative)",
-        email: "jmerkle@uwyo.edu",
-        url: "https://www.uwyo.edu/zoology/people/faculty/jerod-merkle.html"
-      },
-      {
-        name: "Hall Sawyer",
-        initials: "HS",
-        photo: "assets/scholars/hall_sawyer.jpg",
-        role: "首席野生动物生态学家 / 兼职教授",
-        affil: "WEST, Inc. & University of Wyoming",
-        email: "hsawyer@west-inc.com",
-        url: "https://wyocoopunit.org/"
-      }
+      { name: "Matthew J. Kauffman", initials: "MK", photo: "assets/scholars/matthew_kauffman.jpg", role: "教授 / USGS 怀俄明合作研究站主任 / GIUM 联合发起人", affil: "University of Wyoming & U.S. Geological Survey", email: "mkauffm1@uwyo.edu", url: "https://www.usgs.gov/staff-profiles/matthew-kauffman" },
+      { name: "Jerod A. Merkle", initials: "JM", photo: "assets/scholars/jerod_merkle.jpg", role: "副教授 / Knobloch 迁徙生态讲席教授", affil: "University of Wyoming (Wyoming Migration Initiative)", email: "jmerkle@uwyo.edu", url: "https://www.uwyo.edu/zoology/people/faculty/jerod-merkle.html" },
+      { name: "Hall Sawyer", initials: "HS", photo: "assets/scholars/hall_sawyer.jpg", role: "首席野生动物生态学家 / 兼职教授", affil: "WEST, Inc. & University of Wyoming", email: "hsawyer@west-inc.com", url: "https://wyocoopunit.org/" }
     ],
     pubs: [
       { text: "Kauffman et al. (2021) Mapping out a future for ungulate migrations. Science 372, 566–569.", doi: "10.1126/science.abf0998" },
       { text: "Merkle et al. (2016) Large herbivores surf waves of green-up during spring. Proc. R. Soc. B 283, 20160456.", doi: "10.1098/rspb.2016.0456" },
       { text: "Sawyer et al. (2013) A framework for understanding semi-permeable barrier effects on migratory ungulates. J. Appl. Ecol. 50, 68–78.", doi: "10.1111/1365-2664.12013" }
     ],
-    synergy: "长期主导 GIUM 全球迁徙图谱与 USGS 美西追踪计划。其研究基础与本稿第 3–4 部分（美西 23 群/72 对季节对比、黑尾鹿 −4.5 pp 保护缺口及 5,856 条重复路线绕避分析）直接契合，如能共同探讨，将有助于深化美西土地权属与管理政策解读，并提升稿件的实证与区域代表性。"
+    synergy: "长期主导 GIUM 全球迁徙图谱与 USGS 美西追踪计划。其研究基础与本稿美西 23 群/72 对季节对比、黑尾鹿（<i class='sci'>Odocoileus hemionus</i>）−4.5 pp 越冬保护缺口及 5,856 条重复路线绕避分析直接契合，如能共同探讨，将有助于深化美西土地权属与管理政策解读。"
   },
   {
-    id: "t2",
-    tier: "tier1",
-    tags: ["tier1", "gps", "macro"],
+    id: "t2", tier: "tier1", tags: ["tier1", "gps", "macro"],
     badge: "第一梯队 · 优先邀约 02",
     name: "拉德堡德大学 / 森肯贝格 BiK-F 全球移动生态组",
     en: "Global Human Footprint & Cross-Continental Movement Ecology Group",
     members: [
-      {
-        name: "Marlee A. Tucker",
-        initials: "MT",
-        photo: "assets/scholars/marlee_tucker.jpg",
-        role: "助理教授（宏生态学与移动生态学）",
-        affil: "Radboud University, Netherlands",
-        email: "marlee.tucker@ru.nl",
-        url: "https://www.ru.nl/en/people/tucker-m"
-      },
-      {
-        name: "Thomas Mueller",
-        initials: "TM",
-        photo: "assets/scholars/thomas_mueller.jpg",
-        role: "教授 / 移动生态与生物多样性保护研究组负责人",
-        affil: "Senckenberg BiK-F & Goethe University Frankfurt",
-        email: "thomas.mueller@senckenberg.de",
-        url: "https://www.senckenberg.de/"
-      }
+      { name: "Marlee A. Tucker", initials: "MT", photo: "assets/scholars/marlee_tucker.jpg", role: "助理教授（宏生态学与移动生态学）", affil: "Radboud University, Netherlands", email: "marlee.tucker@ru.nl", url: "https://www.ru.nl/en/people/tucker-m" },
+      { name: "Thomas Mueller", initials: "TM", photo: "assets/scholars/thomas_mueller.jpg", role: "教授 / 移动生态与生物多样性保护研究组负责人", affil: "Senckenberg BiK-F & Goethe University Frankfurt", email: "thomas.mueller@senckenberg.de", url: "https://www.senckenberg.de/" }
     ],
     pubs: [
       { text: "Tucker et al. (2018) Moving in the Anthropocene: Global reductions in terrestrial mammalian movements. Science 359, 466–469.", doi: "10.1126/science.aam9712" },
       { text: "Tucker et al. (2023) Behavioral responses of terrestrial mammals to COVID-19 lockdowns. Science 380, 1059–1064.", doi: "10.1126/science.abo6499" },
       { text: "Nandintsetseg et al. (2019) Challenges in the conservation of wide-ranging nomadic species. J. Appl. Ecol. 56, 1916–1926.", doi: "10.1111/1365-2664.13380" }
     ],
-    synergy: "奠定了全球尺度人类足迹与哺乳动物移动关系的比较研究框架（Tucker et al. 2018/2023）。本研究承接其核心科学问题，将焦点从日常个体移动延伸至季节迁徙全周期，并借助 128 群空间测量几何（50 km → 走廊内衰减）与 1,088 条真实沿轨数据回应观测尺度差异，在方法与空间尺度上形成自然衔接与补充。"
+    synergy: "奠定了全球尺度人类足迹与哺乳动物移动关系的比较研究框架（Tucker et al. 2018/2023）。本研究将焦点延伸至季节迁徙全周期，借助 128 群空间测量几何（50 km → 走廊内衰减）与四大洲 1,166 条个体追踪回应观测尺度差异。"
   },
   {
-    id: "t3",
-    tier: "tier1",
-    tags: ["tier1", "policy", "gps"],
+    id: "t3", tier: "tier1", tags: ["tier1", "policy", "gps"],
     badge: "第一梯队 · 优先邀约 03",
     name: "UMass Amherst / UC Berkeley 围栏生态与私地联通组",
     en: "Fence Ecology, Private-Land Winter Ranges & Tibetan Plateau Connectivity",
     members: [
-      {
-        name: "Wenjing Xu（徐文静）",
-        initials: "WX",
-        photo: "assets/scholars/wenjing_xu.jpg",
-        role: "助理教授（转化移动生态学实验室负责人）",
-        affil: "University of Massachusetts Amherst (PhD UC Berkeley)",
-        email: "wenjingxu@umass.edu",
-        url: "https://www.umass.edu/eco/about/directory/wenjing-xu"
-      },
-      {
-        name: "Arthur D. Middleton",
-        initials: "AM",
-        photo: "assets/scholars/arthur_middleton.jpg",
-        role: "副教授 / Goertz 野生动物管理讲席教授",
-        affil: "University of California, Berkeley",
-        email: "amiddleton@berkeley.edu",
-        url: "https://ourenvironment.berkeley.edu/people/arthur-middleton"
-      }
+      { name: "Wenjing Xu（徐文静）", initials: "WX", photo: "assets/scholars/wenjing_xu.jpg", role: "助理教授（转化移动生态学实验室负责人）", affil: "University of Massachusetts Amherst (PhD UC Berkeley)", email: "wenjingxu@umass.edu", url: "https://www.umass.edu/eco/about/directory/wenjing-xu" },
+      { name: "Arthur D. Middleton", initials: "AM", photo: "assets/scholars/arthur_middleton.jpg", role: "副教授 / Goertz 野生动物管理讲席教授", affil: "University of California, Berkeley", email: "amiddleton@berkeley.edu", url: "https://ourenvironment.berkeley.edu/people/arthur-middleton" }
     ],
     pubs: [
       { text: "Xu et al. (2021) Barrier Behaviour Analysis (BaBA) reveals extensive effects of fencing on wide-ranging animals. J. Appl. Ecol. 58, 690–698.", doi: "10.1111/1365-2664.13806" },
       { text: "Xu et al. (2021) The plasticity of ungulate migration in a changing world. Ecology 102, e03293.", doi: "10.1002/ecy.3293" },
       { text: "Middleton et al. (2020) Conserving transboundary wildlife migrations: recent insights from the Greater Yellowstone Ecosystem. Front. Ecol. Environ. 18, 83–91.", doi: "10.1002/fee.2145" }
     ],
-    synergy: "兼具北美西部私人牧场越冬地、全球围栏屏障行为分析（BaBA）以及青藏高原有蹄类生态的跨区域研究优势。既可为本稿美西越冬地私人土地瓶颈提供深度机理支撑，也能助力补充中国青藏高原迁徙有蹄类的实证连结。"
+    synergy: "兼具北美西部私人牧场越冬地、围栏屏障行为分析（BaBA）以及青藏高原有蹄类生态的跨区域研究优势，既可为美西越冬地私人土地瓶颈提供深度机理支撑，也能助力深化亚洲高寒迁徙板块。"
   },
   {
-    id: "t4",
-    tier: "tier2",
-    tags: ["tier2", "policy", "gps"],
+    id: "t4", tier: "tier2", tags: ["tier2", "policy", "gps"],
     badge: "第二梯队 · 欧亚荒漠补强",
     name: "挪威 INN / 维也纳 FIWI 中亚与蒙古荒漠有蹄类研究组",
     en: "Central Asian & Mongolian Steppe-Desert Ungulate Conservation",
     members: [
-      {
-        name: "Petra Kaczensky",
-        initials: "PK",
-        photo: "assets/scholars/petra_kaczensky.jpg",
-        role: "教授（林业与野生动物管理系）/ 维也纳 FIWI 资深研究员",
-        affil: "University of Inland Norway (INN) & Vetmeduni Vienna",
-        email: "petra.kaczensky@inn.no",
-        url: "https://www.inn.no/"
-      }
+      { name: "Petra Kaczensky", initials: "PK", photo: "assets/scholars/petra_kaczensky.jpg", role: "教授（林业与野生动物管理系）/ 维也纳 FIWI 资深研究员", affil: "University of Inland Norway (INN) & Vetmeduni Vienna", email: "petra.kaczensky@inn.no", url: "https://www.inn.no/" }
     ],
     pubs: [
       { text: "Kaczensky et al. (2011) Connectivity of the Asiatic wild ass population in the Mongolian Gobi. Biol. Conserv. 144, 920–929.", doi: "10.1016/j.biocon.2010.12.013" },
       { text: "Kaczensky et al. (2023) Movement ecology and conservation of nomadic Mongolian khulan and Central Asian ungulates.", doi: "10.1111/acv.12826" }
     ],
-    synergy: "长期深耕蒙古戈壁野驴、普氏野马、哈萨克斯坦高鼻羚羊及中蒙跨境铁路围栏障碍研究。合作可显著补强本稿欧亚大陆内陆迁徙板块，核验中亚与东亚跨境围栏阻隔效应与干旱草原迁移响应。"
+    synergy: "长期深耕蒙古戈壁野驴（<i class='sci'>Equus hemionus</i>）、高鼻羚羊（<i class='sci'>Saiga tatarica</i>）及中蒙跨境铁路围栏障碍研究。本稿 Fig. S8 已整合戈壁野驴饮水与轨迹数据，进一步合作可显著补强中亚内陆迁徙与多国保护地验证。"
   },
   {
-    id: "t5",
-    tier: "tier2",
-    tags: ["tier2", "policy"],
+    id: "t5", tier: "tier2", tags: ["tier2", "policy"],
     badge: "第二梯队 · 跨境法政接口",
     name: "挪威 NINA / 蒂尔堡大学 跨境治理与野生动物国际法研究组",
     en: "Transboundary Wildlife Governance, Border Fences & International Law",
     members: [
-      {
-        name: "John D. C. Linnell",
-        initials: "JL",
-        photo: "assets/scholars/john_linnell.jpg",
-        role: "资深首席科学家 / 教授",
-        affil: "Norwegian Institute for Nature Research (NINA) & INN",
-        email: "john.linnell@nina.no",
-        url: "https://www.nina.no/"
-      },
-      {
-        name: "Arie Trouwborst",
-        initials: "AT",
-        photo: "assets/scholars/arie_trouwborst.jpg",
-        role: "自然保护法教授",
-        affil: "Tilburg Law School, Tilburg University",
-        email: "a.trouwborst@tilburguniversity.edu",
-        url: "https://www.tilburguniversity.edu/staff/a-trouwborst"
-      }
+      { name: "John D. C. Linnell", initials: "JL", photo: "assets/scholars/john_linnell.jpg", role: "资深首席科学家 / 教授", affil: "Norwegian Institute for Nature Research (NINA) & INN", email: "john.linnell@nina.no", url: "https://www.nina.no/" },
+      { name: "Arie Trouwborst", initials: "AT", photo: "assets/scholars/arie_trouwborst.jpg", role: "自然保护法教授", affil: "Tilburg Law School, Tilburg University", email: "a.trouwborst@tilburguniversity.edu", url: "https://www.tilburguniversity.edu/staff/a-trouwborst" }
     ],
     pubs: [
       { text: "Linnell et al. (2016) Border security fencing and wildlife: the end of the transboundary paradigm in Eurasia? PLOS Biology 14, e1002483.", doi: "10.1371/journal.pbio.1002483" },
       { text: "Trouwborst et al. (2016) Border fences and their impacts on large carnivores, large herbivores and biodiversity: an international wildlife law perspective. Rev. Eur. Comp. Int. Environ. Law 25, 291–306.", doi: "10.1111/reel.12169" }
     ],
-    synergy: "与本稿“49 系统中 18 套几何跨境、中位保护差 18.3 pp（均衡系统 38.8 pp）与 50 km 边境带集聚 21.1% 陷阱格”的实证发现直接呼应，有助于将空间量化结果与 CMS 公约、伯尔尼公约及 GBF Target 3 的具体国际法律义务相衔接，充实跨境政策讨论。"
+    synergy: "与本稿“49 系统中 18 套几何跨境、中位保护差 18.3 pp（均衡系统 38.8 pp）与 50 km 边境带集聚 21.1% 急性陷阱格”的实证直接呼应，有助于将空间量化结果与 CMS 2024 决议及 KMGBF Target 3 的国际法律义务相衔接。"
   },
   {
-    id: "t6",
-    tier: "tier2",
-    tags: ["tier2", "policy", "gps"],
+    id: "t6", tier: "tier2", tags: ["tier2", "policy", "gps"],
     badge: "第二梯队 · 东非跨境实证",
     name: "格拉斯哥大学 / 莱顿大学 塞伦盖蒂—马赛马拉跨境系统组",
     en: "Serengeti–Mara Transboundary Ecosystem & African Savanna Migrations",
     members: [
-      {
-        name: "J. Grant C. Hopcraft",
-        initials: "GH",
-        photo: "assets/scholars/grant_hopcraft.jpg",
-        role: "教授（生物多样性、同一健康与兽医学学院）",
-        affil: "University of Glasgow",
-        email: "grant.hopcraft@glasgow.ac.uk",
-        url: "https://www.gla.ac.uk/schools/biodiversity/staff/granthopcraft/"
-      },
-      {
-        name: "Michiel P. Veldhuis",
-        initials: "MV",
-        photo: "assets/scholars/michiel_veldhuis.jpg",
-        role: "助理教授（环境科学中心 CML）",
-        affil: "Leiden University",
-        email: "m.p.veldhuis@cml.leidenuniv.nl",
-        url: "https://www.universiteitleiden.nl/en/staffmembers/michiel-veldhuis"
-      }
+      { name: "J. Grant C. Hopcraft", initials: "GH", photo: "assets/scholars/grant_hopcraft.jpg", role: "教授（生物多样性、同一健康与兽医学学院）", affil: "University of Glasgow", email: "grant.hopcraft@glasgow.ac.uk", url: "https://www.gla.ac.uk/schools/biodiversity/staff/granthopcraft/" },
+      { name: "Michiel P. Veldhuis", initials: "MV", photo: "assets/scholars/michiel_veldhuis.jpg", role: "助理教授（环境科学中心 CML）", affil: "Leiden University", email: "m.p.veldhuis@cml.leidenuniv.nl", url: "https://www.universiteitleiden.nl/en/staffmembers/michiel-veldhuis" }
     ],
     pubs: [
       { text: "Veldhuis et al. (2019) Cross-boundary human impacts compromise the Serengeti-Mara ecosystem. Science 363, 1424–1428.", doi: "10.1126/science.aav0564" },
       { text: "Stabach et al. (2022) Increasing anthropogenic disturbance restricts wildebeest movement across East African grazing systems. Front. Ecol. Evol. 10, 846171.", doi: "10.3389/fevo.2022.846171" }
     ],
-    synergy: "本稿将 Mara–Loita（双侧保护 100% vs 26%）列为跨境保护不对称的代表性均衡案例，并在 Movebank 1,088 条实轨中发现非洲+冰岛沿轨改造对应位移缩短 −30.8%。与东非稀树草原追踪团队合作有助于平衡北美样本权重，进一步检验跨洲普适性。"
+    synergy: "本稿将 Mara–Loita（双侧保护 100% vs 26%，差 74 pp）列为跨境保护不对称代表案例，并在跨洲追踪中发现非洲+冰岛沿轨位移压缩达 −30.8%/SD。合作有助于强化非洲大草原样本与跨洲普适性。"
   },
   {
-    id: "t7",
-    tier: "tier2",
-    tags: ["tier2", "macro"],
+    id: "t7", tier: "tier2", tags: ["tier2", "macro"],
     badge: "第二梯队 · 宏演化与社会学习",
     name: "普林斯顿大学 / 弗吉尼亚理工 有蹄类宏演化与行为机制组",
     en: "Macroevolutionary Origins & Social Learning of Ungulate Migration",
     members: [
-      {
-        name: "Joel O. Abraham",
-        initials: "JA",
-        photo: "assets/scholars/joel_abraham.jpg",
-        role: "博士后研究员（Staver Savanna Ecology Lab）",
-        affil: "Princeton University",
-        email: "joel.abraham@princeton.edu",
-        url: "https://eeb.princeton.edu/people/joel-abraham"
-      },
-      {
-        name: "Brett R. Jesmer",
-        initials: "BJ",
-        photo: "assets/scholars/brett_jesmer.jpg",
-        role: "助理教授（鱼类与野生动物保护系）",
-        affil: "Virginia Tech",
-        email: "jesmer@vt.edu",
-        url: "https://fishwild.vt.edu/faculty/jesmer.html"
-      }
+      { name: "Joel O. Abraham", initials: "JA", photo: "assets/scholars/joel_abraham.jpg", role: "博士后研究员（Staver Savanna Ecology Lab）", affil: "Princeton University", email: "joel.abraham@princeton.edu", url: "https://eeb.princeton.edu/people/joel-abraham" },
+      { name: "Brett R. Jesmer", initials: "BJ", photo: "assets/scholars/brett_jesmer.jpg", role: "助理教授（鱼类与野生动物保护系）", affil: "Virginia Tech", email: "jesmer@vt.edu", url: "https://fishwild.vt.edu/faculty/jesmer.html" }
     ],
     pubs: [
       { text: "Abraham et al. (2022) Evolutionary causes and consequences of ungulate migration. Nature Ecology & Evolution 6, 998–1006.", doi: "10.1038/s41559-022-01749-4" },
       { text: "Jesmer et al. (2018) Is ungulate migration culturally transmitted? Evidence of social learning from translocated animals. Science 361, 1023–1025.", doi: "10.1126/science.aat0985" }
     ],
-    synergy: "本稿模块 1（203 种系统发育比较与 50 棵树路径模型 M7）直接承接并拓展了 Abraham et al. (2022) 的宏演化框架，并结合 Jesmer et al. (2018) 的社会学习机制讨论迁徙丧失后的恢复难题。邀其审阅或合作有助于使进化与行为论证更加扎实稳健。"
+    synergy: "本稿模块 1（203 种系统发育比较与 50 棵树路径模型 M7）直接承接并拓展了 Abraham et al. (2022) 的宏演化框架，并结合 Jesmer et al. (2018) 的社会学习文化传承机制讨论迁徙丧失后的恢复难题。"
   },
   {
-    id: "t8",
-    tier: "tier2",
-    tags: ["tier2", "macro", "gps"],
+    id: "t8", tier: "tier2", tags: ["tier2", "macro", "gps"],
     badge: "第二梯队 · 气候极端与遥感追踪",
     name: "华盛顿大学 / 史密森 NZCBI 气候响应与全球追踪组",
     en: "Climate Extremes, Movement Ecology & Earth-Observation Tracking",
     members: [
-      {
-        name: "Briana Abrahms",
-        initials: "BA",
-        photo: "assets/scholars/briana_abrahms.jpg",
-        role: "副教授 / Boersma 自然史与保护讲席教授",
-        affil: "University of Washington (Center for Ecosystem Sentinels)",
-        email: "abrahms@uw.edu",
-        url: "https://www.biology.washington.edu/people/profile/briana-abrahms"
-      },
-      {
-        name: "Jared A. Stabach",
-        initials: "JS",
-        photo: "assets/scholars/jared_stabach.jpg",
-        role: "资深生态学家 / Movement of Life 陆生项目负责人",
-        affil: "Smithsonian's National Zoo & Conservation Biology Institute",
-        email: "stabachj@si.edu",
-        url: "https://nationalzoo.si.edu/conservation/jared-stabach"
-      }
+      { name: "Briana Abrahms", initials: "BA", photo: "assets/scholars/briana_abrahms.jpg", role: "副教授 / Boersma 自然史与保护讲席教授", affil: "University of Washington (Center for Ecosystem Sentinels)", email: "abrahms@uw.edu", url: "https://www.biology.washington.edu/people/profile/briana-abrahms" },
+      { name: "Jared A. Stabach", initials: "JS", photo: "assets/scholars/jared_stabach.jpg", role: "资深生态学家 / Movement of Life 陆生项目负责人", affil: "Smithsonian's National Zoo & Conservation Biology Institute", email: "stabachj@si.edu", url: "https://nationalzoo.si.edu/conservation/jared-stabach" }
     ],
     pubs: [
       { text: "Abrahms et al. (2021) Emerging perspectives on resource tracking and animal movement ecology. Trends Ecol. Evol. 36, 308–320.", doi: "10.1016/j.tree.2020.10.018" },
       { text: "Abrahms et al. (2023) Climate change as a global amplifier of human–wildlife conflict. Nature Climate Change 13, 224–234.", doi: "10.1038/s41558-023-01608-5" }
     ],
-    synergy: "与本稿模块 5（ISIMIP3b 四类极端气候涌现、71 群双重挤压保护缺口与 SSP1-2.6 减排红利）及全球遥感追踪数据共享（Movement of Life / MoveBON）高度互补，有助于进一步强化“极端气候 × 人兽冲突 × 迁徙瓶颈”的综合机制。"
+    synergy: "与本稿模块 5（ISIMIP3b 1985–2014 基线四类极端气候涌现、71 群双重挤压保护缺口与 SSP1-2.6 减排红利）及全球遥感追踪共享高度互补，有助于深化“极端气候 × 人兽冲突 × 迁徙瓶颈”的综合机制。"
   }
 ];
 
@@ -431,7 +360,7 @@ function renderTeams(filter) {
       <div class="team-head">
         <div>
           <span class="chip ${t.tier === 'tier1' ? 'green' : 'blue'}">${t.badge}</span>
-          <h3 style="margin-top:6px;font-size:1.2rem;">${t.name}<span class="en">${t.en}</span></h3>
+          <h3 style="margin-top:6px;font-size:1.18rem;">${t.name}<span class="en">${t.en}</span></h3>
         </div>
       </div>
 
@@ -456,13 +385,13 @@ function renderTeams(filter) {
 
       <div class="team-body">
         <div class="pub-box">
-          <span class="label">Representative Publications · Crossref 核实代表作</span>
+          <span class="label">代表论著 · Crossref 核实</span>
           <ul>
             ${t.pubs.map(p => `<li>${p.text} <a href="https://doi.org/${p.doi}" target="_blank" rel="noopener">DOI:${p.doi} ↗</a></li>`).join("")}
           </ul>
         </div>
         <div class="synergy-box">
-          <span class="label">Collaboration Fit · 与本研究的协同切入点</span>
+          <span class="label">与本研究的协同切入点</span>
           <p style="margin-top:7px;color:var(--ink-soft);line-height:1.62;">${t.synergy}</p>
         </div>
       </div>

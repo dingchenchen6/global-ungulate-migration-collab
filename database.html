@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>数据核查目录 · 全球有蹄类迁徙保护研究（在研工作稿 v34）</title>
-<meta name="description" content="274 个全球迁徙有蹄类畜群、18 套跨境迁徙系统及 36 篇精选文献 DOI 逐条核查检索目录。">
+<title>数据核查目录与方法审计 · 全球有蹄类迁徙保护研究（Science v37）</title>
+<meta name="description" content="274 个全球迁徙有蹄类畜群、18 套跨境迁徙系统、36 篇去重核验文献 DOI 实时检索目录及 Table S4 贝叶斯敏感性审计矩阵。">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#22544A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2322544A'/%3E%3Cpath d='M6 21c5-2 7-10 11-10s5 5 9 2' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1B4D42">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B4D42'/%3E%3Cpath d='M6 21c5-2 7-10 11-10s5 5 9 2' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/portal.css">
 <style>
 .filter-bar {
@@ -19,19 +19,19 @@
 }
 .filter-bar input, .filter-bar select {
   font: inherit;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   padding: 7px 11px;
   border-radius: 7px;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--rule-strong);
   background: var(--surface);
   color: var(--ink);
 }
 .filter-bar input { flex: 1 1 240px; min-width: 180px; }
 .panel-box { display: none; }
 .panel-box.active { display: block; }
-table.data-tbl { font-size: 0.81rem; min-width: 0; width: 100%; }
-table.data-tbl th, table.data-tbl td { padding: 7px 7px; }
-table.data-tbl td:nth-child(2) { max-width: 245px; }
+table.data-tbl { font-size: 0.81rem; min-width: 680px; width: 100%; }
+table.data-tbl th, table.data-tbl td { padding: 8px 8px; }
+table.data-tbl td:nth-child(2) { max-width: 260px; }
 </style>
 </head>
 <body>
@@ -39,15 +39,16 @@ table.data-tbl td:nth-child(2) { max-width: 245px; }
 
 <header class="page-head">
   <div class="wrap">
-    <span class="label">Evidence Checklist & Provenance Directory · Locked v34</span>
-    <h1>迁徙畜群、跨境系统与精选文献核查目录<span class="en">Searchable verification checklists for 274 migratory herds, 18 transboundary systems & 36 curated literature DOIs</span></h1>
+    <span class="kicker">证据核查目录与统计敏感性审计 · Locked v37</span>
+    <h1>274 迁徙畜群、18 跨境系统、36 文献 DOI 与 Table S4 敏感性审计<span class="en">Searchable verification checklists for 274 migratory herds, 18 transboundary systems, 36 curated DOIs, and Bayesian sensitivity diagnostics</span></h1>
     <p class="lede">
-      参照“河南省陆生脊椎动物编目协作”的逐条核查表范式，提供三大核心实证名录的实时检索、按区域/风险过滤与 CSV 导出，便于合作专家按物种或地区逐条核对坐标、距离定义、保护覆盖与原始文献 DOI。
+      提供全研究核心实证名录的实时检索、按大区与暴露象限筛选、CSV 导出以及 <code>Table S4</code> 贝叶斯敏感性全矩阵透明核验，便于合作专家逐条核对物种拉丁学名、单程距离、300 m 人类改造度、保护覆盖率与原始文献 DOI。
     </p>
     <div class="meta">
-      <span class="chip green num">274 个审计畜群（31 种）</span>
-      <span class="chip blue num">18 套几何跨境系统</span>
+      <span class="chip green num">274 个审计畜群（31 种 · 7 大区）</span>
+      <span class="chip blue num">18 套几何跨境系统（9 套均衡）</span>
       <span class="chip amber num">36 篇去重核验文献（≥104 km 去重）</span>
+      <span class="chip red num">Table S4 · 16 项贝叶斯稳健性检验</span>
     </div>
   </div>
 </header>
@@ -59,6 +60,7 @@ table.data-tbl td:nth-child(2) { max-width: 245px; }
         <button class="tab-btn active" data-pane="herds" type="button">全球 274 迁徙畜群核查表</button>
         <button class="tab-btn" data-pane="transboundary" type="button">18 套跨境系统保护表</button>
         <button class="tab-btn" data-pane="lit36" type="button">36 篇精选文献 DOI 溯源表</button>
+        <button class="tab-btn" data-pane="sensitivity" type="button">Table S4 敏感性与数据审计</button>
       </div>
       <button class="btn sm ghost" id="export-csv-btn" type="button">导出当前筛选表（CSV）</button>
     </div>
@@ -66,11 +68,11 @@ table.data-tbl td:nth-child(2) { max-width: 245px; }
     <!-- PANE 1: 274 HERDS -->
     <div class="panel-box active" id="pane-herds">
       <div class="filter-bar">
-        <input type="search" id="h-search" placeholder="检索物种名、拉丁名、畜群名或区域（如 Cervus、Serengeti、China、Wyoming）...">
+        <input type="search" id="h-search" placeholder="检索物种名、拉丁学名、畜群名或区域（如 Cervus、Serengeti、China、Wyoming）...">
         <select id="h-region"><option value="">全部 7 大区</option></select>
         <select id="h-risk">
           <option value="">全部暴露分组</option>
-          <option value="q1">双重挤压 71 群（高改造+高气候）</option>
+          <option value="q1">双重挤压 71 群（高改造 + 高气候）</option>
           <option value="low_pa">保护覆盖 &lt; 15%</option>
           <option value="long">长距离迁徙 (≥ 100 km)</option>
         </select>
@@ -78,23 +80,23 @@ table.data-tbl td:nth-child(2) { max-width: 245px; }
           <option value="dist_desc">按单程距离降序</option>
           <option value="ghm_desc">按 50 km gHM 降序</option>
           <option value="nov_desc">按 SSP5-8.5 气候新颖性降序</option>
-          <option value="pa_asc">按保护覆盖升序（最缺保护在前）</option>
+          <option value="pa_asc">按保护覆盖升序（低保护在前）</option>
         </select>
       </div>
-      <p class="label" id="h-count" style="margin-bottom:8px;">显示 274 / 274 条记录</p>
+      <p class="label" id="h-count" style="margin-bottom:8px;">显示 274 / 274 个迁徙畜群</p>
       <div class="tbl-wrap" style="max-height:560px;overflow-y:auto;">
         <table class="data-tbl">
           <thead>
             <tr>
               <th>#</th>
               <th>畜群名称 / 地点</th>
-              <th>物种拉丁名</th>
+              <th>物种拉丁学名</th>
               <th>大区</th>
               <th>数据来源</th>
-              <th style="text-align:right;">单程距离 (km)</th>
-              <th style="text-align:right;">50 km gHM</th>
-              <th style="text-align:right;">保护覆盖 (%)</th>
-              <th style="text-align:right;">SSP5-8.5 新颖性</th>
+              <th class="num">单程距离 (km)</th>
+              <th class="num">50 km gHM</th>
+              <th class="num">保护覆盖 (%)</th>
+              <th class="num" style="white-space:nowrap;">SSP5-8.5 新颖性</th>
             </tr>
           </thead>
           <tbody id="h-tbody"></tbody>
@@ -105,13 +107,13 @@ table.data-tbl td:nth-child(2) { max-width: 245px; }
     <!-- PANE 2: 18 TRANSBOUNDARY -->
     <div class="panel-box" id="pane-transboundary">
       <div class="filter-bar">
-        <input type="search" id="tb-search" placeholder="检索跨境系统名、物种或国家代码（如 Mara、Versoix、Saiga）...">
+        <input type="search" id="tb-search" placeholder="检索跨境系统名、物种或国家（如 Mara、Versoix、Saiga）...">
         <select id="tb-bal">
-          <option value="">全部 18 套几何跨境系统（≥1%）</option>
+          <option value="">全部 18 套几何跨境系统（≥1% 阈值）</option>
           <option value="bal">仅双侧 ≥5% 面积均衡系统（9 套）</option>
         </select>
       </div>
-      <p class="label" id="tb-count" style="margin-bottom:8px;">显示 18 条记录</p>
+      <p class="label" id="tb-count" style="margin-bottom:8px;">显示 18 套跨境系统</p>
       <div class="tbl-wrap">
         <table class="data-tbl">
           <thead>
@@ -120,9 +122,9 @@ table.data-tbl td:nth-child(2) { max-width: 245px; }
               <th>迁徙系统</th>
               <th>双侧国家与面积占比</th>
               <th>均衡类别</th>
-              <th style="text-align:right;">低保护侧 (%)</th>
-              <th style="text-align:right;">高保护侧 (%)</th>
-              <th style="text-align:right;">双侧保护差 (pp)</th>
+              <th class="num">低保护侧 (%)</th>
+              <th class="num">高保护侧 (%)</th>
+              <th class="num">双侧保护差 (pp)</th>
             </tr>
           </thead>
           <tbody id="tb-tbody"></tbody>
@@ -136,16 +138,16 @@ table.data-tbl td:nth-child(2) { max-width: 245px; }
         <input type="search" id="l-search" placeholder="检索文献编号、物种、国家、作者或 DOI（如 GOLD_001、Japan、Cervus）...">
         <select id="l-region"><option value="">全部大区</option></select>
       </div>
-      <p class="label" id="l-count" style="margin-bottom:8px;">显示 36 条核验文献记录</p>
+      <p class="label" id="l-count" style="margin-bottom:8px;">显示 36 篇核验文献记录</p>
       <div class="tbl-wrap" style="max-height:560px;overflow-y:auto;">
         <table class="data-tbl">
           <thead>
             <tr>
               <th>编号</th>
               <th>畜群 / 地点</th>
-              <th>物种拉丁名</th>
+              <th>物种拉丁学名</th>
               <th>国家 / 大区</th>
-              <th style="text-align:right;">距离 (km)</th>
+              <th class="num">距离 (km)</th>
               <th>质量</th>
               <th>一手文献引用</th>
               <th>核验 DOI</th>
@@ -153,6 +155,45 @@ table.data-tbl td:nth-child(2) { max-width: 245px; }
           </thead>
           <tbody id="l-tbody"></tbody>
         </table>
+      </div>
+    </div>
+
+    <!-- PANE 4: TABLE S4 BAYESIAN SENSITIVITY MATRIX & DATA PROVENANCE AUDIT -->
+    <div class="panel-box" id="pane-sensitivity">
+      <p class="label" style="margin-bottom:10px;">直接锁定自 <code>04_Data_S1_Tables_S1-S19_Science_v37_20261217.xlsx</code>（<code>Table_S4_brms_Models</code>，4 链系统发育—空间高斯过程贝叶斯模型，0 发散）</p>
+      <div class="tbl-wrap">
+        <table class="data-tbl">
+          <thead>
+            <tr>
+              <th>模型 / 检验设定</th>
+              <th>人类改造指标</th>
+              <th class="num">畜群数 (n)</th>
+              <th class="num">物种数</th>
+              <th class="num">种内效应 (%/SD)</th>
+              <th class="num">95% CrI 区间</th>
+              <th class="num">后验负概率 Pr(β &lt; 0)</th>
+            </tr>
+          </thead>
+          <tbody id="s4-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="grid-3" style="margin-top:18px;">
+        <div class="audit-card green">
+          <span class="chip green">ISIMIP3b 曲线复算审计</span>
+          <h3>4 灾种 × 3 SSP 逐格核验零误差</h3>
+          <p>经独立复算 5 套 GCM（GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL）的 1985–2014 历史基线与 2030–2085 序列，全部 12 组 2050/2085 均值与主表偏差均为 <code class="num">max|diff| = 0.000000</code>。</p>
+        </div>
+        <div class="audit-card amber">
+          <span class="chip amber">四大洲东亚/中亚追踪补齐</span>
+          <h3>1,088 → 1,166 条个体追踪验证</h3>
+          <p>在 1,088 条 Movebank CC0 真实追踪（三大洲 18 群）基础上增补 78 条中国秦岭羚牛（<i class="sci">Budorcas taxicolor</i>）与蒙古戈壁野驴（<i class="sci">Equus hemionus</i>）一手追踪（1,166 条、19 群），1 km 沿轨斜率保持 <b>−21.1%/SD</b>，折线 <b>−24.1%/SD</b>。</p>
+        </div>
+        <div class="audit-card warn">
+          <span class="chip red">保护地覆盖底图边界</span>
+          <h3>已补全中国 1,028 处 · 待补多国 WDPA 缺口</h3>
+          <p>当前协调底图已合并 WDPA 2026 与中国 1,028 处保护区，但依据 Li et al. (2025, <i>Nature Communications</i>) 等评估，印度、缅甸、俄罗斯、伊朗及部分中亚国家仍存在 WDPA 漏报与 OECM 缺失，已列为合作扩充优先项。</p>
+        </div>
       </div>
     </div>
   </div>
@@ -164,7 +205,7 @@ table.data-tbl td:nth-child(2) { max-width: 245px; }
 <script src="assets/portal_shell.js"></script>
 <script>
 PortalShell.mountHeader("database", [
-  ["checklists", "核查表检索"],
+  ["checklists", "核查目录与审计表"],
   ["contact", "协作联系"]
 ]);
 PortalShell.mountFooter();
@@ -173,7 +214,25 @@ const D = window.PORTAL_DATA;
 let activePane = "herds";
 let currentRows = [];
 
-// Populate region dropdowns using real keys (reg for herds, region for lit_36)
+const TABLE_S4 = [
+  { model: "主模型：全球全样本（基准 2022 gHM v3）", metric: "hm22_aa (50 km)", n: 274, sp: 31, pct: -19.2, lo: -28.0, hi: -9.6, pr: 0.9999 },
+  { model: "时间匹配检验：按各群观测年代匹配 1990–2022 gHM", metric: "hm_time_matched", n: 274, sp: 31, pct: -19.5, lo: -28.6, hi: -9.2, pr: 0.9998 },
+  { model: "替代指数检验：2021 Human Footprint (HFP21)", metric: "mat_hfp21_mean", n: 274, sp: 31, pct: -20.9, lo: -30.2, hi: -10.7, pr: 0.9998 },
+  { model: "现代追踪子集：观测年份 ≥ 2000", metric: "hm22_aa (50 km)", n: 259, sp: 28, pct: -19.9, lo: -28.6, hi: -9.9, pr: 0.9996 },
+  { model: "一手追踪子集：剔除二级文献汇编", metric: "hm22_aa (50 km)", n: 254, sp: 28, pct: -19.4, lo: -28.7, hi: -9.0, pr: 0.9998 },
+  { model: "剔除中点估算样本（No Midpoint）", metric: "hm22_aa (50 km)", n: 272, sp: 31, pct: -20.0, lo: -28.8, hi: -10.2, pr: 1.0000 },
+  { model: "增补 Schaller 藏羚历史观测（n = 276）", metric: "hm22_aa (50 km)", n: 276, sp: 31, pct: -19.0, lo: -27.8, hi: -9.4, pr: 0.9999 },
+  { model: "剔除北美黑尾鹿（Odocoileus hemionus）", metric: "hm22_aa (50 km)", n: 162, sp: 30, pct: -16.9, lo: -31.0, hi: -0.1, pr: 0.9754 },
+  { model: "北美外全球 63 群（欧亚、非洲、南美）", metric: "hm22_aa (50 km)", n: 63, sp: 23, pct: -35.2, lo: -52.4, hi: -11.8, pr: 0.9970 },
+  { model: "剔除 USGS 美西子集（Non-USGS）", metric: "hm22_aa (50 km)", n: 98, sp: 31, pct: -20.2, lo: -37.9, hi: 3.0, pr: 0.9605 },
+  { model: "物种随机斜率模型（Hierarchical Random Slope）", metric: "hm22_aa (50 km)", n: 274, sp: 31, pct: -18.7, lo: -30.9, hi: -4.3, pr: 0.9905 },
+  { model: "剔除 Movebank（仅 GIUM + USGS）", metric: "hm22_aa (50 km)", n: 222, sp: 23, pct: -20.0, lo: -29.1, hi: -9.9, pr: 0.9998 },
+  { model: "测量几何 M1：128 群精确匹配 50 km 缓冲", metric: "hm22_aa (50 km)", n: 128, sp: 22, pct: -18.4, lo: -30.7, hi: -4.1, pr: 0.9938 },
+  { model: "测量几何 M5：128 群 10 km 比例包络", metric: "env10_ghm22_mean", n: 128, sp: 22, pct: -10.4, lo: -23.0, hi: 4.2, pr: 0.9210 },
+  { model: "测量几何 M2：128 群幸存走廊内部均值", metric: "corr_ghm22_mean", n: 128, sp: 22, pct: -6.0, lo: -18.8, hi: 8.3, pr: 0.8015 },
+  { model: "测量几何 M4：128 群走廊内部道路交通层", metric: "corr_ghm22_ti", n: 128, sp: 22, pct: -6.0, lo: -17.8, hi: 7.4, pr: 0.8225 }
+];
+
 [...new Set(D.herds_274.map(x => x.reg).filter(Boolean))].sort().forEach(rg => {
   document.getElementById("h-region").insertAdjacentHTML("beforeend", `<option value="${rg}">${rg}</option>`);
 });
@@ -213,9 +272,9 @@ function renderHerds() {
     return `<tr>
       <td class="num">${i + 1}</td>
       <td><b>${h.herd}</b>${isQ1 ? ' <span class="chip red" style="font-size:0.68rem;padding:1px 6px;">双重挤压</span>' : ''}</td>
-      <td class="sci">${h.sp}</td>
+      <td><i class="sci">${h.sp}</i></td>
       <td>${h.reg}</td>
-      <td><span class="chip" style="font-size:0.72rem;">${h.src || "Audited"}</span></td>
+      <td><span class="chip" style="font-size:0.71rem;">${h.src || "Audited"}</span></td>
       <td class="num">${Number(h.dist || 0).toFixed(1)}</td>
       <td class="num">${Number(h.hm || 0).toFixed(3)}</td>
       <td class="num" style="color:${(h.pa || 0) < 15 ? 'var(--red)' : 'inherit'};font-weight:${(h.pa || 0) < 15 ? 700 : 400};">${Number(h.pa || 0).toFixed(1)}%</td>
@@ -261,14 +320,29 @@ function renderLit() {
     return `<tr>
       <td class="num">${r.id}</td>
       <td><b>${r.herd}</b></td>
-      <td class="sci">${r.species}</td>
+      <td><i class="sci">${r.species}</i></td>
       <td>${r.country} · ${r.region}</td>
       <td class="num">${Number(r.dist_km || 0).toFixed(1)}</td>
       <td><span class="chip ${r.grade === 'A' ? 'green' : 'blue'}">${r.grade}</span></td>
-      <td style="font-size:0.81rem;">${r.citation}</td>
+      <td style="font-size:0.8rem;">${r.citation}</td>
       <td>${doiHtml}</td>
     </tr>`;
   }).join("");
+}
+
+function renderS4() {
+  currentRows = TABLE_S4;
+  document.getElementById("s4-tbody").innerHTML = TABLE_S4.map((r, i) => `
+    <tr${i === 0 ? ' style="background:#F2F8F5;font-weight:600;"' : ''}>
+      <td>${r.model}</td>
+      <td><code>${r.metric}</code></td>
+      <td class="num">${r.n}</td>
+      <td class="num">${r.sp}</td>
+      <td class="num" style="color:${r.pct < -15 ? 'var(--red)' : 'var(--ink)'};font-weight:700;">${r.pct.toFixed(1)}%</td>
+      <td class="num">[${r.lo.toFixed(1)}%, ${r.hi.toFixed(1)}%]</td>
+      <td class="num">${r.pr.toFixed(4)}</td>
+    </tr>
+  `).join("");
 }
 
 document.querySelectorAll("#db-tabs .tab-btn").forEach(btn => {
@@ -279,7 +353,8 @@ document.querySelectorAll("#db-tabs .tab-btn").forEach(btn => {
     document.querySelectorAll(".panel-box").forEach(p => p.classList.toggle("active", p.id === `pane-${activePane}`));
     if (activePane === "herds") renderHerds();
     else if (activePane === "transboundary") renderTb();
-    else renderLit();
+    else if (activePane === "lit36") renderLit();
+    else renderS4();
   });
 });
 
@@ -294,7 +369,7 @@ document.getElementById("export-csv-btn").addEventListener("click", () => {
   const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `ungulate_migration_${activePane}_v34.csv`;
+  a.download = `ungulate_migration_${activePane}_v37.csv`;
   a.click();
 });
 

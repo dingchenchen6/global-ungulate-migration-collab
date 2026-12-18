@@ -426,7 +426,7 @@
       "pct": -6.2,
       "lo": -17.1,
       "hi": 6.1,
-      "note": "合并 Movebank 1 km 实轨复核"
+      "note": "合并 Movebank 1 km 追踪复核"
     }
   ],
   "herds_274": [
@@ -12586,7 +12586,7 @@
   "seasonal_3zone": {
     "movebank": [
       {
-        "label": "全部温带/高纬全年实轨",
+        "label": "全部温带/高纬全年追踪",
         "latin": "3 species · North America & Europe/Iceland",
         "n_txt": "n = 231 条",
         "hm_s": 0.0071,

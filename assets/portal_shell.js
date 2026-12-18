@@ -1,59 +1,60 @@
-/* Unified Header, Subnav, Lightbox & Footer Shell for Global Ungulate Migration Portal */
-window.PortalShell = (function () {
-  const PAGES = [
-    { id: "home", href: "index.html", label: "研究总览" },
-    { id: "interactive", href: "interactive.html", label: "GPS与交互地图" },
-    { id: "manuscript", href: "manuscript.html", label: "在线共享文稿" },
-    { id: "collaborators", href: "collaborators.html", label: "国际合作团队" },
-    { id: "database", href: "database.html", label: "数据核查目录" }
+/* ==========================================================================
+   Global Ungulate Migration Conservation Research Portal — Unified Shell
+   Synchronized to Science Working Manuscript v37 (2026-12-18) & Slide Deck v40
+   ========================================================================== */
+(function () {
+  const NAV_ITEMS = [
+    { key: "home", href: "index.html", zh: "研究总览" },
+    { key: "interactive", href: "interactive.html", zh: "GPS与交互地图" },
+    { key: "manuscript", href: "manuscript.html", zh: "在线共享文稿" },
+    { key: "collaborators", href: "collaborators.html", zh: "合作团队" },
+    { key: "database", href: "database.html", zh: "数据核查目录" }
   ];
 
-  const EMAIL = "chenchen.ding@pku.edu.cn";
-  const WPS_URL = "https://www.kdocs.cn/l/ce1nY5TzIn7p";
-  const VERSION = "v34（2026-12-16）";
-
-  const BRAND_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M3 17c4-2 6-8 10-8s5 4 8 2"/><circle cx="5" cy="16" r="1.6" fill="currentColor"/><circle cx="13" cy="9" r="1.6" fill="currentColor"/><circle cx="20" cy="11" r="1.6" fill="currentColor"/>
-  </svg>`;
-
-  function mountHeader(activeId, subnavItems) {
+  function mountHeader(activeKey, subLinks) {
     const host = document.getElementById("portal-header");
     if (!host) return;
-    const navHtml = PAGES.map(p =>
-      `<a href="${p.href}"${p.id === activeId ? ' aria-current="page"' : ""}>${p.label}</a>`
+    const navHtml = NAV_ITEMS.map(item =>
+      `<a href="${item.href}" class="${item.key === activeKey ? "active" : ""}"${item.key === activeKey ? ' aria-current="page"' : ""}>${item.zh}</a>`
     ).join("");
-    const subHtml = (subnavItems && subnavItems.length)
-      ? `<nav class="subnav" aria-label="本页目录"><div class="wrap">${subnavItems.map(s => `<a href="#${s[0]}">${s[1]}</a>`).join("")}</div></nav>`
-      : "";
-    host.innerHTML = `<header class="sitebar">
-      <div class="wrap">
-        <a class="brand" href="index.html">
-          <span class="brand-mark">${BRAND_SVG}</span>
-          <span>
-            <b>全球有蹄类迁徙保护研究</b>
-            <small>Global Ungulate Migration Conservation · Working Portal</small>
-          </span>
-        </a>
-        <nav class="mainnav" aria-label="主导航">${navHtml}</nav>
-        <span class="status-pill" title="未发表在研工作稿件">拟投稿：Science / PNAS · v34</span>
-      </div>
-      ${subHtml}
-    </header>`;
 
-    if (subnavItems && subnavItems.length && "IntersectionObserver" in window) {
-      const links = [...host.querySelectorAll(".subnav a")];
-      const byId = Object.fromEntries(links.map(a => [a.hash.slice(1), a]));
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (!e.isIntersecting) return;
-          links.forEach(a => a.classList.remove("on"));
-          const a = byId[e.target.id];
-          if (a) a.classList.add("on");
-        });
-      }, { rootMargin: "-120px 0px -65% 0px" });
-      Object.keys(byId).forEach(id => {
-        const el = document.getElementById(id);
-        if (el) io.observe(el);
+    const subHtml = (subLinks && subLinks.length)
+      ? `<div class="sub-nav"><div class="wrap sub-nav-inner"><span class="sub-nav-label">本页直达</span>${
+          subLinks.map(([id, lbl]) => `<a href="#${id}">${lbl}</a>`).join("")
+        }</div></div>`
+      : "";
+
+    host.innerHTML = `
+      <header class="site-header">
+        <div class="wrap header-main">
+          <a class="brand" href="index.html">
+            <span class="brand-logos" aria-label="北京大学与国际应用系统分析研究所标识">
+              <img class="logo-pku" src="assets/brand/pku_logo_header.png" alt="北京大学徽标">
+              <img class="logo-iiasa" src="assets/brand/iiasa_official_clean.png" alt="IIASA 徽标">
+            </span>
+            <span class="brand-text">
+              <span class="brand-title">全球有蹄类迁徙保护研究</span>
+              <span class="brand-sub">Global Ungulate Migration Conservation Portal</span>
+            </span>
+          </a>
+          <nav class="main-nav" id="main-nav" aria-label="主导航">${navHtml}</nav>
+          <div class="header-meta">
+            <span class="status-pill" title="已同步至 2026-12-18 Science v37 与 36 页学术报告 v40">
+              <span class="dot"></span>Science v37 · 2026-12-18
+            </span>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">菜单</button>
+          </div>
+        </div>
+        ${subHtml}
+      </header>
+    `;
+
+    const toggle = document.getElementById("nav-toggle");
+    const nav = document.getElementById("main-nav");
+    if (toggle && nav) {
+      toggle.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(open));
       });
     }
   }
@@ -61,89 +62,92 @@ window.PortalShell = (function () {
   function mountFooter() {
     const host = document.getElementById("portal-footer");
     if (!host) return;
-    const pageLinks = PAGES.map(p => `<li><a href="${p.href}">${p.label}</a></li>`).join("");
-    host.innerHTML = `<footer class="site" id="contact">
-      <div class="wrap">
-        <div class="fgrid">
-          <div>
-            <p class="label">Contact · 协作联系</p>
-            <span class="name">丁晨晨（Chenchen Ding）</span>
-            <p>北京大学 — 国际应用系统分析研究所（IIASA）联合培养国际博士后</p>
-            <p style="margin-top:4px;color:var(--muted)">欢迎就美西、欧亚、非洲与青藏高原有蹄类 GPS 追踪共享、跨境保护政策评估及拟投稿件审阅开展合作交流。</p>
-            <div class="flines">
-              <div class="fline">
-                <span class="k">机构邮箱</span>
-                <a class="v" href="mailto:${EMAIL}">${EMAIL}</a>
-                <button class="cp-btn" type="button" data-copy="${EMAIL}">复制</button>
+    host.innerHTML = `
+      <footer class="site-footer" id="contact">
+        <div class="wrap">
+          <div class="footer-grid">
+            <div>
+              <div class="footer-logos">
+                <span class="footer-logo-badge"><img src="assets/brand/pku_logo_header.png" alt="北京大学"></span>
+                <span class="footer-logo-badge"><img src="assets/brand/iiasa_official_clean.png" alt="IIASA"></span>
               </div>
-              <div class="fline">
-                <span class="k">在线审阅稿</span>
-                <a class="v" href="${WPS_URL}" target="_blank" rel="noopener">WPS 云文档 · Science v34（ce1nY5TzIn7p）</a>
-                <button class="cp-btn" type="button" data-copy="${WPS_URL}">复制</button>
-              </div>
-              <div class="fline">
-                <span class="k">学术主页</span>
-                <a class="v" href="https://dingchenchen6.github.io/chenchen-ding/" target="_blank" rel="noopener">dingchenchen6.github.io/chenchen-ding</a>
-                <button class="cp-btn" type="button" data-copy="https://dingchenchen6.github.io/chenchen-ding/">复制</button>
-              </div>
+              <h3>研究负责人与学术协作联系</h3>
+              <p>
+                <strong style="color:#FFFFFF;">丁晨晨（Chenchen Ding）</strong><br>
+                北京大学 — 国际应用系统分析研究所（IIASA）国际联合博士后<br>
+                合作导师：王志恒（北京大学）、Piero Visconti（IIASA）<br>
+                校内邮箱：<a href="mailto:chenchen.ding@pku.edu.cn">chenchen.ding@pku.edu.cn</a><br>
+                学术主页：<a href="https://dingchenchen6.github.io/chenchen-ding/" target="_blank" rel="noopener">dingchenchen6.github.io/chenchen-ding</a><br>
+                ORCID：<a href="https://orcid.org/0000-0001-6706-7996" target="_blank" rel="noopener">0000-0001-6706-7996</a>
+              </p>
+            </div>
+            <div>
+              <h3>专题栏目与数据入口</h3>
+              <ul>
+                <li><a href="index.html">研究总览：危机背景、机理、框架与五大发现</a></li>
+                <li><a href="interactive.html">GPS 与交互地图：卫星底图追踪与气候时空演进</a></li>
+                <li><a href="manuscript.html">在线共享文稿：Science / PNAS v37 与 12 幅高清图件</a></li>
+                <li><a href="collaborators.html">合作团队：国际拟邀核心学者与国内研究脉络</a></li>
+                <li><a href="database.html">数据核查目录：274 群、18 跨境系统、36 文献与方法审计</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>未发表工作稿声明与数据溯源</h3>
+              <p>
+                本网站全部实证数值、图件与交互底表同步锁定至 <strong style="color:#FFFFFF;">Science 工作稿 v37（2026-12-18）</strong>与<strong style="color:#FFFFFF;">学术报告 v40（2026-12-18）</strong>。
+              </p>
+              <p style="margin-top:8px;">
+                本站仅面向合作导师、同行专家与拟邀合作者提供文稿审阅、数据口径核查与方法透明审计，严禁未授权传播、二次抓取或正式发表前引用。
+              </p>
+              <p style="margin-top:10px;">
+                <a href="https://www.kdocs.cn/l/ce1nY5TzIn7p" target="_blank" rel="noopener">WPS 在线协同文稿入口</a>
+              </p>
             </div>
           </div>
-          <div>
-            <p class="label">Pages · 门户页面</p>
-            <ul class="flinks">
-              ${pageLinks}
-              <li><a href="${WPS_URL}" target="_blank" rel="noopener">打开 WPS 协同文稿 ↗</a></li>
-            </ul>
-          </div>
-          <div>
-            <p class="label">Manuscript Status · 工作稿状态</p>
-            <dl class="fver">
-              <dt>当前版本</dt><dd class="num">${VERSION}</dd>
-              <dt>拟投稿期刊</dt><dd><i>Science</i> / <i>PNAS</i></dd>
-              <dt>核心样本</dt><dd class="num">203 种 · 274 群 · 1,088 条 Movebank 实轨</dd>
-              <dt>审阅状态</dt><dd>合作者内审与国际团队邀约阶段</dd>
-            </dl>
+          <div class="footer-bottom">
+            <span>Global Ungulate Migration Conservation Research · Working Draft v37 / Deck v40 · Updated 2026-12-18</span>
+            <span class="num">203 种 · 274 群 · 1,166 条四大洲 GPS 追踪 · 49 走廊 · 18 跨境系统</span>
           </div>
         </div>
-        <div class="fine">
-          <p><b>未发表工作稿声明：</b>本站展示内容为拟投稿至 <i>Science</i> / <i>PNAS</i> 的未发表在研工作稿件（Working Manuscript, v34），仅供合作者审阅、数据核查与学术交流使用，未经许可请勿外传或引用。</p>
-          <p><b>数据与敏感位置说明：</b>本公开展示站仅呈现聚合级统计结果、公开 CC0 样例轨迹与受控 WPS 在线文稿入口，不直接上传未发表完整投稿包与受限保护物种精确敏感坐标。</p>
-          <p><b>资助依托：</b>国家自然科学基金青年科学基金项目（C 类）（32602379）；北京市自然科学基金青年 C 类项目（5264031）。</p>
-        </div>
-      </div>
-    </footer>`;
+      </footer>
+    `;
+  }
 
-    host.querySelectorAll("[data-copy]").forEach(btn => {
-      btn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(btn.dataset.copy);
-          const old = btn.textContent;
-          btn.textContent = "已复制";
-          setTimeout(() => { btn.textContent = old; }, 1500);
-        } catch (e) {
-          btn.textContent = "请手动复制";
-        }
+  function setupLightbox() {
+    let modal = document.getElementById("portal-lightbox");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "portal-lightbox";
+      modal.className = "lightbox";
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.setAttribute("aria-label", "高清图件放大预览");
+      modal.innerHTML = `
+        <button class="lightbox-close" type="button" id="lb-close-btn">关闭 (Esc)</button>
+        <div class="lightbox-inner">
+          <img id="lb-img" src="" alt="">
+          <div class="lightbox-cap" id="lb-cap"></div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal || e.target.id === "lb-close-btn") modal.classList.remove("open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") modal.classList.remove("open");
+      });
+    }
+    const imgEl = document.getElementById("lb-img");
+    const capEl = document.getElementById("lb-cap");
+    document.querySelectorAll("[data-lightbox]").forEach(el => {
+      el.style.cursor = "zoom-in";
+      el.addEventListener("click", () => {
+        imgEl.src = el.getAttribute("data-lightbox") || el.getAttribute("src");
+        capEl.textContent = el.getAttribute("data-caption") || el.getAttribute("alt") || "";
+        modal.classList.add("open");
       });
     });
   }
 
-  function setupLightbox() {
-    let box = document.getElementById("portal-lightbox");
-    if (!box) {
-      box = document.createElement("div");
-      box.id = "portal-lightbox";
-      box.className = "lightbox";
-      box.innerHTML = `<div class="lightbox-inner"><img id="lb-img" alt=""><div class="lightbox-cap" id="lb-cap"></div></div>`;
-      document.body.appendChild(box);
-      box.addEventListener("click", () => box.classList.remove("open"));
-      document.addEventListener("keydown", e => { if (e.key === "Escape") box.classList.remove("open"); });
-    }
-    window.openLightbox = function (src, caption) {
-      document.getElementById("lb-img").src = src;
-      document.getElementById("lb-cap").textContent = caption || "";
-      box.classList.add("open");
-    };
-  }
-
-  return { mountHeader, mountFooter, setupLightbox, WPS_URL };
+  window.PortalShell = { mountHeader, mountFooter, setupLightbox };
 })();
