@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>数据核查目录与方法审计 · 全球有蹄类迁徙保护研究（Science v37）</title>
+<title>数据核查目录与方法审计 · 全球有蹄类迁徙保护研究（Science v38）</title>
 <meta name="description" content="274 个全球迁徙有蹄类畜群、18 套跨境迁徙系统、36 篇去重核验文献 DOI 实时检索目录及 Table S4 贝叶斯敏感性审计矩阵。">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1B4D42">
@@ -39,7 +39,7 @@ table.data-tbl td:nth-child(2) { max-width: 260px; }
 
 <header class="page-head">
   <div class="wrap">
-    <span class="kicker">证据核查目录与统计敏感性审计 · Locked v37</span>
+    <span class="kicker">证据核查目录与统计敏感性审计 · Locked v38</span>
     <h1>274 迁徙畜群、18 跨境系统、36 文献 DOI 与 Table S4 敏感性审计<span class="en">Searchable verification checklists for 274 migratory herds, 18 transboundary systems, 36 curated DOIs, and Bayesian sensitivity diagnostics</span></h1>
     <p class="lede">
       提供全研究核心实证名录的实时检索、按大区与暴露象限筛选、CSV 导出以及 <code>Table S4</code> 贝叶斯敏感性全矩阵透明核验，便于合作专家逐条核对物种拉丁学名、单程距离、300 m 人类改造度、保护覆盖率与原始文献 DOI。
@@ -160,7 +160,7 @@ table.data-tbl td:nth-child(2) { max-width: 260px; }
 
     <!-- PANE 4: TABLE S4 BAYESIAN SENSITIVITY MATRIX & DATA PROVENANCE AUDIT -->
     <div class="panel-box" id="pane-sensitivity">
-      <p class="label" style="margin-bottom:10px;">直接锁定自 <code>04_Data_S1_Tables_S1-S19_Science_v37_20261217.xlsx</code>（<code>Table_S4_brms_Models</code>，4 链系统发育—空间高斯过程贝叶斯模型，0 发散）</p>
+      <p class="label" style="margin-bottom:10px;">直接锁定自 <code>04_Data_S1_Tables_S1-S19_Science_v38_20261219.xlsx</code>（<code>Table_S4_brms_Models</code>，4 链系统发育—空间高斯过程贝叶斯模型，0 发散）</p>
       <div class="tbl-wrap">
         <table class="data-tbl">
           <thead>
@@ -187,7 +187,7 @@ table.data-tbl td:nth-child(2) { max-width: 260px; }
         <div class="audit-card amber">
           <span class="chip amber">四大洲东亚/中亚追踪补齐</span>
           <h3>1,088 → 1,166 条个体追踪验证</h3>
-          <p>在 1,088 条 Movebank CC0 真实追踪（三大洲 18 群）基础上增补 78 条中国秦岭羚牛（<i class="sci">Budorcas taxicolor</i>）与蒙古戈壁野驴（<i class="sci">Equus hemionus</i>）一手追踪（1,166 条、19 群），1 km 沿轨斜率保持 <b>−21.1%/SD</b>，折线 <b>−24.1%/SD</b>。</p>
+          <p>在 1,088 条 Movebank CC0 真实追踪（三大洲 18 群）基础上增补 78 条青藏藏羚（<i class="sci">Pantholops hodgsonii</i>）、秦岭羚牛（<i class="sci">Budorcas taxicolor</i>）与蒙古戈壁野驴（<i class="sci">Equus hemionus</i>）一手追踪（四大洲 1,166 条、21 群、15 种），1 km 沿轨斜率保持 <b>−21.1%/SD</b>，折线 <b>−24.1%/SD</b>。</p>
         </div>
         <div class="audit-card warn">
           <span class="chip red">保护地覆盖底图边界</span>
@@ -369,7 +369,7 @@ document.getElementById("export-csv-btn").addEventListener("click", () => {
   const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `ungulate_migration_${activePane}_v37.csv`;
+  a.download = `ungulate_migration_${activePane}_v38.csv`;
   a.click();
 });
 

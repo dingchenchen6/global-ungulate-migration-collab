@@ -86,7 +86,7 @@
               <ul>
                 <li><a href="index.html">研究总览：危机背景、机理、框架与五大发现</a></li>
                 <li><a href="interactive.html">GPS 与交互地图：卫星底图追踪与气候时空演进</a></li>
-                <li><a href="manuscript.html">在线共享文稿：Science / PNAS v37 与 12 幅高清图件</a></li>
+                <li><a href="manuscript.html">在线共享文稿：Science / PNAS v38 与 12 幅高清图件</a></li>
                 <li><a href="collaborators.html">合作团队：国际拟邀核心学者与国内研究脉络</a></li>
                 <li><a href="database.html">数据核查目录：274 群、18 跨境系统、36 文献与方法审计</a></li>
               </ul>
