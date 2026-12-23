@@ -1,0 +1,101 @@
+Table S0d. Priority double-exposed migratory ungulate herds (71 contemporary-modification x 2085-climate and 76 same-era 2085 LUCC x 2085-climate; union = 99 herds).,,,,,,,,,,,,,,,,,,,
+pop_id,species,herd_name,region,longitude,latitude,in_static_71_double_squeeze,in_sameera2085_76_double_squeeze,ghm22_50km_all,lucc_nonnatural_2085_ssp585_pct,clim_compound_novelty_2085_ssp585,clim_compound_novelty_2085_ssp126,clim_mitigation_reduction_pct,dominant_2085_hazard,earliest_toe_ssp585_yr,pa_harmonized_sep2026_pct,pa_statutory_dec2026_50km_pct,pa_plus_oecm_dec2026_50km_pct,below_30pct_statutory_dec2026,below_30pct_plus_oecm_dec2026
+USGS_NN_MuleDeer_SouthCarrizo,Odocoileus hemionus,South Carrizo,North America,-109.0815,36.774,True,True,0.0693,5886.3,0.3035,0.1452,52.2,Heatwave,2030,0,0,0,True,True
+USGS_NV_MuleDeer_SouthTuscarora,Odocoileus hemionus,South Tuscarora,North America,-116.1385,41.1405,True,True,0.0637,6432.86,0.2976,0.1404,52.8,Heatwave,2030,1.44,0,0,True,True
+USGS_ID_MuleDeer_Emmett,Odocoileus hemionus,Centennial Flat,North America,-116.1325,44.486,True,False,0.0698,3367.65,0.315,0.1554,50.7,Heatwave,2030,4.85,0.81,0.81,True,True
+USGS_ID_MuleDeer_BlackrockCanyon,Odocoileus hemionus,Blackrock Canyon,North America,-111.9275,42.913,True,True,0.1514,6398.55,0.3681,0.1724,53.2,Heatwave,2030,1.67,1.66,1.66,True,True
+USGS_ID_MuleDeer_SodaHills,Odocoileus hemionus,Soda Hills,North America,-111.477,42.8705,True,True,0.1044,5018.41,0.3922,0.2162,44.9,Heatwave,2030,1.78,1.79,1.79,True,True
+USGS_UT_MuleDeer_MorganSouthRich,Odocoileus hemionus,Morgan-South Rich,North America,-111.5325,41.0745,True,True,0.1641,4851.68,0.3325,0.1433,56.9,Heatwave,2030,5.74,3.26,3.26,True,True
+USGS_CA_Pronghorn_ClearLake,Antilocapra americana,Clear Lake,North America,-120.91,41.8825,True,True,0.0661,4427.63,0.3204,0.1401,56.3,Heatwave,2030,3.51,3.5,3.5,True,True
+MB_move_3598_bighorn_muledeer_wy_Odocoileus_hemionus,Odocoileus hemionus,move_3598_bighorn_muledeer_wy_Odocoileus_hemionus,North America,-110.5908,42.0677,True,True,0.0642,5205.51,0.3635,0.1757,51.7,Heatwave,2030,4.43,3.67,3.67,True,True
+USGS_ID_MuleDeer_BearLakePlateau,Odocoileus hemionus,Bear Lake Plateau,North America,-111.13,42.3885,True,True,0.0734,4948,0.3956,0.2139,45.9,Heatwave,2030,3.82,3.81,3.81,True,True
+USGS_ID_Elk_BoiseRiver,Cervus canadensis,Boise River,North America,-115.7135,43.762,True,True,0.071,4462.6,0.3053,0.1718,43.7,Heatwave,2030,3.86,3.83,3.83,True,True
+USGS_ID_MuleDeer_Reno,Odocoileus hemionus,Reno,North America,-112.3915,44.2525,True,True,0.0923,6438.14,0.2989,0.1475,50.7,Heatwave,2030,5.44,4.12,4.12,True,True
+USGS_WA_Elk_PendOreille,Cervus canadensis,Pend Oreille,North America,-117.729,48.2955,True,False,0.14,1650.97,0.3137,0.1172,62.6,Heatwave,2030,4.13,4.14,4.14,True,True
+USGS_WA_WhiteTailedDeer_Selkirk,Odocoileus virginianus,Selkirk,North America,-117.732,48.336,True,False,0.1351,1596.6,0.3137,0.1172,62.6,Heatwave,2030,4.15,4.18,4.18,True,True
+GIUM_112,Antilocapra americana,"Pronghorn, Northern Sagebrush Steppe, Alberta (CAN)",North America,-110.4755,50.7712,True,True,0.2137,7629.83,0.3344,0.1722,48.5,Heatwave,2031,3.95,4.21,6.2,True,True
+USGS_UT_MuleDeer_EagleMountain,Odocoileus hemionus,Eagle Mountain,North America,-112.0685,40.2595,True,True,0.237,5722.04,0.3694,0.1958,47,Heatwave,2030,5.17,4.61,4.61,True,True
+USGS_ID_Elk_McKinneyButte,Cervus canadensis,McKinney Butte,North America,-114.712,43.4365,True,True,0.0796,5853.92,0.3622,0.1961,45.9,Heatwave,2030,5.81,4.95,4.95,True,True
+USGS_ID_MuleDeer_HellsCanyon,Odocoileus hemionus,Hells Canyon,North America,-116.6305,44.7895,True,True,0.0729,3931.07,0.3293,0.1543,53.1,Heatwave,2030,11.46,4.98,4.98,True,True
+USGS_UT_MuleDeer_OquirrhStansbury,Odocoileus hemionus,Oquirrh-Stansbury,North America,-112.391,40.49,True,True,0.2042,5939.88,0.3694,0.1958,47,Heatwave,2030,6.15,5,5,True,True
+USGS_ID_MuleDeer_PioneerReservoir,Odocoileus hemionus,Pioneer Reservoir,North America,-114.825,43.377,True,True,0.0863,6053.07,0.3622,0.1961,45.9,Heatwave,2030,5.28,5.23,5.23,True,True
+USGS_CO_MuleDeer_WhiteRiver,Odocoileus hemionus,White River,North America,-107.758,40.268,True,True,0.0674,4836.95,0.3683,0.13,64.7,Heatwave,2030,13.85,5.77,5.77,True,True
+USGS_ID_MuleDeer_BennettTeapotDome,Odocoileus hemionus,Bennett-Teapot Dome,North America,-115.2525,43.3865,True,True,0.0821,5696.72,0.3968,0.1724,56.6,Heatwave,2030,6.14,6.11,6.11,True,True
+USGS_ID_Elk_PioneerReservoir,Cervus canadensis,Pioneer Reservoir,North America,-115.0855,43.293,True,True,0.0975,6243.69,0.3968,0.1724,56.6,Heatwave,2030,6.32,6.33,6.33,True,True
+USGS_ID_Pronghorn_Gooding,Antilocapra americana,Gooding,North America,-114.793,43.2405,True,True,0.1238,6680.92,0.3622,0.1961,45.9,Heatwave,2030,6.8,6.84,6.84,True,True
+USGS_CA-NV_MuleDeer_VerdiTruckee,Odocoileus hemionus,Verdi-Truckee,North America,-120.081,39.4525,True,True,0.1477,4043.35,0.2964,0.0992,66.5,Heatwave,2030,7.22,7.23,7.23,True,True
+USGS_ID_Elk_SandCreek,Cervus canadensis,Sand Creek,North America,-111.708,44.181,True,True,0.1357,4936.72,0.3382,0.1529,54.8,Heatwave,2030,7.76,7.71,7.71,True,True
+MB_move_3584_moose_snowyrange_wy_Alces_alces,Alces alces,move_3584_moose_snowyrange_wy_Alces_alces,North America,-106.3739,41.351,True,True,0.0671,3842.77,0.3128,0.1272,59.3,Heatwave,2030,7.89,7.95,7.95,True,True
+USGS_ID_MuleDeer_TexCreek,Odocoileus hemionus,Tex Creek,North America,-111.449,43.2065,True,True,0.0756,4581.23,0.3507,0.1722,50.9,Heatwave,2030,8.31,8.29,8.29,True,True
+USGS_AZ_Elk_SouthInterstate40,Cervus canadensis,South of Interstate 40,North America,-112.0715,35.13,True,False,0.0763,2208.88,0.3071,0.1443,53,Heatwave,2030,8.52,8.51,8.51,True,True
+USGS_CA_Pronghorn_LikelyTables,Antilocapra americana,Likely Tables,North America,-120.272,41.3975,True,True,0.0588,4150.6,0.3069,0.1293,57.9,Heatwave,2030,8.58,8.61,8.61,True,True
+USGS_AZ_MuleDeer_SouthInterstate40,Odocoileus hemionus,South of Interstate 40,North America,-112.08,35.1115,True,False,0.0782,2287.79,0.3071,0.1443,53,Heatwave,2030,8.95,8.9,8.9,True,True
+USGS_ID_Pronghorn_ShotgunValley,Antilocapra americana,Shotgun Valley,North America,-111.875,44.1935,True,True,0.1317,5684.16,0.3382,0.1529,54.8,Heatwave,2030,9.04,8.95,8.95,True,True
+GOLD_014,Odocoileus virginianus,"White-tailed deer, New Brunswick (CAN)",North America,-66.5,45.95,True,False,0.1128,1602.04,0.3419,0.1044,69.5,Heatwave,2030,8.26,9.37,9.54,True,True
+USGS_ID_Elk_TexCreek,Cervus canadensis,Tex Creek,North America,-111.417,43.237,True,True,0.0757,4429.22,0.3507,0.1722,50.9,Heatwave,2030,9.87,9.88,9.88,True,True
+GOLD_012,Alces alces,"Moose, Grand Portage Minnesota (USA)",North America,-89.76,47.96,True,True,0.0603,4687.67,0.34,0.1896,44.2,Heatwave,2030,12.44,10.97,10.97,True,True
+GOLD_013,Odocoileus virginianus,"White-tailed deer, Grand Portage Minnesota (USA)",North America,-89.76,47.96,True,True,0.0603,4687.67,0.34,0.1896,44.2,Heatwave,2030,12.44,10.97,10.97,True,True
+USGS_NM_MuleDeer_JemezSprings,Odocoileus hemionus,Jemez Springs,North America,-106.707,35.806,True,True,0.0639,4120.05,0.3372,0.1321,60.8,Heatwave,2030,10.96,11.02,11.02,True,True
+USGS_UT_MuleDeer_ChalkCreek,Odocoileus hemionus,Chalk Creek,North America,-111.033,40.9485,True,True,0.0637,3920.3,0.3094,0.1372,55.7,Heatwave,2030,19.02,11.4,11.4,True,True
+USGS_ID_Elk_BennettTeapotDome,Cervus canadensis,Bennett-Teapot Dome,North America,-115.3785,43.2825,True,True,0.11,6227.46,0.3968,0.1724,56.6,Heatwave,2030,11.43,11.42,11.42,True,True
+USGS_ID_MuleDeer_SandCreek,Odocoileus hemionus,Sand Creek,North America,-111.4875,44.0825,True,True,0.136,4266.62,0.3193,0.126,60.5,Heatwave,2030,16.07,11.47,11.47,True,True
+MB_move_3642_moose_bighorn_wy_Alces_alces,Alces alces,move_3642_moose_bighorn_wy_Alces_alces,North America,-107.4302,44.6294,True,True,0.0634,4188.86,0.3154,0.1289,59.1,Heatwave,2030,15.99,14.47,14.47,True,True
+USGS_ID_MuleDeer_Palisades,Odocoileus hemionus,Palisades,North America,-111.308,43.432,True,True,0.1072,4133.05,0.3507,0.1722,50.9,Heatwave,2030,15.06,15.04,15.04,True,True
+USGS_ID_Pronghorn_MountainHome,Antilocapra americana,Mountain Home,North America,-115.4295,43.22,True,True,0.117,6457.83,0.3968,0.1724,56.6,Heatwave,2030,15.32,15.37,15.37,True,True
+USGS_ID_MuleDeer_ReynoldsCreek,Odocoileus hemionus,Reynolds Creek,North America,-116.6985,43.1215,True,True,0.1018,5677.52,0.3018,0.1254,58.5,Heatwave,2030,19.05,16.13,16.13,True,True
+USGS_ID_Pronghorn_Owinza,Antilocapra americana,Owinza,North America,-114.207,43.054,True,True,0.1676,6410.01,0.3732,0.1724,53.8,Heatwave,2030,16.27,16.3,16.3,True,True
+USGS_UT_MuleDeer_Zion,Odocoileus hemionus,Zion,North America,-112.902,37.4455,True,False,0.0687,2819.75,0.3736,0.1228,67.1,Heatwave,2030,19.1,17.43,17.43,True,True
+USGS_WA_Elk_Colockum,Cervus canadensis,Colockum,North America,-120.346,47.149,True,True,0.1746,4596.26,0.3369,0.1507,55.3,Heatwave,2030,22.62,17.47,17.47,True,True
+USGS_CA_Elk_EastShasta,Cervus canadensis,East Shasta,North America,-122.1835,42.156,True,False,0.1126,2738.87,0.2997,0.1064,64.5,Heatwave,2030,19.53,18.15,18.15,True,True
+GOLD_015,Odocoileus virginianus,"White-tailed deer, North-Central South Dakota (USA)",North America,-99.3,45.45,True,True,0.2892,8102.58,0.2984,0.1035,65.3,Heatwave,2034,16.63,18.16,18.16,True,True
+USGS_ID_Elk_TetonRiver,Cervus canadensis,Teton River,North America,-111.371,43.9815,True,True,0.1409,4172.29,0.3354,0.1574,53.1,Heatwave,2030,21.02,18.66,18.66,True,True
+USGS_OR_MuleDeer_Keno,Odocoileus hemionus,Keno,North America,-122.1255,42.1995,True,False,0.1123,2693.43,0.2997,0.1064,64.5,Heatwave,2030,19.36,19.44,19.44,True,True
+GIUM_115,Cervus canadensis,"Elk, Southern Rockies, Alberta (CAN)",North America,-114.4169,49.4511,True,False,0.089,2246.69,0.3235,0.1222,62.2,Heatwave,2030,34.96,20.23,30.68,True,False
+USGS_NM_MuleDeer_SanCristobal,Odocoileus hemionus,San Cristobal,North America,-105.7835,36.6565,True,True,0.063,3892.15,0.3102,0.1514,51.2,Heatwave,2030,23.37,20.83,20.83,True,True
+USGS_ID_Moose_SandCreek,Alces alces,Sand Creek,North America,-111.522,44.4015,True,False,0.0621,3155.39,0.3382,0.1529,54.8,Heatwave,2030,26.57,21.14,21.14,True,True
+USGS_ID_MuleDeer_Owinza,Odocoileus hemionus,Owinza,North America,-114.154,43.213,True,True,0.1046,5812.6,0.3732,0.1724,53.8,Heatwave,2030,21.17,21.22,21.22,True,True
+USGS_OR_MuleDeer_Deschutes,Odocoileus hemionus,Deschutes,North America,-121.549,44.0835,True,False,0.0995,1996.13,0.2983,0.0833,72.1,Heatwave,2030,22.71,22.79,22.79,True,True
+USGS_WA_MuleDeer_WenatcheeMountains,Odocoileus hemionus,Wenatchee Mountains,North America,-120.6545,47.283,True,False,0.1218,2876.3,0.3092,0.0964,68.8,Heatwave,2030,31.59,23.79,23.79,True,True
+USGS_NM_Elk_NorthSanCristobal,Cervus canadensis,North San Cristobal,North America,-105.5085,36.9185,True,False,0.0586,3719.52,0.3102,0.1514,51.2,Heatwave,2030,24.6,24.66,24.66,True,True
+GIUM_177,Cervus elaphus,"Red deer, Berchtesgaden NP (DEU)",Europe,12.9387,47.5222,True,False,0.2294,3292.72,0.311,0.0606,80.5,Heatwave,2030,100,26.33,26.33,True,True
+GIUM_036,Cervus elaphus,"Red deer, Versoix-Haut-Jura (CHE/FRA)",Europe,6.0907,46.3588,True,False,0.3757,3412.06,0.3642,0.0872,76,Heatwave,2030,67.18,34.13,34.14,False,False
+USGS_WA_MuleDeer_Chelan,Odocoileus hemionus,Chelan,North America,-120.7675,47.698,True,False,0.069,1583.25,0.3183,0.1061,66.7,Heatwave,2030,34.49,34.36,34.36,False,False
+GOLD_004,Capreolus capreolus,"Roe deer, Trentino Eastern Italian Alps (ITA)",Europe,10.79,46.17,True,False,0.1848,2040.25,0.4022,0.1601,60.2,Heatwave,2030,34.81,35.01,35.01,False,False
+GIUM_080,Cervus elaphus,"Red deer, Central Alps (CHE/ITA)",Europe,11.0307,46.4571,True,False,0.1753,2315.31,0.4083,0.129,68.4,Heatwave,2030,59.7,35.97,35.97,False,False
+USGS_ID_MuleDeer_TetonRiver,Odocoileus hemionus,Teton River,North America,-111.1105,43.9525,True,False,0.1016,2604.32,0.3354,0.1574,53.1,Heatwave,2030,38.42,38.35,38.35,False,False
+GOLD_002,Cervus nippon,"Sika deer, Oku-Chichibu Mountains Honshu (JPN)",Asia,138.8,35.92,True,False,0.3271,1674.88,0.3211,0.1037,67.7,Heatwave,2030,40.5,38.62,38.64,False,False
+USGS_NV_MuleDeer_SpringMountains,Odocoileus hemionus,Spring Mountains,North America,-115.53,36.1205,True,True,0.1903,4429.21,0.3718,0.1937,47.9,Heatwave,2030,41.63,41.51,41.51,False,False
+GIUM_081,Capra ibex,"Alpine ibex, Massif de Belledonne (FRA)",Europe,6.1114,45.2515,True,False,0.2418,2160.38,0.4369,0.1371,68.6,Heatwave,2030,12.64,49.06,49.06,False,False
+GOLD_003,Cervus elaphus,"Red deer, Northern Apennines (ITA)",Europe,10.85,44.18,True,False,0.3816,3417.04,0.3299,0.1157,64.9,Heatwave,2030,77.29,77.03,77.03,False,False
+GOLD_006,Syncerus caffer,"African buffalo, W-Arly-Pendjari West Africa (BEN/BFA)",East & North Africa,2.15,11.45,True,True,0.1817,4501.15,0.2996,0.2124,29.1,Heatwave,2030,83.79,80.49,80.49,False,False
+GOLD_024,Connochaetes taurinus,"Blue wildebeest, Tarangire-Simanjiro (TZA)",East & North Africa,36.09,-4.12,True,True,0.1651,6384.51,0.3537,0.1809,48.9,Heatwave,2030,93.27,91.5,91.5,False,False
+GOLD_025,Equus quagga,"Plains zebra, Tarangire-Simanjiro (TZA)",East & North Africa,36.09,-4.12,True,True,0.1651,6384.51,0.3537,0.1809,48.9,Heatwave,2030,93.27,91.5,91.5,False,False
+GIUM_150,Giraffa camelopardalis,"Kordofan giraffe, Zakouma National Park (TCD)",East & North Africa,19.6824,11.0098,True,True,0.0974,6424.16,0.3462,0.2557,26.2,Heatwave,2030,99.81,99.62,99.62,False,False
+USGS_NV_MuleDeer_SheepCreek,Odocoileus hemionus,Sheep Creek,North America,-116.2155,41.1615,False,True,0.0552,6444.5,0.2976,0.1404,52.8,Heatwave,2030,2.38,0,0,True,True
+GIUM_143,Saiga tatarica,"Saiga antelope, Ural (KAZ)",Asia,48.041,49.4826,False,True,0.0474,9128.63,0.3106,0.0871,72,Heatwave,2030,0,0.01,0.01,True,True
+USGS_NV_MuleDeer_Pequop,Odocoileus hemionus,Pequop,North America,-115.0765,41.2645,False,True,0.0365,5878.14,0.3231,0.1464,54.7,Heatwave,2030,2.25,2.01,2.01,True,True
+USGS_NV_MuleDeer_Izzenhood,Odocoileus hemionus,Izzenhood,North America,-116.4165,41.237,False,True,0.0456,6368.78,0.2976,0.1404,52.8,Heatwave,2030,4.46,2.42,2.42,True,True
+USGS_UT_MuleDeer_LaSal,Odocoileus hemionus,La Sal,North America,-108.864,38.247,False,True,0.0446,4196.79,0.3082,0.1185,61.6,Heatwave,2030,6.59,4.13,4.13,True,True
+USGS_NV_MuleDeer_RubyMountains,Odocoileus hemionus,Ruby Mountains,North America,-115.32,40.0075,False,True,0.0223,4815.31,0.3189,0.1664,47.8,Heatwave,2030,5.18,5.18,5.18,True,True
+USGS_ID_Elk_BlacksCreekDanskin,Cervus canadensis,Blacks Creek-Danskin,North America,-115.558,43.6525,False,True,0.0485,4580.92,0.3053,0.1718,43.7,Heatwave,2030,5.4,5.36,5.36,True,True
+USGS_AZ_MuleDeer_SanFranciscoPeaks,Odocoileus hemionus,San Francisco Peaks,North America,-112.0065,35.6605,False,True,0.0346,3961.96,0.2971,0.1526,48.6,Heatwave,2030,7.95,7.77,7.77,True,True
+USGS_ID_MuleDeer_BlacksCreekDanskin,Odocoileus hemionus,Blacks Creek-Danskin,North America,-115.4915,43.7395,False,True,0.0323,3991.05,0.4089,0.2067,49.5,Heatwave,2030,8.94,8.9,8.9,True,True
+USGS_ID_MuleDeer_BoiseRiver,Odocoileus hemionus,Boise River,North America,-115.487,43.7635,False,True,0.0308,3841.92,0.4089,0.2067,49.5,Heatwave,2030,9.54,9.5,9.5,True,True
+USGS_AZ_Elk_SanFranciscoPeaks,Cervus canadensis,San Francisco Peaks,North America,-111.8435,35.686,False,True,0.0401,4037.92,0.3482,0.1616,53.6,Heatwave,2030,10.37,10.27,10.27,True,True
+USGS_CA_Pronghorn_BodieWassuk,Antilocapra americana,Bodie-Wassuk,North America,-118.9635,38.4515,False,True,0.0357,4485.93,0.3547,0.1903,46.4,Heatwave,2030,10.43,10.4,10.4,True,True
+GIUM_149,Saiga tatarica,"Saiga antelope, Betpak-Dala (KAZ)",Asia,64.3204,48.3309,False,True,0.0078,8601.17,0.3157,0.1233,61,Heatwave,2030,30.36,11.98,11.98,True,True
+USGS_OR_MuleDeer_DeGarmo,Odocoileus hemionus,DeGarmo,North America,-120.0105,42.395,False,True,0.0495,4991.89,0.3226,0.1721,46.7,Heatwave,2030,20.54,15.22,15.22,True,True
+USGS_ID_MuleDeer_MtBorah,Odocoileus hemionus,Mount Borah,North America,-114.255,44.042,False,True,0.0277,4517.36,0.2972,0.1368,54,Heatwave,2030,19.13,15.31,15.31,True,True
+GIUM_070,Odocoileus hemionus,"Mule deer, Red Desert (USA)",North America,-109.2992,42.5362,False,True,0.0384,3929.42,0.3879,0.1587,59.1,Heatwave,2030,4.96,15.91,15.91,True,True
+USGS_OR-NV-CA_Pronghorn_SurpriseValley,Antilocapra americana,Surprise Valley,North America,-119.957,42.1175,False,True,0.0509,4787.91,0.3132,0.1446,53.8,Heatwave,2030,23.02,18.42,18.42,True,True
+GOLD_010,Rangifer tarandus,"Caribou, Lake Nipigon Ontario (CAN)",North America,-88.33,49.8,False,True,0.0272,6647.87,0.3235,0.1272,60.7,Heatwave,2030,15.14,19.18,19.18,True,True
+GIUM_082,Equus quagga,"Plains zebra, Okavango-Makgadikgadi (BWA)",Southern Africa,24.293,-20.0033,False,True,0.0288,5200.66,0.2958,0.1675,43.4,Heatwave,2030,64.22,19.98,19.98,True,True
+USGS_ID_MuleDeer_AntelopeCreek,Odocoileus hemionus,Antelope Creek,North America,-113.9925,43.6555,False,True,0.0537,4976.39,0.3886,0.1628,58.1,Heatwave,2030,31.68,20.68,20.68,True,True
+GIUM_076,Equus hemionus,"Khulan, Mongolian Gobi (MNG)",Asia,108.3439,43.047,False,True,0.0037,5615.41,0.2957,0.0971,67.2,Heatwave,2030,21.66,28.06,28.06,True,True
+GIUM_035,Equus quagga,"Plains zebra, Zambezi (NAM/BWA)",Southern Africa,24.7592,-19.1093,False,True,0.0232,5469.78,0.3232,0.2083,35.6,Heatwave,2030,53.25,34.92,34.92,False,False
+USGS_NV_MuleDeer_Washoe,Odocoileus hemionus,Washoe,North America,-119.508,41.3095,False,True,0.0288,3895.97,0.3038,0.1282,57.8,Heatwave,2030,45.98,41.8,41.8,False,False
+GIUM_037,Pantholops hodgsonii,"Tibetan antelope, Hoh Xil (CHN)",Asia,92.611,35.4882,False,True,0.0067,8301.97,0.3571,0.1138,68.1,Heatwave,2030,97.82,97.65,97.65,False,False
+GIUM_006,Syncerus caffer,"Cape buffalo, Zambezi (NAM)",Southern Africa,23.0693,-17.962,False,True,0.0477,4259.93,0.3168,0.2024,36.1,Heatwave,2030,93.24,99.89,99.89,False,False
+GOLD_021,Alcelaphus buselaphus,"Red hartebeest, Kalahari Ecosystem (BWA)",Southern Africa,23.82,-22.19,False,True,0.0287,5413.85,0.3054,0.1633,46.5,Heatwave,2030,100,100,100,False,False
+GOLD_022,Tragelaphus oryx,"Common eland, Central Kalahari (BWA)",Southern Africa,23.82,-22.19,False,True,0.0287,5413.85,0.3054,0.1633,46.5,Heatwave,2030,100,100,100,False,False
+GOLD_023,Connochaetes taurinus,"Blue wildebeest, Central Kalahari Historical (BWA)",Southern Africa,23.82,-22.19,False,True,0.0287,5413.85,0.3054,0.1633,46.5,Heatwave,2030,100,100,100,False,False

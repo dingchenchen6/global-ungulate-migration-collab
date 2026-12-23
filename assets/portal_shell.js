@@ -1,6 +1,6 @@
 /* ==========================================================================
    Global Ungulate Migration Conservation Research Portal — Unified Shell
-   Synchronized to Science Working Manuscript v37 (2026-12-18) & Slide Deck v40
+   Synchronized to Science Working Manuscript v52 (2026-12-23) & Slide Deck v50
    ========================================================================== */
 (function () {
   const NAV_ITEMS = [
@@ -28,9 +28,13 @@
       <header class="site-header">
         <div class="wrap header-main">
           <a class="brand" href="index.html">
-            <span class="brand-logos" aria-label="北京大学与国际应用系统分析研究所标识">
-              <img class="logo-pku" src="assets/brand/pku_logo_header.png" alt="北京大学徽标">
-              <img class="logo-iiasa" src="assets/brand/iiasa_official_clean.png" alt="IIASA 徽标">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                <rect width="32" height="32" rx="7" fill="#1B4D42"/>
+                <path d="M6 21.5c5-2 7-10.5 11-10.5s5 5.2 9 2.2" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="6" cy="21.5" r="2" fill="#9ED6C3"/>
+                <circle cx="26" cy="13.2" r="2" fill="#E8B78C"/>
+              </svg>
             </span>
             <span class="brand-text">
               <span class="brand-title">全球有蹄类迁徙保护研究</span>
@@ -39,8 +43,8 @@
           </a>
           <nav class="main-nav" id="main-nav" aria-label="主导航">${navHtml}</nav>
           <div class="header-meta">
-            <span class="status-pill" title="已同步至 2026-12-18 Science v37 与 36 页学术报告 v40">
-              <span class="dot"></span>Science v37 · 2026-12-18
+            <span class="status-pill" title="已同步至 2026-12-23 Science v52 定稿与学术报告 v50">
+              <span class="dot"></span>Science v52 · 2026-12-23
             </span>
             <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">菜单</button>
           </div>
@@ -67,16 +71,12 @@
         <div class="wrap">
           <div class="footer-grid">
             <div>
-              <div class="footer-logos">
-                <span class="footer-logo-badge"><img src="assets/brand/pku_logo_header.png" alt="北京大学"></span>
-                <span class="footer-logo-badge"><img src="assets/brand/iiasa_official_clean.png" alt="IIASA"></span>
-              </div>
               <h3>研究负责人与学术协作联系</h3>
               <p>
                 <strong style="color:#FFFFFF;">丁晨晨（Chenchen Ding）</strong><br>
-                北京大学 — 国际应用系统分析研究所（IIASA）国际联合博士后<br>
-                合作导师：王志恒（北京大学）、Piero Visconti（IIASA）<br>
-                校内邮箱：<a href="mailto:chenchen.ding@pku.edu.cn">chenchen.ding@pku.edu.cn</a><br>
+                国际联合博士后（生态学与全球生物多样性保护）<br>
+                合作与学术指导：蒋志刚（中国科学院动物研究所）、李忠秋（南京大学）<br>
+                联系邮箱：<a href="mailto:chenchen.ding@pku.edu.cn">chenchen.ding@pku.edu.cn</a><br>
                 学术主页：<a href="https://dingchenchen6.github.io/chenchen-ding/" target="_blank" rel="noopener">dingchenchen6.github.io/chenchen-ding</a><br>
                 ORCID：<a href="https://orcid.org/0000-0001-6706-7996" target="_blank" rel="noopener">0000-0001-6706-7996</a>
               </p>
@@ -86,26 +86,26 @@
               <ul>
                 <li><a href="index.html">研究总览：危机背景、机理、框架与五大发现</a></li>
                 <li><a href="interactive.html">GPS 与交互地图：卫星底图追踪与气候时空演进</a></li>
-                <li><a href="manuscript.html">在线共享文稿：Science / PNAS v38 与 12 幅高清图件</a></li>
+                <li><a href="manuscript.html">在线共享文稿：Science v52 定稿与 15 幅高清图件</a></li>
                 <li><a href="collaborators.html">合作团队：国际拟邀核心学者与国内研究脉络</a></li>
-                <li><a href="database.html">数据核查目录：274 群、18 跨境系统、36 文献与方法审计</a></li>
+                <li><a href="database.html">数据核查目录：Data S1（52 表）、274 群、18 跨境与方法审计</a></li>
               </ul>
             </div>
             <div>
               <h3>未发表工作稿声明与数据溯源</h3>
               <p>
-                本网站全部实证数值、图件与交互底表同步锁定至 <strong style="color:#FFFFFF;">Science 工作稿 v37（2026-12-18）</strong>与<strong style="color:#FFFFFF;">学术报告 v40（2026-12-18）</strong>。
+                本网站全部实证数值、图件与交互底表已同步锁定至 <strong style="color:#FFFFFF;">Science 工作稿 v52（2026-12-23，WPS 云端 v61）</strong>与<strong style="color:#FFFFFF;">学术报告 v50（2026-12-23）</strong>。
               </p>
               <p style="margin-top:8px;">
-                本站仅面向合作导师、同行专家与拟邀合作者提供文稿审阅、数据口径核查与方法透明审计，严禁未授权传播、二次抓取或正式发表前引用。
+                本站仅面向合作专家与拟邀国际合作团队提供文稿审阅、数据口径核查与方法透明审计，严禁未授权传播、二次抓取或正式发表前引用。
               </p>
               <p style="margin-top:10px;">
-                <a href="https://www.kdocs.cn/l/ce1nY5TzIn7p" target="_blank" rel="noopener">WPS 在线协同文稿入口</a>
+                <a href="https://www.kdocs.cn/l/ce1nY5TzIn7p" target="_blank" rel="noopener">WPS 在线协同文稿入口（v61）</a>
               </p>
             </div>
           </div>
           <div class="footer-bottom">
-            <span>Global Ungulate Migration Conservation Research · Working Draft v37 / Deck v40 · Updated 2026-12-18</span>
+            <span>Global Ungulate Migration Conservation Research · Working Draft v52 / Deck v50 · Updated 2026-12-23</span>
             <span class="num">203 种 · 274 群 · 1,166 条四大洲 GPS 追踪 · 49 走廊 · 18 跨境系统</span>
           </div>
         </div>

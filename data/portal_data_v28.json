@@ -1,10 +1,10 @@
 {
-  "version": "v31 (2026-12-16, Scheme A ecological-block stressor partitioning & 1 km GPS cross-scale audit)",
+  "version": "Science v52 (2026-12-23) · Deck v50",
   "pgls_203": [
     {
       "key": "log_mass",
       "zh": "成年体重",
-      "en": "Body mass (log)",
+      "en": "Body mass (log10 kg)",
       "note": "生态基准",
       "n": 203,
       "total": {
@@ -25,7 +25,7 @@
     {
       "key": "log_group",
       "zh": "群体规模",
-      "en": "Group size (log)",
+      "en": "Group size (log10)",
       "note": "控体型后仍显著",
       "n": 185,
       "total": {
@@ -46,7 +46,7 @@
     {
       "key": "grass",
       "zh": "食草比例",
-      "en": "Grass diet (%)",
+      "en": "Grass in diet (%)",
       "note": "控体型后仍显著",
       "n": 203,
       "total": {
@@ -65,9 +65,93 @@
       }
     },
     {
+      "key": "hab_br",
+      "zh": "栖息地宽度",
+      "en": "Habitat breadth (IUCN)",
+      "note": "控体型后仍显著",
+      "n": 200,
+      "total": {
+        "beta": 0.536,
+        "lo": 0.256,
+        "hi": 0.816,
+        "p": "0.0002",
+        "pct_sig": "100%"
+      },
+      "mass_ctrl": {
+        "beta": 0.449,
+        "lo": 0.154,
+        "hi": 0.743,
+        "p": "0.0032",
+        "pct_sig": "100%"
+      }
+    },
+    {
+      "key": "diet_br",
+      "zh": "食性宽度（偏窄）",
+      "en": "Diet breadth (narrower)",
+      "note": "控体型后仍显著",
+      "n": 201,
+      "total": {
+        "beta": -0.502,
+        "lo": -0.755,
+        "hi": -0.25,
+        "p": "0.0001",
+        "pct_sig": "100%"
+      },
+      "mass_ctrl": {
+        "beta": -0.389,
+        "lo": -0.67,
+        "hi": -0.107,
+        "p": "0.0075",
+        "pct_sig": "100%"
+      }
+    },
+    {
+      "key": "log_genlen",
+      "zh": "世代长度",
+      "en": "Generation length (log10 d)",
+      "note": "由体型介导",
+      "n": 201,
+      "total": {
+        "beta": 0.422,
+        "lo": 0.196,
+        "hi": 0.649,
+        "p": "0.0003",
+        "pct_sig": "100%"
+      },
+      "mass_ctrl": {
+        "beta": 0.035,
+        "lo": -0.186,
+        "hi": 0.255,
+        "p": "0.7580",
+        "pct_sig": "0%"
+      }
+    },
+    {
+      "key": "FDist_nomass",
+      "zh": "去体型功能独特性",
+      "en": "Functional distinctiveness (vs. residents)",
+      "note": "控体型后仍显著 (+0.49 SD)",
+      "n": 203,
+      "total": {
+        "beta": 0.724,
+        "lo": 0.465,
+        "hi": 0.983,
+        "p": "1.24e-07",
+        "pct_sig": "100%"
+      },
+      "mass_ctrl": {
+        "beta": 0.485,
+        "lo": 0.211,
+        "hi": 0.76,
+        "p": "0.0006",
+        "pct_sig": "100%"
+      }
+    },
+    {
       "key": "log_emp_car",
-      "zh": "天敌丰富度",
-      "en": "Predator richness (log)",
+      "zh": "食肉天敌丰富度",
+      "en": "Carnivore predators (empirical)",
       "note": "控体型后仍显著",
       "n": 138,
       "total": {
@@ -86,94 +170,10 @@
       }
     },
     {
-      "key": "FDist_nomass",
-      "zh": "去体型功能独特性",
-      "en": "Mass-free functional distinctiveness",
-      "note": "控体型后仍显著",
-      "n": 203,
-      "total": {
-        "beta": 0.46,
-        "lo": 0.207,
-        "hi": 0.713,
-        "p": "0.0005",
-        "pct_sig": "100%"
-      },
-      "mass_ctrl": {
-        "beta": 0.345,
-        "lo": 0.061,
-        "hi": 0.628,
-        "p": "0.018",
-        "pct_sig": "100%"
-      }
-    },
-    {
-      "key": "FDist_all",
-      "zh": "综合功能独特性",
-      "en": "Overall functional distinctiveness",
-      "note": "控体型后仍显著",
-      "n": 203,
-      "total": {
-        "beta": 0.337,
-        "lo": 0.103,
-        "hi": 0.572,
-        "p": "0.0052",
-        "pct_sig": "100%"
-      },
-      "mass_ctrl": {
-        "beta": 0.264,
-        "lo": 0.004,
-        "hi": 0.524,
-        "p": "0.048",
-        "pct_sig": "79%"
-      }
-    },
-    {
-      "key": "log_genlen",
-      "zh": "世代长度",
-      "en": "Generation length (log)",
-      "note": "由体型介导",
-      "n": 201,
-      "total": {
-        "beta": 0.422,
-        "lo": 0.196,
-        "hi": 0.649,
-        "p": "0.0003",
-        "pct_sig": "100%"
-      },
-      "mass_ctrl": {
-        "beta": 0.035,
-        "lo": -0.186,
-        "hi": 0.255,
-        "p": "0.758",
-        "pct_sig": "0%"
-      }
-    },
-    {
-      "key": "log_ED",
-      "zh": "演化独特性",
-      "en": "Evolutionary distinctiveness",
-      "note": "无显著差异",
-      "n": 203,
-      "total": {
-        "beta": 0.006,
-        "lo": -0.081,
-        "hi": 0.093,
-        "p": "0.8929",
-        "pct_sig": "0%"
-      },
-      "mass_ctrl": {
-        "beta": 0.014,
-        "lo": -0.078,
-        "hi": 0.106,
-        "p": "0.7645",
-        "pct_sig": "0%"
-      }
-    },
-    {
       "key": "range_loss",
-      "zh": "历史分布收缩",
-      "en": "Historical range contraction",
-      "note": "控体型后效应消失",
+      "zh": "历史分布区收缩",
+      "en": "Anthropocene range loss",
+      "note": "控体型后效应归零",
       "n": 198,
       "total": {
         "beta": 0.354,

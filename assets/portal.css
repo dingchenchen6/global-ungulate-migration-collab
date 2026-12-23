@@ -1,6 +1,6 @@
 /* ==========================================================================
    Global Ungulate Migration Conservation Research Portal — Editorial Stylesheet
-   Version: Science v37 / Academic Presentation v40 (2026-12-18)
+   Version: Science v52 / Academic Presentation v50 (2026-12-23)
    Design System: Nature / Science Special Feature Editorial — restrained,
    high-clarity, publication-grade typography and spatial rhythm.
    ========================================================================== */
@@ -104,23 +104,11 @@ section[id] { scroll-margin-top: 112px; }
   flex-shrink: 0;
 }
 .brand:hover { text-decoration: none; }
-.brand-logos {
-  display: flex;
+.brand-mark {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding-right: 11px;
-  border-right: 1px solid var(--rule-strong);
+  justify-content: center;
   flex-shrink: 0;
-}
-.brand-logos img.logo-pku {
-  height: 26px;
-  width: auto;
-  object-fit: contain;
-}
-.brand-logos img.logo-iiasa {
-  height: 24px;
-  width: auto;
-  object-fit: contain;
 }
 .brand-text { display: flex; flex-direction: column; min-width: 0; }
 .brand-title {
@@ -651,21 +639,6 @@ table.data-tbl td.num, table.data-tbl th.num { text-align: right; font-variant-n
 }
 .site-footer a { color: #9ED6C3; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
-.footer-logos {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-  flex-wrap: wrap;
-}
-.footer-logo-badge {
-  display: inline-flex;
-  align-items: center;
-  background: rgba(255, 255, 255, 0.95);
-  padding: 5px 10px;
-  border-radius: 6px;
-}
-.footer-logo-badge img { height: 24px; width: auto; object-fit: contain; }
 .footer-bottom {
   margin-top: 26px;
   padding-top: 16px;
@@ -715,9 +688,6 @@ table.data-tbl td.num, table.data-tbl th.num { text-align: right; font-variant-n
 }
 @media (max-width: 560px) {
   .kpi-strip { grid-template-columns: 1fr; }
-  .brand-logos { gap: 5px; padding-right: 7px; }
-  .brand-logos img.logo-pku { height: 18px; }
-  .brand-logos img.logo-iiasa { height: 16px; }
   .brand-title { font-size: 0.84rem; }
   .hero h1 { font-size: 1.56rem; }
   .hero-badge { white-space: normal; }
